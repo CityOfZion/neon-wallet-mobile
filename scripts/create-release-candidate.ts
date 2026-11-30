@@ -111,7 +111,7 @@ export async function createOrUpdateChangelog(bumpedVersion: string) {
 }
 
 async function exit(version?: string, removeReleaseCandidateBranch?: boolean) {
-  await runCommand('rm -fr ".git/rebase-merge"').catch(() => {})
+  await runCommand('git merge --abort').catch(() => {})
   await runCommand(`git checkout ${DEV_BRANCH_NAME}`).catch(() => {})
 
   if (version) {
@@ -170,14 +170,15 @@ async function main() {
     // Create a temp branch for the release candidate. This branch is important when we are not running this script for the fist time so we need to update the current release candidate branch
     await runCommand(`git checkout -b release-temp`)
 
-    // Rebase the new branch on top of the latest main
-    console.log('Rebasing the release candidate branch on top of the latest main')
+    // Merge the latest main into the release candidate branch. Merging (instead of rebasing) keeps the commit hashes,
+    // so main and dev share the same history and the next release does not replay already released commits
+    console.log('Merging the latest main into the release candidate branch')
 
-    await runCommand('git rebase -i main').catch(async () => {
+    await runCommand('git merge main --no-edit').catch(async () => {
       await inquirer.prompt([
         {
           type: 'confirm',
-          message: `Looks like there are merge conflicts. Resolve then in another terminal and press enter to continue`,
+          message: `Looks like there are merge conflicts. Resolve them in another terminal, commit the merge (git commit --no-edit) and press enter to continue`,
         },
       ])
     })
