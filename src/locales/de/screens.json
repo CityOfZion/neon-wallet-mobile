@@ -493,6 +493,8 @@
       "amountMax": "Betrag ist zu hoch, Maximalbetrag ist {{amount}}",
       "amountMin": "Betrag ist zu niedrig, Mindestbetrag ist {{amount}}",
       "amountZero": "Der Betrag muss größer als null sein",
+      "executionFailed": "Der Swap konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut oder kontaktieren Sie den Support, wenn das Problem weiterhin besteht.",
+      "generic": "Dieser Swap kann nicht vorbereitet werden. Versuchen Sie, den Betrag zu erhöhen, einen anderen Token zu wählen, oder versuchen Sie es später erneut",
       "insufficientFunds": "Sie haben nicht genug Guthaben",
       "insufficientFundsFee": "Sie haben nicht genug Guthaben, um die Gebühr zu bezahlen",
       "invalidAddress": "Ungültige Empfängeradresse",

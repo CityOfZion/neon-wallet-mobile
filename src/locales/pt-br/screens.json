@@ -494,6 +494,8 @@
       "amountMax": "Quantidade muito alta, quantidade máxima é {{amount}}",
       "amountMin": "Quantidade muito baixa, quantidade mínima é {{amount}}",
       "amountZero": "A quantidade deve ser maior que zero",
+      "executionFailed": "Não foi possível concluir o swap. Tente novamente ou entre em contato com o suporte se o problema persistir.",
+      "generic": "Não foi possível preparar este swap. Tente aumentar a quantidade, escolher outro token ou tente novamente mais tarde",
       "insufficientFunds": "Você não tem saldo suficiente",
       "insufficientFundsFee": "Você não tem saldo suficiente para pagar a taxa",
       "invalidAddress": "Endereço do destinatário inválido",

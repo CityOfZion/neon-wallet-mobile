@@ -21,7 +21,7 @@ import { CrispHelper } from '@/helpers/CrispHelper'
 import { LinkHelper } from '@/helpers/LinkHelper'
 
 import { useContactsSelector } from '@/hooks/useContactSelector'
-import { PENDING_SWAP_STATUSES, useSwapOrderQuery } from '@/hooks/useSwapOrderQuery'
+import { PENDING_SWAP_STATUSES, type TSwapOrderResult, useSwapOrderQuery } from '@/hooks/useSwapOrderQuery'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
@@ -78,7 +78,7 @@ const SmallContent = ({ title, children }: TSmallContentProps) => (
 
 type TContentProps = {
   orderId: string
-  swapResult: TSwapResult
+  swapResult: TSwapOrderResult
 }
 
 const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
@@ -87,13 +87,14 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
   const navigation = useNavigation()
   const { contacts } = useContactsSelector()
 
-  const { status, txIdFrom, tokenFrom, txIdTo, tokenTo, addressFrom, addressTo, extraIdTo, fee } = swapResult
+  const { status, txIdFrom, tokenFrom, txIdTo, tokenTo, addressFrom, addressTo, extraIdTo, fee, executionError } =
+    swapResult
 
   const blockchain = tokenFrom.blockchain!
 
   const service = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[blockchain]
   const isProcessingStatus = PENDING_SWAP_STATUSES.includes(status)
-  const isBadStatus = BAD_STATUS.includes(status) || (!txIdFrom && !isProcessingStatus)
+  const isBadStatus = BAD_STATUS.includes(status) || !!executionError
 
   const contactAddress = useMemo(
     () =>
@@ -128,9 +129,13 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
         <View className="items-center gap-2 px-4">
           <PiXCircle className="size-28 text-pink min-size-28 max-size-28" aria-hidden />
 
-          <Text className="text-center font-sans-regular text-gray-100">
+          <Text className="text-center font-sans-regular text-lg text-gray-100">
             {t('errors.initialPart')} {txIdFrom ? t('errors.swap') : t('errors.transfer')}
           </Text>
+
+          {executionError && (
+            <Text className="max-w-md text-center font-sans-regular text-base text-pink">{executionError}</Text>
+          )}
 
           {status === 'refunded' && <Text className="font-sans-medium text-lg text-white">{t('errors.refunded')}</Text>}
         </View>
