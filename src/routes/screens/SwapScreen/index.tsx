@@ -26,6 +26,7 @@ import { useAuthentication } from '@/hooks/useAuthentication'
 import { useBalance } from '@/hooks/useBalances'
 import { usePressOnce } from '@/hooks/usePressOnce'
 import { useSelectedNetworkByBlockchainSelector } from '@/hooks/useSettingsSelector'
+import { setSwapOrderExecutionError } from '@/hooks/useSwapOrderQuery'
 
 import { ScreenLayout } from '@/layouts/ScreenLayout'
 
@@ -110,7 +111,7 @@ export const SwapScreen = ({ navigation, route }: TWalletsStackScreenProps<'Swap
       .with('AMOUNT_EXCEEDS_BALANCE', () => t('errors.insufficientFunds'))
       .with('FEE_EXCEEDS_BALANCE', 'FEE_CALCULATION_FAILED', () => t('errors.insufficientFundsFee'))
       .with('NO_QUOTES_AVAILABLE', () => t('errors.noQuotesAvailable'))
-      .otherwise(() => error.message)
+      .otherwise(() => t('errors.generic'))
   }
 
   const isLoadingOrValidating = Object.values(state).some(
@@ -147,21 +148,20 @@ export const SwapScreen = ({ navigation, route }: TWalletsStackScreenProps<'Swap
       const { swapId: orderId } = await swapOrchestrator.createOrder()
 
       // Not awaited, as executing can take a while (e.g. waiting for an approval to be confirmed) and the order can be tracked by its ID
+      const handleExecuteOrderError = (error: unknown) => {
+        LoggerHelper.sentry(error, { where: 'SwapScreen', operation: 'executeOrder' })
+        setSwapOrderExecutionError(orderId, AppError.wrap(error).message)
+      }
+
       swapOrchestrator
         .executeOrder()
         .then(swapResult => {
-          if (swapResult.status === 'failed') {
-            LoggerHelper.sentry(new Error(swapResult.log), { where: 'SwapScreen', operation: 'executeOrder' })
-            ToastHelper.error({ message: AppError.wrap(new Error(swapResult.log)).message })
-            return
-          }
+          // The orchestrator catches execution errors and returns them as a failed result
+          if (swapResult.status === 'failed') throw new AppError(t('errors.executionFailed'))
 
           queryClient.invalidateQueries({ queryKey: ['swap-orders-by-address', swapResult.addressFrom] })
         })
-        .catch(error => {
-          LoggerHelper.sentry(error, { where: 'SwapScreen', operation: 'executeOrder' })
-          ToastHelper.error({ message: AppError.wrap(error).message })
-        })
+        .catch(handleExecuteOrderError)
 
       navigation.navigate('SwapDetailsModal', { orderId })
 
