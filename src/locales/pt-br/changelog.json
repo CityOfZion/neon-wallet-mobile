@@ -1,7 +1,15 @@
 {
   "notes": [
     {
-      "changes": [],
+      "changes": [
+        "Integração com SwapKit para Swap Cross-chain DeFi",
+        "Suporte a mnemônico de 24 palavras",
+        "Compre e venda cripto com a Mercuryo",
+        "Melhorias na Stellar",
+        "Atualizações do WalletConnect",
+        "Mais opções de personalização de segurança",
+        "Melhorias de estabilidade e correções de segurança"
+      ],
       "date": "2026-11-04",
       "version": "1.14.0"
     },

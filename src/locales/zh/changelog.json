@@ -1,7 +1,15 @@
 {
   "notes": [
     {
-      "changes": [],
+      "changes": [
+        "集成 SwapKit，支持 DeFi 跨链兑换",
+        "支持 24 个单词的助记词",
+        "通过 Mercuryo 买卖加密货币",
+        "Stellar 改进",
+        "WalletConnect 升级",
+        "更多安全自定义选项",
+        "提升稳定性并修复安全问题"
+      ],
       "date": "2026-11-04",
       "version": "1.14.0"
     },
