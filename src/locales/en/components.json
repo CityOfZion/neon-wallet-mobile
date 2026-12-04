@@ -1,11 +1,14 @@
 {
   "accountCard": {
     "accountPlaceholder": "My Account",
-    "address": "ADDRESS",
-    "balance": "BALANCE"
+    "address": "Address",
+    "balance": "Balance",
+    "showQrCodeButtonLabel": "Show QR code"
   },
   "accountSelectionAccordion": {
+    "deselectAllButtonLabel": "Deselect all",
     "notFoundLabel": "No accounts found or already exist, check your input and try again later, please.",
+    "selectAllButtonLabel": "Select all",
     "selectedOfTotal": "{{selectedCount}} selected of {{totalCount}} addresses"
   },
   "accountTransactionsTransactionCard": {
@@ -38,6 +41,8 @@
     "value": "Value"
   },
   "blockchainList": {
+    "deselectAllButtonLabel": "Deselect all",
+    "selectAllButtonLabel": "Select all",
     "xExisting": "{{amount}} existing"
   },
   "modalLayout": {
@@ -58,14 +63,15 @@
     "backButtonLabel": "Go back"
   },
   "screenLayoutBars": {
-    "customMode": "Custom Network Mode",
-    "noInternet": "No internet connection",
-    "testnetMode": "Testnet Network Mode",
-    "warning": "WARNING"
+    "noInternetLabel": "No internet",
+    "nonMainnetLabel_one": "Non-mainnet network",
+    "nonMainnetLabel_other": "Non-mainnet networks",
+    "warningLabel": "Warning"
   },
   "sendDetails": {
     "amountLabel": "Amount",
     "detailsLabel": "Transaction details",
+    "memoLabel": "Memo",
     "recipientLabel": "Recipient",
     "saveContactButtonLabel": "Save contact",
     "totalFeeLabel": "Total fee",
@@ -75,6 +81,10 @@
   },
   "setup": {
     "accountTasksManager": {
+      "useBNeoShutdownNotificationProcess": {
+        "description": "BNeo is shutting down on August 1st, 2026. GAS distribution has already stopped. Swap your BNeo now to avoid losing access to your funds.",
+        "title": "BNeo is shutting down!"
+      },
       "useFraudulentTokensNotificationProcess": {
         "notificationDescription": "We've identified \"{{ value }}\" that has been flagged as fraudulent token by the community, we suggest hiding it and avoiding any other kind of interaction with it.",
         "notificationTitle": "\"{{ value }}\" is a fraudulent token!"
@@ -95,7 +105,7 @@
     },
     "walletTasksManager": {
       "useBackupReminderNotificationProcess": {
-        "notificationDescription": "We recommend creating a new backup file in \"More > Settings > Security > Backup NEON\" to protect your wallets. For additional security, you can also export manually your mnemonics in \"Wallet > 3 dots > Backup mnemonic\" and private keys in \"Wallet > Account > 3 dots > Export key\".",
+        "notificationDescription": "We recommend creating a new backup file in \"More > Settings > Security > Backup Neon\" to protect your wallets. For additional security, you can also export manually your mnemonics in \"Wallet > 3 dots > Backup mnemonic\" and private keys in \"Wallet > Account > 3 dots > Export key\".",
         "notificationTitle": "Create a new backup file!"
       }
     }
@@ -106,6 +116,12 @@
     "quickToolsButtonLabel": "Quick Tools",
     "searchStackButtonLabel": "Search",
     "walletsStackButtonLabel": "Wallets"
+  },
+  "transactionMemoActionStep": {
+    "invalidMemo": "Memo is too long for this blockchain",
+    "optionalLabel": "*Optional",
+    "placeholder": "Enter a memo…",
+    "title": "Memo"
   },
   "twAccountList": {
     "emptyList": "No accounts found"

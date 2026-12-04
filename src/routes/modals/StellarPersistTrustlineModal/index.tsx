@@ -1,11 +1,9 @@
-import { BSBigHumanAmount, type TBSToken } from '@cityofzion/blockchain-service'
+import { BSBigHumanAmount, BSUtilsHelper, type TBSToken } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 
 import { TwInput } from '@/components/TwInput'
 import { TwSelectButton } from '@/components/TwSelectButton'
 import { TwTokenIcon } from '@/components/TwTokenIcon'
-
-import { UtilsHelper } from '@/helpers/UtilsHelper'
 
 import { useActions } from '@/hooks/useActions'
 import { useDebounceFunction } from '@/hooks/useDebounceFunction'
@@ -47,9 +45,15 @@ export const StellarPersistTrustlineModal = ({
   }
 
   const handleLimitChange = (limit: string) => {
-    setData({ limit, isLimitFormatting: true })
+    limit = limit.trim()
+
+    const isLimitFormatting = !!limit
+
+    setData({ limit, isLimitFormatting })
 
     debounce(() => {
+      if (!isLimitFormatting) return
+
       setData({
         limit: new BSBigHumanAmount(limit, actionData.token?.decimals).toFormatted(),
         isLimitFormatting: false,
@@ -72,7 +76,7 @@ export const StellarPersistTrustlineModal = ({
 
     navigation.goBack()
 
-    await UtilsHelper.sleep(500)
+    await BSUtilsHelper.wait(500)
 
     navigation.replace('TabStack', {
       screen: 'WalletsStack',
@@ -82,7 +86,7 @@ export const StellarPersistTrustlineModal = ({
       },
     })
 
-    await UtilsHelper.sleep(500)
+    await BSUtilsHelper.wait(500)
 
     navigation.navigate('TabStack', {
       screen: 'WalletsStack',
@@ -92,7 +96,7 @@ export const StellarPersistTrustlineModal = ({
       },
     })
 
-    await UtilsHelper.sleep(500)
+    await BSUtilsHelper.wait(500)
 
     navigation.navigate('TabStack', {
       screen: 'WalletsStack',
@@ -145,6 +149,10 @@ export const StellarPersistTrustlineModal = ({
           error={actionState.errors.limit}
           disabled={actionState.isActing || !actionData.token}
           keyboardType="decimal-pad"
+          autoCorrect={false}
+          spellCheck={false}
+          autoCapitalize="none"
+          autoComplete="off"
           loading={actionData.isLimitFormatting}
         />
       </ModalLayout.ScrollContent>

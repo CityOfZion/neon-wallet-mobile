@@ -1,3 +1,4 @@
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
@@ -10,11 +11,10 @@ import { useCreateWallet } from '@/hooks/useWalletActions'
 
 import { ScreenLayout } from '@/layouts/ScreenLayout'
 
-import type { TBlockchainServiceKey } from '@/types/blockchain'
 import type { TMoreStackScreenProps } from '@/types/stacks'
 
-type TActionData = {
-  selectedBlockchains: TBlockchainServiceKey[]
+type TActionsData = {
+  selectedBlockchains: TBSServiceName[]
 }
 
 export const CreateWalletStep5Screen = ({ navigation, route }: TMoreStackScreenProps<'CreateWalletStep5Screen'>) => {
@@ -24,7 +24,7 @@ export const CreateWalletStep5Screen = ({ navigation, route }: TMoreStackScreenP
   const { createWallet } = useCreateWallet()
   const { createAccount } = useCreateAccount()
 
-  const { actionData, actionState, setDataWrapper, handleAct } = useActions<TActionData>({ selectedBlockchains: [] })
+  const { actionData, actionState, setDataWrapper, handleAct } = useActions<TActionsData>({ selectedBlockchains: [] })
 
   const handlePressContinue = async () => {
     const wallet = await createWallet({
@@ -49,7 +49,12 @@ export const CreateWalletStep5Screen = ({ navigation, route }: TMoreStackScreenP
         <ScreenLayout.Title>{t('title')}</ScreenLayout.Title>
       </ScreenLayout.Header>
       <ScreenLayout.ScrollContent contentContainerClassName="justify-between">
-        <Text className="text-center font-sans-medium text-lg text-white">{t('subtitle')}</Text>
+        <View className="w-full flex-shrink flex-row items-center justify-between gap-2">
+          <Text className="flex-shrink font-sans-semibold text-base text-white">{t('label')}</Text>
+          <Text className="font-sans-bold text-base text-white">{t('fourOfFour')}</Text>
+        </View>
+
+        <Text className="mt-1 font-sans-regular text-base text-white">{t('subtitle')}</Text>
 
         <BlockchainList
           className="mt-6"

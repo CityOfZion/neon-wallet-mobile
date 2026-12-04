@@ -32,8 +32,10 @@
     }
   },
   "accountAssets": {
+    "actionsButtonLabel": "操作",
     "balanceLabel": "余额",
     "lastUpdatedLabel": "上次更新",
+    "refreshButtonLabel": "刷新",
     "tabs": {
       "activeLabel": "活跃",
       "hiddenLabel": "隐藏"
@@ -121,11 +123,13 @@
   "createWalletStep1": {
     "body1": "这组秘密单词可以帮助您轻松备份和恢复账户，让您的钱包更加安全。",
     "body2": "正确记住您的短语非常重要，我们会帮助您完成。如果您着急，可以稍后再做。",
-    "body3": "为您的钱包取一个容易记住的名字，您就可以开始了！",
+    "body3": "为您的钱包取一个容易记住的名字。",
+    "body4": "选择要创建账户的区块链，您就可以开始了！",
     "createWallet": "创建钱包",
     "label1": "生成安全短语",
     "label2": "确认安全短语",
     "label3": "为钱包命名",
+    "label4": "选择区块链",
     "title": "创建钱包"
   },
   "createWalletStep2": {
@@ -136,7 +140,7 @@
     "dialogDismiss": "好的，我明白了",
     "dialogTitle": "请确保妥善保管您的安全短语",
     "label": "生成安全短语",
-    "oneOfThree": "1/3",
+    "oneOfFour": "1/4",
     "title": "创建钱包"
   },
   "createWalletStep3": {
@@ -147,21 +151,23 @@
     "dialog2Title": "单词顺序不正确",
     "label": "确认安全短语",
     "title": "创建钱包",
-    "twoOfThree": "2/3"
+    "twoOfFour": "2/4"
   },
   "createWalletStep4": {
     "body1": "为您的錢包取一个容易记住的名字，比如“交易”或“投资”等。",
     "errors": {
-      "name": "至1个字符且少于21个字符"
+      "name": "至少1个字符且最多20个字符"
     },
     "label": "为錢包命名",
-    "labelWalletName": "錢包名称",
-    "threeOfThree": "3/3",
-    "title": "创建錢包"
+    "labelWalletName": "钱包名称",
+    "threeOfFour": "3/4",
+    "title": "创建钱包"
   },
   "createWalletStep5": {
     "continueButtonLabel": "立即创建",
-    "subtitle": "为您的新账户选择所需的区块链",
+    "fourOfFour": "4/4",
+    "label": "选择区块链",
+    "subtitle": "选择您要在此钱包中使用的区块链。",
     "title": "创建钱包"
   },
   "createWalletStep6": {
@@ -179,18 +185,19 @@
   },
   "import": {
     "enterAnAddress": "请输入地址、加密密钥、私钥或助记词",
+    "label": "信息",
     "mnemonicComplete": "助记词完整",
     "mnemonicIncorrect": "助记词不正确",
     "placeholder": "请输入信息",
     "title": "导入"
   },
   "more": {
-    "chatWithUsButtonLabel": "联系我们",
     "contactsButtonLabel": "联系人",
     "createWalletButtonLabel": "创建钱包",
+    "discordButtonLabel": "加入我们的 Discord",
     "helpButtonLabel": "帮助",
     "importButtonLabel": "导入",
-    "openSupportTicketButtonLabel": "打开支持票",
+    "liveSupportButtonLabel": "在线支持",
     "privatePolicyButtonLabel": "隐私政策",
     "settingsButtonLabel": "设置",
     "title": "更多选项"
@@ -290,6 +297,9 @@
     "actionsButtonLabel": "操作",
     "emptyListBody": "您已全部查看！",
     "emptyListTitle": "暂无内容",
+    "providerLabels": {
+      "system": "系统"
+    },
     "relatedAccountLabel": "账户：",
     "relatedAddressLabel": "地址：",
     "title": "通知"
@@ -348,6 +358,7 @@
       "noFunction": "该项目暂无可用操作。如有疑问，请联系客服。"
     },
     "idleResultDescription": "您在找什么？",
+    "inputLabel": "搜索",
     "inputPlaceholder": "请输入搜索内容…",
     "resetButtonLabel": "重置",
     "resultDescription": "您可能对以下主题感兴趣：",
@@ -388,7 +399,8 @@
       "feeError": "计算费用错误",
       "insufficientFunds": "你的余额不足",
       "invalidKey": "账户密钥有错误",
-      "noAmountToTip": "不有足够的金额支付提议",
+      "memoRequired": "收款方需要备注，请填写备注字段后重试",
+      "noAmountToTip": "余额不足以支付小费",
       "noFiatPriceToTip": "找不到提议的法币价格",
       "noTokenToTip": "没有代币支付提议",
       "sendError": "交易发送失败",
@@ -400,8 +412,10 @@
       "title": "转账完成"
     },
     "tipCheckbox": {
-      "tipCheckboxLabel": "我想用 {{ amount }} {{ tokenSymbol }}（估计 {{ fiatAmount }}）的提议来支持 COZ",
-      "tipCheckboxOptionalLabel": "*可选"
+      "editButtonLabel": "编辑金额",
+      "tipCheckboxLabel": "我想通过 {{ percentage }}% 的小费支持 COZ，金额为 {{ amount }} {{ tokenSymbol }}（{{ fiatAmount }}）",
+      "tipCheckboxOptionalLabel": "*可选",
+      "tipCustomAmountCheckboxLabel": "我想通过小费支持 COZ，金额为 {{ amount }} {{ tokenSymbol }}（{{ fiatAmount }}）"
     },
     "title": "发送代币"
   },
@@ -414,8 +428,8 @@
         "title": "个性化"
       },
       "security": {
-        "backupButtonLabel": "备份 NEON",
-        "importBackupButtonLabel": "导入 NEON 备份",
+        "backupButtonLabel": "备份 Neon",
+        "importBackupButtonLabel": "导入备份",
         "title": "安全",
         "verificationButtonLabel": "验证",
         "verificationSubtitle": {
@@ -455,69 +469,63 @@
     "emptyList": "未找到信任线",
     "title": "Stellar 信任线"
   },
-  "supportTicket": {
-    "descriptionLabel": "描述",
-    "descriptionPlaceholder": "描述你的问题…",
-    "emailLabel": "电子邮件",
-    "emailPlaceholder": "输入你的电子邮件…",
-    "errors": {
-      "descriptionRequired": "必须填写描述。",
-      "emailRequired": "电子邮件为必填项",
-      "invalidEmail": "请输入有效的电子邮件地址",
-      "nameRequired": "名称为必填项",
-      "submitError": "提交票证时出错。请稍后重试。"
-    },
-    "nameLabel": "名称",
-    "namePlaceholder": "输入你的名称…",
-    "submitTicketButtonLabel": "提交票证",
-    "successToast": "我们已收到你的支持票证，将在不久后与你联系。",
-    "title": "打开支持票"
-  },
   "swap": {
-    "form": {
-      "accountToUseModalTitle": "选择来源账户",
-      "accountToUseTitle": "从这里发送",
-      "addressToReceiveModalTitle": "选择接收账户",
-      "addressToReceiveTitle": "接收地址",
+    "amountsCard": {
       "amountPlaceholder": "0.00",
       "amountToReceiveDescription": "（扣除手续费后）",
       "amountToReceiveTitle": "您将获得的数量",
       "amountToUseTitle": "数量",
       "amounts": "金额",
-      "assets": "资产",
       "balanceLabel": "余额",
-      "buttonSubmitLabel": "立即兑换",
-      "errors": {
-        "amountMax": "金额太高。最大金额为 {{amount}}",
-        "amountMin": "金额太低。最小金额为 {{amount}}",
-        "insufficientFunds": "余额不足",
-        "insufficientFundsFee": "余额不足以支付手续费",
-        "invalidAddress": "接收地址无效",
-        "invalidExtraIdToReceive": "目标标签/备注无效"
-      },
-      "extraIdToReceive": "目标标签/备注",
-      "extraIdToReceiveLabel": "目标标签/备注",
-      "extraIdToReceivePlaceholder": "请输入…",
-      "feePlaceholder": "0.00",
-      "minimumAmountTitle": "最小 {{amount}}",
-      "openAboutExtraIdToReceive": "打开目标标签/备注说明",
+      "tooltipTitle": "兑换金额越大，汇率越优，欢迎尝试！"
+    },
+    "assetsCard": {
+      "addressToReceiveModalTitle": "选择接收账户",
+      "addressToReceiveTitle": "接收地址",
+      "assets": "资产",
       "selectPlaceholder": "请选择…",
-      "source": "账户详情",
       "tokenToReceiveModalTitle": "选择要接收的代币",
       "tokenToReceiveTitle": "兑换为此代币",
       "tokenToUseModalTitle": "选择要兑换的代币",
-      "tokenToUseTitle": "兑换此代币",
-      "transactionFee": "交易手续费"
+      "tokenToUseTitle": "兑换此代币"
     },
+    "buttonSubmitLabel": "立即兑换",
+    "errors": {
+      "amountMax": "金额太高，最大金额为 {{amount}}",
+      "amountMin": "金额太低，最小金额为 {{amount}}",
+      "amountZero": "金额必须大于零",
+      "executionFailed": "无法完成兑换。请重试，如问题仍然存在，请联系支持团队。",
+      "generic": "无法准备此兑换。请尝试增加金额、选择其他代币，或稍后重试",
+      "insufficientFunds": "余额不足",
+      "insufficientFundsFee": "余额不足以支付手续费",
+      "invalidAddress": "接收地址无效",
+      "noQuotesAvailable": "此兑换暂无可用报价，请尝试其他金额或代币"
+    },
+    "extraIdCard": {
+      "extraIdToReceiveLabel": "目标标签/备注",
+      "extraIdToReceivePlaceholder": "请输入…",
+      "openAboutExtraIdToReceive": "打开目标标签/备注说明"
+    },
+    "feePlaceholder": "0.00",
+    "onlyMainnetWarning": "兑换仅在主网上可用。请将网络切换到主网以继续。",
     "restartButtonLabel": "重新开始",
-    "title": "兑换代币",
-    "tooltips": {
-      "experimentHigherAmounts": "兑换金额越大，汇率越优，欢迎尝试！"
+    "sourceCard": {
+      "accountToUseModalTitle": "选择来源账户",
+      "accountToUseTitle": "从这里发送",
+      "selectPlaceholder": "请选择…",
+      "source": "账户详情"
     },
+    "stellarTrustlineWarnings": {
+      "receiver": "要在 Stellar 上接收 {{token}}，接收账户必须为此代币设置有效的信任线。否则兑换将失败。您可以在账户界面设置信任线。",
+      "source": "要在 Stellar 上兑换 {{token}}，源账户必须为此代币设置有效的信任线。否则兑换将失败。您可以在账户界面设置信任线。"
+    },
+    "title": "兑换代币",
+    "transactionFee": "交易手续费",
     "viewExplanationButtonLabel": "查看说明"
   },
   "wallet": {
     "addNewAccountButtonLabel": "添加新账户",
+    "addedAccountSuccessMessage": "账户添加成功",
     "moreButtonLabel": "更多"
   },
   "walletBackupStep1": {
@@ -559,10 +567,13 @@
     "title": "钱包设置"
   },
   "wallets": {
+    "actionsButtonLabel": "操作",
     "createFirstWallet": "创建第一个钱包",
+    "goToNotificationsButtonLabel": "前往通知",
     "incompleteBalanceWarningButton": "好的，我明白了",
     "incompleteBalanceWarningText": "我们无法获取您所有代币的价格数据，因此总额可能不准确",
     "incompleteBalanceWarningTitle": "价格数据不完整",
+    "showIncompleteBalanceWarningButtonLabel": "显示价格数据不完整警告",
     "walletBackupButtonLabel": "钱包未备份"
   }
 }

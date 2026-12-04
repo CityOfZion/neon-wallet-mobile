@@ -1,18 +1,17 @@
 import type { TBSToken } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
 import { TwBlockchainIcon } from './TwBlockchainIcon'
 
-import type { TBlockchainServiceKey } from '@/types/blockchain'
-
 type TProps = {
   token: TBSToken
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
 }
 
 export const BlockchainIconWithLabel = ({ token, blockchain }: TProps) => {
-  const { t: tBlockchainServices } = useTranslation('common', { keyPrefix: 'blockchainServices' })
+  const { t: tCommonBlockchain } = useTranslation('common', { keyPrefix: 'blockchain' })
 
   return (
     <View className="flex flex-row items-center gap-x-2">
@@ -20,7 +19,7 @@ export const BlockchainIconWithLabel = ({ token, blockchain }: TProps) => {
 
       <Text className="font-sans-regular text-base text-white">
         {token.name}
-        <Text className="text-gray-100">{` | ${tBlockchainServices(`${blockchain}.label`)}`}</Text>
+        <Text className="text-gray-100">{` | ${tCommonBlockchain(blockchain)}`}</Text>
       </Text>
     </View>
   )

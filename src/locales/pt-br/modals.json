@@ -59,6 +59,7 @@
     "errors": {
       "invalidAddress": "Endereço inválido para {{ blockchain }}"
     },
+    "inputLabel": "Endereço",
     "inputPlaceholder": "Digite o endereço…",
     "title": "Selecione um endereço"
   },
@@ -78,15 +79,15 @@
     "labels": {
       "back": "Voltar"
     },
+    "mercuryo": {
+      "description": "Todos os outros dados são tratados pelo nosso parceiro de on/off ramp:",
+      "link": "Sobre o serviço da Mercuryo"
+    },
     "sumsub": {
       "description": "Seus dados de KYC são criptografados e usados pelo nosso parceiro de KYC:",
       "link": "Sobre o serviço da Sumsub"
     },
-    "title": "Sobre seus dados",
-    "unlimit": {
-      "description": "Todos os outros dados são tratados pelo nosso parceiro de on/off ramp:",
-      "link": "Sobre o serviço da Unlimit"
-    }
+    "title": "Sobre seus dados"
   },
   "buyAndSellTokensAccounts": {
     "description": "Copie o endereço da conta para a qual você deseja que seus tokens comprados sejam transferidos:",
@@ -103,7 +104,7 @@
     "aboutData": "<1>Este processo usa um widget incorporado.</1> Ao comprar e vender tokens, alguns dados pessoais podem ser solicitados para fins de KYC. <2>Transações maiores requerem uma maior quantidade de dados de KYC.</2>",
     "buttons": {
       "aboutData": "Sobre seus dados",
-      "help": "Precisa de ajuda? Converse conosco"
+      "help": "Precisa de ajuda? Suporte ao vivo"
     },
     "buyTokens": {
       "alert": "Certifique-se de que a conta selecionada é compatível com a rede do token que você está comprando!",
@@ -164,6 +165,7 @@
     "errors": {
       "walletCannotDerivate": "Esta carteira não pode criar contas"
     },
+    "successMessage": "Conta adicionada com sucesso",
     "title": "Adicionar nova conta"
   },
   "createBackup": {
@@ -183,7 +185,7 @@
       "savePasswordButtonLabel": "Salvar QR Code da Senha",
       "submitButtonLabel": "Voltar para Configurações"
     },
-    "title": "Backup NEON"
+    "title": "Backup Neon"
   },
   "createPassword": {
     "errors": {
@@ -200,6 +202,7 @@
     },
     "connectLabel": "Conectar",
     "errors": {
+      "connectionFailed": "Não foi possível conectar ao dApp. Verifique a URI e tente novamente.",
       "invalidUrl": "URI inválida",
       "timeout": "A solicitação de conexão expirou.",
       "unsupportedNamespaceKey": "O dApp está tentando se conectar a uma blockchain ou rede não suportada."
@@ -227,6 +230,11 @@
     "title": "Conectar com um dApp"
   },
   "dappPermission": {
+    "antiMevSwitch": {
+      "antiMevDisableUrlNotFoundError": "Não é possível desativar o Anti-MEV: nenhuma URL de RPC padrão está disponível para a rede selecionada",
+      "antiMevEnableUrlNotFoundError": "Não é possível ativar o Anti-MEV: nenhuma URL de RPC Anti-MEV está disponível para a rede selecionada",
+      "antiMevSwitchLabel": "Anti-MEV"
+    },
     "customContents": {
       "invokeNeo3": {
         "amountDetailsItemLabel": "Quantidade",
@@ -290,10 +298,12 @@
       "placeholder": "Digite um nome para a conta",
       "title": "Nome da conta"
     },
+    "colorLabel": "Cor {{ color }}",
     "customizeYourCard": "Personalize seu cartão",
     "invalidForm": "Você deve preencher todos os dados",
     "invalidName": "O nome deve ter no mínimo 1 caractere e menos de 20 caracteres",
     "noPremiumThemes": "Nenhum tema premium disponível",
+    "premiumThemeLabel": "Tema premium {{ number }}",
     "selectColor": "Cores",
     "selectPremiumThemesTitle": "Temas premium",
     "title": "Personalizar conta"
@@ -323,7 +333,7 @@
       "detailsTitle": "Detalhes da exportação",
       "detailsTransactionTypesLabel": "Tipos de transação",
       "detailsTransactionTypesValue": "Todas as transações",
-      "needHelpButtonLabel": "Precisa de ajuda? Converse conosco",
+      "needHelpButtonLabel": "Precisa de ajuda? Suporte ao vivo",
       "title": "Exportar"
     },
     "timePeriodLabel": "Período…",
@@ -331,7 +341,7 @@
     "title": "Exportar"
   },
   "exportKey": {
-    "details": "DETALHES DA CHAVE",
+    "details": "Detalhes da chave",
     "title": "Exportar Chave",
     "unexpectedError": "Erro inesperado ao obter a chave"
   },
@@ -348,9 +358,12 @@
     "tokenNameLabel": "Nome:"
   },
   "importBackup": {
-    "description1": "No caso de perder acesso à sua carteira, você pode importá-la de um arquivo de backup local. Simplesmente localize seu arquivo de backup local e digite a senha que usou ao criar o arquivo de backup e seu acesso será restaurado.",
-    "description2": "Para começar, localize seu arquivo de backup:",
-    "locateButtonLabel": "Localizar backup",
+    "backupFileDetected": "Arquivo de backup Neon detectado",
+    "description1": "Você pode restaurar suas carteiras importando um arquivo de backup Neon, backup NEP-6 ou de migração da Neon 2.",
+    "description2": "Para começar, localize seu arquivo:",
+    "locateButtonLabel": "Localizar arquivo",
+    "migrateFileDetected": "Arquivo de migração da Neon 2 detectado",
+    "nep6FileDetected": "Arquivo de backup NEP-6 detectado",
     "password": {
       "buttonLabel": "Importar backup",
       "description": "Para importar seu arquivo de backup, por favor, forneça a senha que você usou para criar o backup:",
@@ -360,8 +373,7 @@
       "description": "Backup importado com sucesso!",
       "submitButtonLabel": "Voltar para Configurações"
     },
-    "successFile": "Backup identificado!",
-    "title": "Importar Backup NEON"
+    "title": "Importar backup"
   },
   "importEncryptedKeySelection": {
     "accountAlreadyExists": "Esta conta já existe",
@@ -379,10 +391,32 @@
   "languageSelection": {
     "title": "Idioma"
   },
+  "migrateFromNeon2AccountSelection": {
+    "noSelectableAccounts_one": "Nenhuma conta disponível para importar. A conta abaixo já foi importada:",
+    "noSelectableAccounts_other": "Nenhuma conta disponível para importar. As contas abaixo já foram importadas:",
+    "selectLabel_one": "Encontramos a seguinte conta para importar:",
+    "selectLabel_other": "Encontramos as seguintes contas para importar:",
+    "title": "Migrar da Neon 2"
+  },
+  "migrateFromNeon2Password": {
+    "buttonLabel": "Migrar carteiras",
+    "description_one": "Insira a senha usada para criptografar a conta selecionada.",
+    "description_other": "Insira as senhas usadas para criptografar as contas selecionadas.",
+    "importError": "Houve um erro ao migrar as contas.",
+    "inputLabel": "Senha",
+    "inputPlaceholder": "Digite a senha…",
+    "passwordError": "Senha incorreta",
+    "samePasswordLabel": "Usar a mesma senha para todas as contas",
+    "success": {
+      "buttonLabel": "Ver carteiras",
+      "description": "Contas migradas com sucesso!"
+    },
+    "title": "Migrar da Neon 2"
+  },
   "neo3NeoXBridgeAbout": {
     "description": "Faça bridge facilmente de seus ativos cripto entre redes, sem nunca sair da sua carteira.",
     "explanation": "Blockchains são independentes uma da outra e não podem interagir - é aí que os bridges entram. É semelhante em princípio a trocar dinheiro ao viajar para diferentes países, um bridge permite que você transfira ativos em várias blockchains.",
-    "neonAdvantage": "Fazer bridge de tokens diretamente e imediatamente na NEON é conveniente e permite que você economize tempo e pague taxas mais baixas.",
+    "neonAdvantage": "Fazer bridge de tokens diretamente e imediatamente na Neon é conveniente e permite que você economize tempo e pague taxas mais baixas.",
     "title": "Sobre bridge de tokens",
     "warningLabel": "A COZ não é mantenedora deste processo de bridge - Neo Global Development é a mantenedora."
   },
@@ -411,7 +445,7 @@
       "TXID_NOT_FOUND": "ID da transação não encontrado",
       "UNEXPECTED_ERROR": "Erro inesperado ocorreu. Por favor, contate o suporte se o problema persistir."
     },
-    "helpButtonLabel": "Precisa de ajuda? Converse conosco",
+    "helpButtonLabel": "Precisa de ajuda? Suporte ao vivo",
     "receivingAddressLabel": "Endereço de recebimento",
     "sendingAddressLabel": "Endereço de envio",
     "statusLabel": "Status",
@@ -495,10 +529,32 @@
     "voteForCozButtonLabel": "Dar seu voto para a COZ",
     "youCanSupportUsLabel": "Se gosta de usar a Neon ou qualquer um de nossos outros produtos, você pode querer nos apoiar com seu voto para ajudar a impulsionar nosso desenvolvimento."
   },
+  "nep6BackupImportAccountSelection": {
+    "noSelectableAccounts_one": "Nenhuma conta disponível para importar. A conta abaixo já foi importada:",
+    "noSelectableAccounts_other": "Nenhuma conta disponível para importar. As contas abaixo já foram importadas:",
+    "selectLabel_one": "Encontramos a seguinte conta para importar:",
+    "selectLabel_other": "Encontramos as seguintes contas para importar:",
+    "title": "Importar backup"
+  },
+  "nep6BackupImportPassword": {
+    "buttonLabel": "Importar backup",
+    "description_one": "Insira a senha usada para criptografar a conta selecionada.",
+    "description_other": "Insira as senhas usadas para criptografar as contas selecionadas.",
+    "importError": "Houve um erro ao importar as contas.",
+    "inputLabel": "Senha",
+    "inputPlaceholder": "Digite a senha…",
+    "passwordError": "Senha incorreta",
+    "samePasswordLabel": "Usar a mesma senha para todas as contas",
+    "success": {
+      "buttonLabel": "Ver carteiras",
+      "description": "Contas importadas com sucesso!"
+    },
+    "title": "Importar backup"
+  },
   "networkUrlSelection": {
     "antiMevLabel": "Anti-MEV",
     "blockHeightLabel": "Altura do bloco:",
-    "description": "Se você estiver enfrentando problemas de desempenho, tente selecionar uma rede personalizada abaixo",
+    "description": "Se você estiver enfrentando problemas de desempenho, tente selecionar uma rede personalizada abaixo.",
     "latencyLabel": "{{latency}}ms",
     "listLabel": "Lista de URLs de rede",
     "refreshButtonLabel": "Atualizar",
@@ -517,7 +573,8 @@
     "warningLabel": "Qualquer pessoa com sua frase mnemônica pode acessar sua carteira… mantenha-a segura!"
   },
   "onboardingImport": {
-    "backupImportDescription": "Você também pode restaurar uma carteira a partir de um arquivo de backup Neon",
+    "backupFileDetected": "Arquivo de backup Neon detectado",
+    "backupImportDescription": "Você também pode restaurar uma carteira a partir de um arquivo de backup Neon, backup NEP-6 ou de migração da Neon 2",
     "importBackupConfirmPassword": {
       "backupPasswordLabel": "Senha de backup",
       "backupPasswordPlaceholder": "Digite a senha de backup…",
@@ -528,12 +585,13 @@
     "importDescription": "Digite um endereço, chave criptografada, chave privada ou mnemônico: ",
     "importDetailsLabel": "Detalhes de importação",
     "importDetailsPlaceholder": "Digite os detalhes…",
-    "locateButtonLabel": "Localizar backup",
+    "locateButtonLabel": "Localizar arquivo",
     "messages": {
       "mnemonicComplete": "Mnemônico completo",
-      "mnemonicIncorrect": "Mnemônico incorreto",
-      "successFile": "Backup localizado!"
+      "mnemonicIncorrect": "Mnemônico incorreto"
     },
+    "migrateFileDetected": "Arquivo de migração da Neon 2 detectado",
+    "nep6FileDetected": "Arquivo de backup NEP-6 detectado",
     "scanButtonLabel": "Escanear QR code",
     "title": "Importar carteira"
   },
@@ -542,11 +600,11 @@
     "addAnotherAddress": "Adicionar outro endereço",
     "addressLabel": "Endereço",
     "deleteButton": "Deletar Contato",
-    "deleteContact": "DELETAR CONTATO",
+    "deleteContact": "Deletar contato",
     "deleteContactAlert": "Tem certeza que deseja deletar este contato?",
     "deleteContactSubtitle": "Deletar um contato removerá todos os seus endereços da lista de contatos e é permanente.",
     "nameInvalid": "O nome deve ter no mínimo 1 caractere e menos de 20 caracteres",
-    "nameLabel": "NOME",
+    "nameLabel": "Nome",
     "namePlaceholder": "Digite o nome do contato",
     "title": {
       "create": "Criar contato",
@@ -568,18 +626,18 @@
   "persistNetwork": {
     "connected": "Conexão boa",
     "createTitle": "Rede customizada",
-    "delete": "Deletar Rede",
+    "deleteNetworkButtonLabel": "Deletar rede",
     "editTitle": "Editar {{networkName}}",
     "inputLabels": {
-      "name": "Nome da Rede",
-      "nameDescription": "(Máximo 20 Caracteres)",
-      "url": "Nova URL"
+      "name": "Nome",
+      "nameDescription": "(máx. de 20 caracteres)",
+      "url": "URL"
     },
     "inputPlaceholder": {
-      "name": "Digite o Nome da Rede",
-      "url": "Exemplo: https://mainnet1.neo.coz.io:443"
+      "name": "Digite o nome",
+      "url": "https://mainnet1.neo.coz.io:443"
     },
-    "invalidName": "O nome deve ter no mínimo 1 caractere e menos de 20 caracteres",
+    "invalidName": "O nome deve ter no mínimo 1 caractere e no máximo 20 caracteres",
     "invalidUrl": "URL inválida",
     "notConnected": "Não conectado"
   },
@@ -590,17 +648,11 @@
   },
   "quickTools": {
     "buyAndSellTokens": {
-      "title": "Comprar + Vender tokens"
+      "title": "Comprar + vender tokens"
     },
     "hardware": {
       "connectTitle": "Conectar carteira de hardware",
       "disconnectTitle": "Desconectar carteira de hardware"
-    },
-    "neo3NeoXBridge": {
-      "title": "Bridge de tokens (Neo 3 e Neo X)"
-    },
-    "neo3Vote": {
-      "title": "Votação Neo 3"
     },
     "qrCode": {
       "title": "Escanear QR code"
@@ -709,7 +761,7 @@
     "successContent": {
       "description": "Seus tokens foram enviados com sucesso!",
       "detailsLabel": "Detalhes da transação",
-      "helpButtonLabel": "Precisa de ajuda? Converse conosco",
+      "helpButtonLabel": "Precisa de ajuda?",
       "saveContactButtonLabel": "Salvar contato",
       "title": "Detalhes do envio",
       "transactionHashLabel": "Hash da transação",
@@ -720,10 +772,18 @@
     "transactionHashLabel": "Hash da transação",
     "transactionLabel": "Transação {{ order }}"
   },
+  "sendTipCustomAmount": {
+    "amountInputLabel": "Valor da gorjeta",
+    "amountInputPlaceholder": "Insira o valor da gorjeta",
+    "description": "Defina um valor de gorjeta personalizado ou volte ao padrão de {{ percentage }}% da transação.",
+    "minAmountError": "O valor da gorjeta deve ser de pelo menos {{ amount }} {{ tokenSymbol }}",
+    "resetButtonLabel": "Redefinir para {{ percentage }}%",
+    "title": "Editar valor da gorjeta"
+  },
   "sendTipUncheckedConfirmation": {
     "description": "A COZ adora criar produtos para nossa comunidade de usuários. Gorjetas são uma ótima forma de mostrar ao time que você aprecia o nosso trabalho e nos permite manter a carteira livre de influências externas. Por que não dar uma moeda aos seus devs?",
-    "keepTip": "Manter Gorjeta (Recomendado)",
-    "removeTip": "Remover Gorjeta",
+    "keepTipButtonLabel": "Manter gorjeta (recomendado)",
+    "removeTipButtonLabel": "Remover gorjeta",
     "subtitle": "Benefícios da gorjeta",
     "title": "Gorjeta"
   },
@@ -740,21 +800,20 @@
   "stellarTrustilneTokenSelection": {
     "noTokensFound": "Nenhum token encontrado",
     "placeholderMessage": "Digite para pesquisar tokens",
+    "searchInputLabel": "Token",
     "searchInputPlaceholder": "Buscar um token",
     "title": "Trustline"
   },
   "survey": {
     "descriptionFeedbackSubmitted": "Agradecemos pelo feedback!",
-    "detailsInputLabel": "O que podemos melhorar?",
-    "detailsInputPlaceholder": "Adicione mais detalhes aqui…",
     "dislikeButtonLabel": "Não gostei",
     "error": {
       "storeReviewNotAvailable": "Avaliação da loja não está disponível."
     },
     "likeButtonLabel": "Gostei",
+    "liveChatGreeting": "Que pena que a Neon não atendeu às suas expectativas. O que podemos melhorar? Conte para nós o que aconteceu e nossa equipe entrará em contato.",
     "notNowButtonLabel": "Não agora",
     "requestReview": "Curtindo Neon? Deixa uma avaliação para gente, ajuda a gente muito!",
-    "submitButtonLabel": "Enviar",
     "title": "Como foi sua experiência?",
     "titleFeedbackSubmitted": "Obrigado!"
   },
@@ -768,8 +827,9 @@
     },
     "extraIdToReceive": "Tag de destino/memo",
     "failed": "Falhou",
-    "help": "Precisa de ajuda? Converse conosco",
+    "help": "Precisa de ajuda? Suporte ao vivo",
     "log": "Log do swap",
+    "notFound": "Não foi possível carregar os detalhes deste swap",
     "pending": "Pendente…",
     "processingInfo": "Nosso objetivo é concluir swaps em menos de 7 minutos",
     "receivingAddress": "Endereço de recebimento",
@@ -797,13 +857,14 @@
   },
   "swapExplanation": {
     "description1": "Troque tokens por outros tokens, entre blockchains, sem usar uma exchange.",
-    "description2": "Trocar tokens diretamente e imediatamente na NEON é conveniente e permite que você economize tempo e pague taxas mais baixas.",
-    "help": "Precisa de ajuda? Converse conosco",
+    "description2": "Trocar tokens diretamente e imediatamente na Neon é conveniente e permite que você economize tempo e pague taxas mais baixas.",
+    "help": "Precisa de ajuda? Suporte ao vivo",
     "title": "Como o swap funciona?"
   },
   "tokenSelection": {
     "balanceLabel": "Saldo",
     "emptyList": "Nenhum token",
+    "inputLabel": "Token",
     "inputPlaceholder": "Procure um token…",
     "title": "Tokens",
     "tokenLabel": "Token"

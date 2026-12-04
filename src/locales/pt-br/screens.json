@@ -2,7 +2,7 @@
   "account": {
     "blockHeightTitle": "Altura do bloco {{ blockchain }}",
     "buttons": {
-      "buyAndSell": "Comprar + Vender",
+      "buyAndSell": "Comprar + vender",
       "neo3NeoXBridge": "Bridge",
       "neo3Vote": "Votação Neo 3",
       "receive": "Receber",
@@ -32,8 +32,10 @@
     }
   },
   "accountAssets": {
+    "actionsButtonLabel": "Ações",
     "balanceLabel": "Saldo",
     "lastUpdatedLabel": "Última atualização",
+    "refreshButtonLabel": "Atualizar",
     "tabs": {
       "activeLabel": "Ativo",
       "hiddenLabel": "Oculto"
@@ -50,7 +52,7 @@
   },
   "accountNfts": {
     "emptyList": "Nenhum NFT para listar",
-    "title": "NFTS"
+    "title": "NFTs"
   },
   "accountSettings": {
     "customize": "Personalizar conta",
@@ -108,7 +110,7 @@
       "buyTokens": "Comprar tokens",
       "sellTokens": "Vender tokens"
     },
-    "title": "Comprar + Vender"
+    "title": "Comprar + vender"
   },
   "contact": {
     "title": "Contato",
@@ -121,11 +123,13 @@
   "createWalletStep1": {
     "body1": "Este conjunto de palavras secretas facilita o backup e a restauração de sua conta. Isso torna sua carteira realmente segura",
     "body2": "É muito importante que você lembre sua frase corretamente, então iremos ajudá-lo com isso. Se estiver com pressa, pode fazer isso em outro momento.",
-    "body3": "Dê à sua carteira um nome memorável e está pronto para começar!",
+    "body3": "Dê à sua carteira um nome memorável.",
+    "body4": "Escolha as blockchains para as quais deseja criar contas e está pronto para começar!",
     "createWallet": "Criar Carteira",
     "label1": "Gerar frase de segurança",
     "label2": "Confirmar frase de segurança",
     "label3": "Dê um nome à sua carteira",
+    "label4": "Selecionar blockchains",
     "title": "Criar Carteira"
   },
   "createWalletStep2": {
@@ -136,7 +140,7 @@
     "dialogDismiss": "OK, eu entendo",
     "dialogTitle": "Certifique-se de manter sua frase de segurança segura",
     "label": "Gerar frase de segurança",
-    "oneOfThree": "1 de 3",
+    "oneOfFour": "1 de 4",
     "title": "Criar Carteira"
   },
   "createWalletStep3": {
@@ -147,21 +151,23 @@
     "dialog2Title": "Ordem de palavras incorreta",
     "label": "Confirmar frase de segurança",
     "title": "Criar Carteira",
-    "twoOfThree": "2 de 3"
+    "twoOfFour": "2 de 4"
   },
   "createWalletStep4": {
     "body1": "Dê à sua carteira um nome memorável, talvez pudesse ser relacionado ao que você quer usar a carteira, como \"trading\" ou \"investimentos\".",
     "errors": {
-      "name": "Deve ter no mínimo 1 caractere e menos de 21 caracteres"
+      "name": "Deve ter no mínimo 1 caractere e no máximo 20 caracteres"
     },
     "label": "Dê um nome à sua carteira",
-    "labelWalletName": "Nome da Carteira",
-    "threeOfThree": "3 de 3",
-    "title": "Criar Carteira"
+    "labelWalletName": "Nome da carteira",
+    "threeOfFour": "3 de 4",
+    "title": "Criar carteira"
   },
   "createWalletStep5": {
     "continueButtonLabel": "Criar Agora",
-    "subtitle": "Selecione a blockchain desejada para sua nova conta",
+    "fourOfFour": "4 de 4",
+    "label": "Selecionar blockchains",
+    "subtitle": "Selecione quais blockchains você deseja usar nesta carteira.",
     "title": "Criar Carteira"
   },
   "createWalletStep6": {
@@ -179,18 +185,19 @@
   },
   "import": {
     "enterAnAddress": "Digite um endereço, chave criptografada, chave privada ou palavras mnemônicas",
+    "label": "Informações",
     "mnemonicComplete": "Mnemônico completo",
     "mnemonicIncorrect": "Mnemônico incorreto",
     "placeholder": "Digite aqui…",
     "title": "Importar"
   },
   "more": {
-    "chatWithUsButtonLabel": "Converse conosco",
     "contactsButtonLabel": "Contatos",
     "createWalletButtonLabel": "Criar carteira",
+    "discordButtonLabel": "Entrar no Discord",
     "helpButtonLabel": "Ajuda",
     "importButtonLabel": "Importar",
-    "openSupportTicketButtonLabel": "Abrir ticket de suporte",
+    "liveSupportButtonLabel": "Suporte ao vivo",
     "privatePolicyButtonLabel": "Política de privacidade",
     "settingsButtonLabel": "Configurações",
     "title": "Mais opções"
@@ -290,6 +297,9 @@
     "actionsButtonLabel": "Ações",
     "emptyListBody": "Você está atualizado!",
     "emptyListTitle": "Nada para ver aqui",
+    "providerLabels": {
+      "system": "Sistema"
+    },
     "relatedAccountLabel": "Conta:",
     "relatedAddressLabel": "Endereço:",
     "title": "Notificações"
@@ -348,6 +358,7 @@
       "noFunction": "Não há ação disponível para este item. Por favor, contate nosso suporte."
     },
     "idleResultDescription": "Procurando por algo?",
+    "inputLabel": "Busca",
     "inputPlaceholder": "Digite sua busca…",
     "resetButtonLabel": "Redefinir",
     "resultDescription": "Você pode estar interessado nestes tópicos:",
@@ -388,7 +399,8 @@
       "feeError": "Erro ao calcular a taxa",
       "insufficientFunds": "Você não tem saldo suficiente",
       "invalidKey": "Houve um erro com a chave da conta",
-      "noAmountToTip": "Não há saldo suficiente para pagar a gorjeta",
+      "memoRequired": "O destinatário exige um memo, preencha o campo de memo e tente novamente",
+      "noAmountToTip": "Saldo insuficiente para pagar a gorjeta",
       "noFiatPriceToTip": "Preço fiat não encontrado para a gorjeta",
       "noTokenToTip": "Sem token para pagar a gorjeta",
       "sendError": "Falha ao enviar a transação",
@@ -400,8 +412,10 @@
       "title": "Transferência concluída"
     },
     "tipCheckbox": {
-      "tipCheckboxLabel": "Desejo apoiar a COZ com uma gorjeta de {{ amount }} {{ tokenSymbol }} ({{ fiatAmount }})",
-      "tipCheckboxOptionalLabel": "*Opcional"
+      "editButtonLabel": "Editar valor",
+      "tipCheckboxLabel": "Quero apoiar a COZ com uma gorjeta de {{ percentage }}% de {{ amount }} {{ tokenSymbol }} ({{ fiatAmount }})",
+      "tipCheckboxOptionalLabel": "*Opcional",
+      "tipCustomAmountCheckboxLabel": "Quero apoiar a COZ com uma gorjeta de {{ amount }} {{ tokenSymbol }} ({{ fiatAmount }})"
     },
     "title": "Enviar tokens"
   },
@@ -410,12 +424,12 @@
       "personalisation": {
         "currencyButtonLabel": "Moeda",
         "languageButtonLabel": "Idioma",
-        "networkConfigurationButtonLabel": "Configuração de Rede",
+        "networkConfigurationButtonLabel": "Configuração de rede",
         "title": "Personalização"
       },
       "security": {
-        "backupButtonLabel": "Backup NEON",
-        "importBackupButtonLabel": "Importar Backup NEON",
+        "backupButtonLabel": "Backup Neon",
+        "importBackupButtonLabel": "Importar backup",
         "title": "Segurança",
         "verificationButtonLabel": "Verificação",
         "verificationSubtitle": {
@@ -455,69 +469,63 @@
     "emptyList": "Nenhuma trustline encontrada",
     "title": "Stellar Trustline"
   },
-  "supportTicket": {
-    "descriptionLabel": "Descrição",
-    "descriptionPlaceholder": "Descreva seu problema…",
-    "emailLabel": "Email",
-    "emailPlaceholder": "Digite seu email…",
-    "errors": {
-      "descriptionRequired": "É necessário descrever o processo.",
-      "emailRequired": "Email é obrigatório",
-      "invalidEmail": "Por favor, digite um endereço de email válido",
-      "nameRequired": "Nome é obrigatório",
-      "submitError": "Ocorreu um erro ao enviar seu ticket. Tente novamente mais tarde."
-    },
-    "nameLabel": "Nome",
-    "namePlaceholder": "Digite seu nome…",
-    "submitTicketButtonLabel": "Enviar ticket",
-    "successToast": "Recebemos seu ticket de suporte e entraremos em contato em breve.",
-    "title": "Abrir ticket de suporte"
-  },
   "swap": {
-    "form": {
-      "accountToUseModalTitle": "Selecione uma conta de origem",
-      "accountToUseTitle": "Enviar daqui",
-      "addressToReceiveModalTitle": "Selecione uma conta de recebimento",
-      "addressToReceiveTitle": "Receber aqui",
+    "amountsCard": {
       "amountPlaceholder": "0.00",
       "amountToReceiveDescription": "(depois das taxas)",
       "amountToReceiveTitle": "Quantidade que você receberá",
       "amountToUseTitle": "Quantidade",
       "amounts": "Quantidades",
-      "assets": "Ativos",
       "balanceLabel": "Saldo",
-      "buttonSubmitLabel": "Fazer swap agora",
-      "errors": {
-        "amountMax": "Quantidade muito alta. Quantidade máxima é {{amount}}",
-        "amountMin": "Quantidade muito baixa. Quantidade mínima é {{amount}}",
-        "insufficientFunds": "Você não tem saldo suficiente",
-        "insufficientFundsFee": "Você não tem saldo suficiente para pagar a taxa",
-        "invalidAddress": "Endereço do destinatário inválido",
-        "invalidExtraIdToReceive": "Tag de destino/memo inválida"
-      },
-      "extraIdToReceive": "Tag de dest./memo",
-      "extraIdToReceiveLabel": "Tag de destino/memo",
-      "extraIdToReceivePlaceholder": "Digite…",
-      "feePlaceholder": "0.00",
-      "minimumAmountTitle": "Mínimo {{amount}}",
-      "openAboutExtraIdToReceive": "Abrir modal sobre tag de destino/memo",
+      "tooltipTitle": "As taxas de câmbio são melhores com valores de swap maiores, experimente!"
+    },
+    "assetsCard": {
+      "addressToReceiveModalTitle": "Selecione uma conta de recebimento",
+      "addressToReceiveTitle": "Receber aqui",
+      "assets": "Ativos",
       "selectPlaceholder": "Selecionar…",
-      "source": "Detalhes da conta",
       "tokenToReceiveModalTitle": "Selecione um token a receber",
       "tokenToReceiveTitle": "Por este",
       "tokenToUseModalTitle": "Selecione um token para fazer swap",
-      "tokenToUseTitle": "Fazer swap deste",
-      "transactionFee": "Taxa de transação"
+      "tokenToUseTitle": "Fazer swap deste"
     },
+    "buttonSubmitLabel": "Fazer swap agora",
+    "errors": {
+      "amountMax": "Quantidade muito alta, quantidade máxima é {{amount}}",
+      "amountMin": "Quantidade muito baixa, quantidade mínima é {{amount}}",
+      "amountZero": "A quantidade deve ser maior que zero",
+      "executionFailed": "Não foi possível concluir o swap. Tente novamente ou entre em contato com o suporte se o problema persistir.",
+      "generic": "Não foi possível preparar este swap. Tente aumentar a quantidade, escolher outro token ou tente novamente mais tarde",
+      "insufficientFunds": "Você não tem saldo suficiente",
+      "insufficientFundsFee": "Você não tem saldo suficiente para pagar a taxa",
+      "invalidAddress": "Endereço do destinatário inválido",
+      "noQuotesAvailable": "Nenhuma cotação disponível para este swap, tente uma quantidade ou token diferente"
+    },
+    "extraIdCard": {
+      "extraIdToReceiveLabel": "Tag de destino/memo",
+      "extraIdToReceivePlaceholder": "Digite…",
+      "openAboutExtraIdToReceive": "Abrir modal sobre tag de destino/memo"
+    },
+    "feePlaceholder": "0.00",
+    "onlyMainnetWarning": "O swap está disponível apenas na Mainnet. Altere a rede para Mainnet para continuar.",
     "restartButtonLabel": "Reiniciar",
-    "title": "Fazer swap de tokens",
-    "tooltips": {
-      "experimentHigherAmounts": "As taxas de câmbio são melhores com valores de swap maiores, experimente!"
+    "sourceCard": {
+      "accountToUseModalTitle": "Selecione uma conta de origem",
+      "accountToUseTitle": "Enviar daqui",
+      "selectPlaceholder": "Selecionar…",
+      "source": "Detalhes da conta"
     },
+    "stellarTrustlineWarnings": {
+      "receiver": "Para receber {{token}} na Stellar, a conta de destino deve ter uma Trustline ativa para este token. Caso contrário o swap falhará. Você pode cadastrar uma Trustline na tela de sua conta.",
+      "source": "Para fazer swap de {{token}} na Stellar, a conta de origem deve ter uma Trustline ativa para este token. Caso contrário o swap falhará. Você pode cadastrar uma Trustline na tela de sua conta."
+    },
+    "title": "Fazer swap de tokens",
+    "transactionFee": "Taxa de transação",
     "viewExplanationButtonLabel": "Ver explicação"
   },
   "wallet": {
     "addNewAccountButtonLabel": "Adicionar nova conta",
+    "addedAccountSuccessMessage": "Conta adicionada com sucesso",
     "moreButtonLabel": "Mais"
   },
   "walletBackupStep1": {
@@ -559,10 +567,13 @@
     "title": "Configurações da Carteira"
   },
   "wallets": {
+    "actionsButtonLabel": "Ações",
     "createFirstWallet": "Criar primeira carteira",
+    "goToNotificationsButtonLabel": "Ir para notificações",
     "incompleteBalanceWarningButton": "OK, eu entendo",
     "incompleteBalanceWarningText": "Não conseguimos recuperar dados de preço para todos os seus tokens, portanto o total pode não ser preciso",
     "incompleteBalanceWarningTitle": "Dados de preço incompletos",
+    "showIncompleteBalanceWarningButtonLabel": "Mostrar aviso de dados de preço incompletos",
     "walletBackupButtonLabel": "carteira sem backup"
   }
 }

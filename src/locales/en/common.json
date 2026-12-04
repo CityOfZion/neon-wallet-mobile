@@ -1,49 +1,22 @@
 {
-  "blockchainServices": {
-    "arbitrum": {
-      "accountName": "Arbitrum Account",
-      "label": "Arbitrum"
-    },
-    "base": {
-      "accountName": "Base Account",
-      "label": "Base"
-    },
-    "bitcoin": {
-      "accountName": "Bitcoin Account",
-      "label": "Bitcoin"
-    },
-    "ethereum": {
-      "accountName": "Ethereum Account",
-      "label": "Ethereum"
-    },
-    "neo3": {
-      "accountName": "Neo 3 Account",
-      "label": "Neo 3"
-    },
-    "neoLegacy": {
-      "accountName": "Neo Legacy Account",
-      "label": "Neo Legacy"
-    },
-    "neox": {
-      "accountName": "Neo X Account",
-      "label": "Neo X"
-    },
-    "polygon": {
-      "accountName": "Polygon Account",
-      "label": "Polygon"
-    },
-    "solana": {
-      "accountName": "Solana Account",
-      "label": "Solana"
-    },
-    "stellar": {
-      "accountName": "Stellar Account",
-      "label": "Stellar"
-    }
+  "account": {
+    "defaultName": "Account {{accountNumber}}"
+  },
+  "blockchain": {
+    "arbitrum": "Arbitrum",
+    "base": "Base",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "neo3": "Neo 3",
+    "neoLegacy": "Neo Legacy",
+    "neox": "Neo X",
+    "polygon": "Polygon",
+    "solana": "Solana",
+    "stellar": "Stellar"
   },
   "deeplink": {
     "errors": {
-      "firstTime": "You must go to the onboarding process first. Try again after you finish it."
+      "firstTime": "Set up a wallet in Neon first, then open the link again."
     }
   },
   "errors": {
@@ -130,15 +103,19 @@
     "view": ["see", "look at", "observe", "watch"]
   },
   "wallet": {
-    "encryptedName": "Encrypted Wallet",
-    "firstWalletName": "My First Wallet",
-    "importedName": "Imported Wallet",
-    "ledgerName": "Ledger Wallet",
-    "mnemonicWalletName": "Mnemonic Wallet",
-    "watchAccount": "Watch Account"
+    "encryptedName": "Encrypted wallet",
+    "firstWalletName": "My first wallet",
+    "importedName": "Imported wallet",
+    "ledgerName": "Ledger wallet",
+    "migratedAccountLabel": "Migrated account",
+    "migratedContactName": "Migrated contact",
+    "migratedWalletName": "Migrated wallet",
+    "mnemonicWalletName": "Mnemonic wallet",
+    "watchAccount": "Watch account"
   },
   "walletConnect": {
     "errorsByCode": {
+      "NO_ACCOUNTS": "No account was found for this connection. Please select a valid account and try again.",
       "NO_SERVICE": "The dApp is trying to connect to a different blockchain or network than the one selected.",
       "UNEXPECTED_ERROR": "An unexpected error occurred. Please try again or contact support."
     }

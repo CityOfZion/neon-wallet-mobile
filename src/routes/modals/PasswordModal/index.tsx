@@ -1,3 +1,4 @@
+import { BSUtilsHelper } from '@cityofzion/blockchain-service'
 import { Keyboard, Text, View } from 'react-native'
 
 import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
@@ -6,7 +7,6 @@ import { TwButton } from '@/components/TwButton'
 import { TwInput } from '@/components/TwInput'
 
 import { AppError } from '@/helpers/ErrorHelper'
-import { UtilsHelper } from '@/helpers/UtilsHelper'
 
 import { useActions } from '@/hooks/useActions'
 
@@ -14,7 +14,7 @@ import { ModalLayout } from '@/layouts/ModalLayout'
 
 import type { TRootStackScreenProps } from '@/types/stacks'
 
-type TActionData = {
+type TActionsData = {
   password: string
 }
 
@@ -22,17 +22,17 @@ export const PasswordModal = ({ route, navigation }: TRootStackScreenProps<'Pass
   const { title, description, inputProps, buttonProps, bannerProps, onConfirm, onError, onRequestClose, onSuccess } =
     route.params
 
-  const { actionData, actionState, handleAct, setError, setDataWrapper } = useActions<TActionData>({
+  const { actionData, actionState, handleAct, setError, setDataWrapper } = useActions<TActionsData>({
     password: '',
   })
 
   const handlePress = async () => {
     try {
       Keyboard.dismiss()
-      await UtilsHelper.sleep(500)
+      await BSUtilsHelper.wait(500)
       await onConfirm(actionData.password)
       navigation.goBack()
-      await UtilsHelper.sleep(500)
+      await BSUtilsHelper.wait(500)
       await onSuccess()
     } catch (error: any) {
       setError('password', AppError.wrap(error).message)

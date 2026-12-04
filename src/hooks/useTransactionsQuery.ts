@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 
 import type { TGetTransactionsByAddressResponse } from '@cityofzion/blockchain-service'
 import { hasFullTransactions } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import * as dateFns from 'date-fns'
 
@@ -13,7 +14,6 @@ import { useLanguageSelector, useSelectedNetworkSelector } from '@/hooks/useSett
 
 import { useHiddenTokensByBlockchainSelector, usePendingTransactionsSelector } from './useUtilitySelector'
 
-import type { TBlockchainServiceKey } from '@/types/blockchain'
 import type {
   TUseTransactionsGroupedTransactionsByDate,
   TUseTransactionsQueryBuildTransactionsQueryKeyParams,
@@ -45,7 +45,7 @@ export const buildTransactionsQueryKey = ({
 async function fetchTransaction({ account, dateFrom, dateTo, page }: TUseTransactionsQueryFetchTransactionParams) {
   const blockchainService = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[account.blockchain]
 
-  let response: TGetTransactionsByAddressResponse<TBlockchainServiceKey>
+  let response: TGetTransactionsByAddressResponse<TBSServiceName>
 
   if (dateFrom && dateTo && hasFullTransactions(blockchainService)) {
     const dateNow = new Date()
@@ -117,7 +117,8 @@ export const useTransactionsQuery = ({ account, dateFrom, dateTo }: TUseTransact
 
     const groupedDataByDates = new Map<string, TUseTransactionsGroupedTransactionsByDate>()
 
-    sortedTransactions.forEach(transaction => {
+    sortedTransactions.forEach(originalTransaction => {
+      let transaction = originalTransaction
       const hiddenTokens = hiddenTokensByBlockchain[transaction.blockchain]
       const service = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[transaction.blockchain]
 
@@ -127,18 +128,24 @@ export const useTransactionsQuery = ({ account, dateFrom, dateTo }: TUseTransact
         }
 
         if (transaction.view === 'utxo') {
-          transaction.inputs = transaction.inputs.filter(({ token }) => !isHiddenToken(token.hash))
-          transaction.outputs = transaction.outputs.filter(({ token }) => !isHiddenToken(token.hash))
+          transaction = {
+            ...transaction,
+            inputs: transaction.inputs.filter(({ token }) => !isHiddenToken(token.hash)),
+            outputs: transaction.outputs.filter(({ token }) => !isHiddenToken(token.hash)),
+          }
         } else {
-          transaction.events = transaction.events.filter(event => {
-            if (event.eventType !== 'token') return true
+          transaction = {
+            ...transaction,
+            events: transaction.events.filter(event => {
+              if (event.eventType !== 'token') return true
 
-            const tokenHash = event.token?.hash
+              const tokenHash = event.token?.hash
 
-            if (!tokenHash) return true
+              if (!tokenHash) return true
 
-            return !isHiddenToken(tokenHash)
-          })
+              return !isHiddenToken(tokenHash)
+            }),
+          }
         }
       }
 

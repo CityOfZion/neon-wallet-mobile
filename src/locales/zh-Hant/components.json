@@ -2,10 +2,13 @@
   "accountCard": {
     "accountPlaceholder": "我的帳戶",
     "address": "地址",
-    "balance": "餘額"
+    "balance": "餘額",
+    "showQrCodeButtonLabel": "顯示 QR 碼"
   },
   "accountSelectionAccordion": {
+    "deselectAllButtonLabel": "取消全選",
     "notFoundLabel": "找不到帳戶或已存在，請檢查您的輸入並稍後再試。",
+    "selectAllButtonLabel": "全選",
     "selectedOfTotal": "已選擇 {{selectedCount}} / 共 {{totalCount}} 個地址"
   },
   "accountTransactionsTransactionCard": {
@@ -38,6 +41,8 @@
     "value": "價值"
   },
   "blockchainList": {
+    "deselectAllButtonLabel": "取消全選",
+    "selectAllButtonLabel": "全選",
     "xExisting": "已有 {{amount}} 個"
   },
   "modalLayout": {
@@ -58,14 +63,15 @@
     "backButtonLabel": "返回"
   },
   "screenLayoutBars": {
-    "customMode": "自訂網路模式",
-    "noInternet": "沒有網路連線",
-    "testnetMode": "測試網路模式",
-    "warning": "警告"
+    "noInternetLabel": "沒有網路",
+    "nonMainnetLabel_one": "非主網網路",
+    "nonMainnetLabel_other": "非主網網路",
+    "warningLabel": "警告"
   },
   "sendDetails": {
     "amountLabel": "數量",
     "detailsLabel": "交易詳情",
+    "memoLabel": "備註",
     "recipientLabel": "接受者",
     "saveContactButtonLabel": "保存聯絡人",
     "totalFeeLabel": "總費用",
@@ -75,6 +81,10 @@
   },
   "setup": {
     "accountTasksManager": {
+      "useBNeoShutdownNotificationProcess": {
+        "description": "BNeo 將於 2026 年 8 月 1 日關閉。GAS 分發已停止。請立即兌換您的 BNeo，以避免失去對資金的存取權限。",
+        "title": "BNeo 即將關閉！"
+      },
       "useFraudulentTokensNotificationProcess": {
         "notificationDescription": "我們已識別出「{{ value }}」，它已被社群標記為詐騙代幣。我們建議隱藏它並避免任何形式的互動。",
         "notificationTitle": "「{{ value }}」是詐騙代幣！"
@@ -95,7 +105,7 @@
     },
     "walletTasksManager": {
       "useBackupReminderNotificationProcess": {
-        "notificationDescription": "我們建議在\"更多 > 設定 > 安全性 > 備份 NEON\"中建立新的備份檔案以保護您的錢包。為了增強安全性，您還可以在\"錢包 > 三點 > 備份助記詞\"中手動匯出助記詞，並在\"錢包 > 帳戶 > 三點 > 匯出金鑰\"中匯出私密金鑰。",
+        "notificationDescription": "我們建議在\"更多 > 設定 > 安全性 > 備份 Neon\"中建立新的備份檔案以保護您的錢包。為了增強安全性，您還可以在\"錢包 > 三點 > 備份助記詞\"中手動匯出助記詞，並在\"錢包 > 帳戶 > 三點 > 匯出金鑰\"中匯出私密金鑰。",
         "notificationTitle": "建立新的備份檔案！"
       }
     }
@@ -106,6 +116,12 @@
     "quickToolsButtonLabel": "快速工具",
     "searchStackButtonLabel": "搜尋",
     "walletsStackButtonLabel": "錢包"
+  },
+  "transactionMemoActionStep": {
+    "invalidMemo": "備註對於此區塊鏈來說過長",
+    "optionalLabel": "*可選",
+    "placeholder": "輸入備註…",
+    "title": "備註"
   },
   "twAccountList": {
     "emptyList": "找不到帳戶"

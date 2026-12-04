@@ -2,10 +2,13 @@
   "accountCard": {
     "accountPlaceholder": "我的账户",
     "address": "地址",
-    "balance": "余额"
+    "balance": "余额",
+    "showQrCodeButtonLabel": "显示二维码"
   },
   "accountSelectionAccordion": {
+    "deselectAllButtonLabel": "取消全选",
     "notFoundLabel": "未找到账户或已存在，请检查输入稍后再试。",
+    "selectAllButtonLabel": "全选",
     "selectedOfTotal": "已选择{{selectedCount}}个，共{{totalCount}}个地址"
   },
   "accountTransactionsTransactionCard": {
@@ -38,6 +41,8 @@
     "value": "价值"
   },
   "blockchainList": {
+    "deselectAllButtonLabel": "取消全选",
+    "selectAllButtonLabel": "全选",
     "xExisting": "已有{{amount}}个"
   },
   "modalLayout": {
@@ -58,14 +63,15 @@
     "backButtonLabel": "返回"
   },
   "screenLayoutBars": {
-    "customMode": "自定义网络模式",
-    "noInternet": "无网络连接",
-    "testnetMode": "测试网模式",
-    "warning": "警告"
+    "noInternetLabel": "无网络",
+    "nonMainnetLabel_one": "非主网网络",
+    "nonMainnetLabel_other": "非主网网络",
+    "warningLabel": "警告"
   },
   "sendDetails": {
     "amountLabel": "数量",
     "detailsLabel": "交易详情",
+    "memoLabel": "备注",
     "recipientLabel": "接受者",
     "saveContactButtonLabel": "保存联系人",
     "totalFeeLabel": "总费用",
@@ -75,6 +81,10 @@
   },
   "setup": {
     "accountTasksManager": {
+      "useBNeoShutdownNotificationProcess": {
+        "description": "BNeo 将于 2026 年 8 月 1 日关闭。GAS 分发已经停止。请立即兑换您的 BNeo，以避免失去对资金的访问权限。",
+        "title": "BNeo 即将关闭！"
+      },
       "useFraudulentTokensNotificationProcess": {
         "notificationDescription": "我们已识别出 “{{ value }}”，它已被社区标记为欺诈代币。我们建议隐藏它并避免任何形式的交互。",
         "notificationTitle": "“{{ value }}” 是欺诈代币！"
@@ -95,7 +105,7 @@
     },
     "walletTasksManager": {
       "useBackupReminderNotificationProcess": {
-        "notificationDescription": "我们建议在\"更多 > 设置 > 安全 > 备份 NEON\"中创建新的备份文件以保护您的钱包。为了增强安全性，您还可以在\"钱包 > 三点 > 备份助记词\"中手动导出助记词，并在\"钱包 > 账户 > 三点 > 导出密钥\"中导出私钥。",
+        "notificationDescription": "我们建议在\"更多 > 设置 > 安全 > 备份 Neon\"中创建新的备份文件以保护您的钱包。为了增强安全性，您还可以在\"钱包 > 三点 > 备份助记词\"中手动导出助记词，并在\"钱包 > 账户 > 三点 > 导出密钥\"中导出私钥。",
         "notificationTitle": "创建新的备份文件！"
       }
     }
@@ -106,6 +116,12 @@
     "quickToolsButtonLabel": "快捷工具",
     "searchStackButtonLabel": "搜索",
     "walletsStackButtonLabel": "钱包"
+  },
+  "transactionMemoActionStep": {
+    "invalidMemo": "备注对于此区块链来说过长",
+    "optionalLabel": "*可选",
+    "placeholder": "输入备注…",
+    "title": "备注"
   },
   "twAccountList": {
     "emptyList": "未找到账户"

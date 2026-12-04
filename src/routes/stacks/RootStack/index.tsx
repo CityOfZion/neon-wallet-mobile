@@ -107,6 +107,10 @@ export const RootStack = () => {
           }
         />
         <RootNavigator.Screen
+          name="SendTipCustomAmountModal"
+          getComponent={() => require('@/routes/modals/SendTipCustomAmountModal').SendTipCustomAmountModal}
+        />
+        <RootNavigator.Screen
           name="SendConfirmModal"
           getComponent={() => require('@/routes/modals/SendConfirmModal').SendConfirmModal}
         />
@@ -200,6 +204,26 @@ export const RootStack = () => {
         <RootNavigator.Screen
           name="ImportBackupModal"
           getComponent={() => require('@/routes/modals/ImportBackupModal').ImportBackupModal}
+        />
+        <RootNavigator.Screen
+          name="Nep6BackupImportAccountSelectionModal"
+          getComponent={() =>
+            require('@/routes/modals/Nep6BackupImportAccountSelectionModal').Nep6BackupImportAccountSelectionModal
+          }
+        />
+        <RootNavigator.Screen
+          name="Nep6BackupImportPasswordModal"
+          getComponent={() => require('@/routes/modals/Nep6BackupImportPasswordModal').Nep6BackupImportPasswordModal}
+        />
+        <RootNavigator.Screen
+          name="MigrateFromNeon2AccountSelectionModal"
+          getComponent={() =>
+            require('@/routes/modals/MigrateFromNeon2AccountSelectionModal').MigrateFromNeon2AccountSelectionModal
+          }
+        />
+        <RootNavigator.Screen
+          name="MigrateFromNeon2PasswordModal"
+          getComponent={() => require('@/routes/modals/MigrateFromNeon2PasswordModal').MigrateFromNeon2PasswordModal}
         />
         <RootNavigator.Screen
           name="CreateBackupModal"

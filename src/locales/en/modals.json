@@ -59,6 +59,7 @@
     "errors": {
       "invalidAddress": "Invalid address for {{ blockchain }}"
     },
+    "inputLabel": "Address",
     "inputPlaceholder": "Enter address…",
     "title": "Select an address"
   },
@@ -78,15 +79,15 @@
     "labels": {
       "back": "Go back"
     },
+    "mercuryo": {
+      "description": "All other data is handled by our on/ off ramp partner:",
+      "link": "About Mercuryo's service"
+    },
     "sumsub": {
       "description": "Your KYC data is encrypted and used by our KYC partner:",
       "link": "About Sumsub's service"
     },
-    "title": "About your data",
-    "unlimit": {
-      "description": "All other data is handled by our on/ off ramp partner:",
-      "link": "About Unlimit's service"
-    }
+    "title": "About your data"
   },
   "buyAndSellTokensAccounts": {
     "description": "Copy the address of the account you want your purchased tokens to go into:",
@@ -103,7 +104,7 @@
     "aboutData": "<1>This process uses an embedded widget.</1> When buying and selling tokens, some personal data might be requested for KYC purposes. <2>Larger transactions require a greater amount of KYC data.</2>",
     "buttons": {
       "aboutData": "About your data",
-      "help": "Need help? Chat with us"
+      "help": "Need help? Live support"
     },
     "buyTokens": {
       "alert": "Ensure that the selected account is compatible with your purchased token network!",
@@ -164,6 +165,7 @@
     "errors": {
       "walletCannotDerivate": "This wallet cannot create accounts"
     },
+    "successMessage": "Account added successfully",
     "title": "Add new account"
   },
   "createBackup": {
@@ -183,7 +185,7 @@
       "savePasswordButtonLabel": "Save Password QR code",
       "submitButtonLabel": "Back to Settings"
     },
-    "title": "Backup NEON"
+    "title": "Backup Neon"
   },
   "createPassword": {
     "errors": {
@@ -200,6 +202,7 @@
     },
     "connectLabel": "Connect",
     "errors": {
+      "connectionFailed": "Could not connect to the dApp. Please check the URI and try again.",
       "invalidUrl": "Invalid URI",
       "timeout": "The connection request has timed out.",
       "unsupportedNamespaceKey": "The dApp is trying to connect to an unsupported blockchain or network."
@@ -227,6 +230,11 @@
     "title": "Connect with a dApp"
   },
   "dappPermission": {
+    "antiMevSwitch": {
+      "antiMevDisableUrlNotFoundError": "Unable to disable Anti-MEV: no standard RPC URL is available for the selected network",
+      "antiMevEnableUrlNotFoundError": "Unable to enable Anti-MEV: no Anti-MEV RPC URL is available for the selected network",
+      "antiMevSwitchLabel": "Anti-MEV"
+    },
     "customContents": {
       "invokeNeo3": {
         "amountDetailsItemLabel": "Amount",
@@ -290,10 +298,12 @@
       "placeholder": "Enter an account name",
       "title": "Account name"
     },
+    "colorLabel": "Color {{ color }}",
     "customizeYourCard": "Customize your card",
     "invalidForm": "You must fill in all the data",
     "invalidName": "Name must be at least 1 character and less than 20 characters",
     "noPremiumThemes": "No premium themes available",
+    "premiumThemeLabel": "Premium theme {{ number }}",
     "selectColor": "Colors",
     "selectPremiumThemesTitle": "Premium themes",
     "title": "Customize account"
@@ -323,7 +333,7 @@
       "detailsTitle": "Export details",
       "detailsTransactionTypesLabel": "Transaction types",
       "detailsTransactionTypesValue": "All transactions",
-      "needHelpButtonLabel": "Need help? Chat with us",
+      "needHelpButtonLabel": "Need help? Live support",
       "title": "Export"
     },
     "timePeriodLabel": "Time period…",
@@ -331,7 +341,7 @@
     "title": "Export"
   },
   "exportKey": {
-    "details": "KEY DETAILS",
+    "details": "Key details",
     "title": "Export Key",
     "unexpectedError": "Unexpected error to get key"
   },
@@ -348,9 +358,12 @@
     "tokenNameLabel": "Name:"
   },
   "importBackup": {
-    "description1": "In the event that you lose access to you wallet, you can import it from a local backup file. Simply locate your local backup file and enter the password you used when you created the backup file and your access will be restored.",
-    "description2": "To start, locate your backup file:",
-    "locateButtonLabel": "Locate backup",
+    "backupFileDetected": "Neon backup file detected",
+    "description1": "You can restore your wallets by importing a Neon backup, NEP-6 backup, or Neon 2 migration file.",
+    "description2": "To start, locate your file:",
+    "locateButtonLabel": "Locate file",
+    "migrateFileDetected": "Neon 2 migration file detected",
+    "nep6FileDetected": "NEP-6 backup file detected",
     "password": {
       "buttonLabel": "Import backup",
       "description": "In order to import your backup file, please provide the password you used to create the backup:",
@@ -360,8 +373,7 @@
       "description": "Backup imported successfully!",
       "submitButtonLabel": "Back to Settings"
     },
-    "successFile": "Backup identified!",
-    "title": "Import NEON Backup"
+    "title": "Import backup"
   },
   "importEncryptedKeySelection": {
     "accountAlreadyExists": "Account already exists",
@@ -379,10 +391,32 @@
   "languageSelection": {
     "title": "Language"
   },
+  "migrateFromNeon2AccountSelection": {
+    "noSelectableAccounts_one": "No accounts available to import. The following account has already been imported:",
+    "noSelectableAccounts_other": "No accounts available to import. The following accounts have already been imported:",
+    "selectLabel_one": "We found the following account to import:",
+    "selectLabel_other": "We found the following accounts to import:",
+    "title": "Migrate from Neon 2"
+  },
+  "migrateFromNeon2Password": {
+    "buttonLabel": "Migrate wallets",
+    "description_one": "Enter the password used to encrypt the selected account.",
+    "description_other": "Enter the passwords used to encrypt the selected accounts.",
+    "importError": "There was an error migrating the accounts.",
+    "inputLabel": "Password",
+    "inputPlaceholder": "Enter password…",
+    "passwordError": "Wrong password",
+    "samePasswordLabel": "Use the same password for all accounts",
+    "success": {
+      "buttonLabel": "View wallets",
+      "description": "Accounts migrated successfully!"
+    },
+    "title": "Migrate from Neon 2"
+  },
   "neo3NeoXBridgeAbout": {
     "description": "Easily bridge your crypto assets between networks, without ever leaving your wallet.",
     "explanation": "Blockchains are independent of each other, and can’t interact with each other - That's where bridges come in. It’s similar in principle to exchanging money while traveling to different countries, a bridge allows you to transfer assets across various blockchains.",
-    "neonAdvantage": "Directly and immediately bridging tokens in NEON is convenient and allows you to save time and pay lower fees.",
+    "neonAdvantage": "Directly and immediately bridging tokens in Neon is convenient and allows you to save time and pay lower fees.",
     "title": "About bridging tokens",
     "warningLabel": "COZ are not maintainers of this bridging process - Neo Global Development is the maintainer."
   },
@@ -411,7 +445,7 @@
       "TXID_NOT_FOUND": "Transaction ID not found",
       "UNEXPECTED_ERROR": "Unexpected error occurred. Please contact support if the issue persists."
     },
-    "helpButtonLabel": "Need help? Chat with us",
+    "helpButtonLabel": "Need help? Live support",
     "receivingAddressLabel": "Receiving address",
     "sendingAddressLabel": "Sending address",
     "statusLabel": "Status",
@@ -495,10 +529,32 @@
     "voteForCozButtonLabel": "Cast your vote for COZ",
     "youCanSupportUsLabel": "If you like using Neon or any of our other products, you may want to support us with your vote to help drive our development."
   },
+  "nep6BackupImportAccountSelection": {
+    "noSelectableAccounts_one": "No accounts available to import. The following account has already been imported:",
+    "noSelectableAccounts_other": "No accounts available to import. The following accounts have already been imported:",
+    "selectLabel_one": "We found the following account to import:",
+    "selectLabel_other": "We found the following accounts to import:",
+    "title": "Import backup"
+  },
+  "nep6BackupImportPassword": {
+    "buttonLabel": "Import backup",
+    "description_one": "Enter the password used to encrypt the selected account.",
+    "description_other": "Enter the passwords used to encrypt the selected accounts.",
+    "importError": "There was an error importing the accounts.",
+    "inputLabel": "Password",
+    "inputPlaceholder": "Enter password…",
+    "passwordError": "Wrong password",
+    "samePasswordLabel": "Use the same password for all accounts",
+    "success": {
+      "buttonLabel": "View wallets",
+      "description": "Accounts imported successfully!"
+    },
+    "title": "Import backup"
+  },
   "networkUrlSelection": {
     "antiMevLabel": "Anti-MEV",
     "blockHeightLabel": "Block height:",
-    "description": "If you’re experiencing performance issues, try selecting a custom network below",
+    "description": "If you're experiencing performance issues, try selecting a custom network below.",
     "latencyLabel": "{{latency}}ms",
     "listLabel": "Network URLs list",
     "refreshButtonLabel": "Refresh",
@@ -517,7 +573,8 @@
     "warningLabel": "Anyone with your mnemonic phrase can access your wallet… keep it safe!"
   },
   "onboardingImport": {
-    "backupImportDescription": "Alternatively, you can restore a wallet from a Neon backup file",
+    "backupFileDetected": "Neon backup file detected",
+    "backupImportDescription": "Alternatively, you can restore a wallet from a Neon backup, NEP-6 backup or Neon 2 migration file",
     "importBackupConfirmPassword": {
       "backupPasswordLabel": "Backup password",
       "backupPasswordPlaceholder": "Enter backup password…",
@@ -528,12 +585,13 @@
     "importDescription": "Enter an address, encrypted key, private key or mnemonic: ",
     "importDetailsLabel": "Import details",
     "importDetailsPlaceholder": "Enter details…",
-    "locateButtonLabel": "Locate backup",
+    "locateButtonLabel": "Locate file",
     "messages": {
       "mnemonicComplete": "Mnemonic complete",
-      "mnemonicIncorrect": "Mnemonic incorrect",
-      "successFile": "Backup located!"
+      "mnemonicIncorrect": "Mnemonic incorrect"
     },
+    "migrateFileDetected": "Neon 2 migration file detected",
+    "nep6FileDetected": "NEP-6 backup file detected",
     "scanButtonLabel": "Scan QR code",
     "title": "Import wallet"
   },
@@ -542,11 +600,11 @@
     "addAnotherAddress": "Add another address",
     "addressLabel": "Address",
     "deleteButton": "Delete Contact",
-    "deleteContact": "DELETE CONTACT",
+    "deleteContact": "Delete contact",
     "deleteContactAlert": "Are you sure you want to delete this contact?",
     "deleteContactSubtitle": "Deleting a contact will remove all their addresses from your contacts list and is permanent.",
     "nameInvalid": "Name must be at least 1 character and less than 20 characters",
-    "nameLabel": "NAME",
+    "nameLabel": "Name",
     "namePlaceholder": "Enter contact name",
     "title": {
       "create": "Create contact",
@@ -568,18 +626,18 @@
   "persistNetwork": {
     "connected": "Connection good",
     "createTitle": "Custom network",
-    "delete": "Delete Network",
+    "deleteNetworkButtonLabel": "Delete network",
     "editTitle": "Edit {{networkName}}",
     "inputLabels": {
-      "name": "Network Name",
-      "nameDescription": "(Max 20 Character)",
-      "url": "New URL"
+      "name": "Name",
+      "nameDescription": "(max. of 20 characters)",
+      "url": "URL"
     },
     "inputPlaceholder": {
-      "name": "Enter Network Name",
-      "url": "Example: https://mainnet1.neo.coz.io:443"
+      "name": "Enter the name",
+      "url": "https://mainnet1.neo.coz.io:443"
     },
-    "invalidName": "Name must be at least 1 character and less than 20 characters",
+    "invalidName": "Name must be at least 1 character and max of 20 characters",
     "invalidUrl": "Invalid URL",
     "notConnected": "Not connected"
   },
@@ -590,17 +648,11 @@
   },
   "quickTools": {
     "buyAndSellTokens": {
-      "title": "Buy + Sell tokens"
+      "title": "Buy + sell tokens"
     },
     "hardware": {
       "connectTitle": "Connect hardware wallet",
       "disconnectTitle": "Disconnect hardware wallet"
-    },
-    "neo3NeoXBridge": {
-      "title": "Bridge tokens (Neo 3 and Neo X)"
-    },
-    "neo3Vote": {
-      "title": "Voting Neo 3"
     },
     "qrCode": {
       "title": "Scan QR code"
@@ -709,7 +761,7 @@
     "successContent": {
       "description": "Your tokens have been sent successfully!",
       "detailsLabel": "Transaction details",
-      "helpButtonLabel": "Need help? Chat with us",
+      "helpButtonLabel": "Need help?",
       "saveContactButtonLabel": "Save contact",
       "title": "Send details",
       "transactionHashLabel": "Transaction hash",
@@ -720,10 +772,18 @@
     "transactionHashLabel": "Transaction hash",
     "transactionLabel": "Transaction {{ order }}"
   },
+  "sendTipCustomAmount": {
+    "amountInputLabel": "Tip amount",
+    "amountInputPlaceholder": "Enter the tip amount",
+    "description": "Set a custom tip amount or reset it to the default of {{ percentage }}% of the transaction.",
+    "minAmountError": "The tip amount must be at least {{ amount }} {{ tokenSymbol }}",
+    "resetButtonLabel": "Reset to {{ percentage }}%",
+    "title": "Edit tip amount"
+  },
   "sendTipUncheckedConfirmation": {
     "description": "COZ loves building products for our community of users. Tips are a great way to show the team that you appreciate their work and allow us to keep the wallet free of external influences. Why not toss a coin to your devs?",
-    "keepTip": "Keep Tip (Recommended)",
-    "removeTip": "Remove Tip",
+    "keepTipButtonLabel": "Keep tip (recommended)",
+    "removeTipButtonLabel": "Remove tip",
     "subtitle": "Benefits of tipping",
     "title": "Tipping"
   },
@@ -740,21 +800,20 @@
   "stellarTrustilneTokenSelection": {
     "noTokensFound": "No tokens found",
     "placeholderMessage": "Type to search tokens",
+    "searchInputLabel": "Token",
     "searchInputPlaceholder": "Search for a token",
     "title": "Trustline"
   },
   "survey": {
     "descriptionFeedbackSubmitted": "Your feedback is really appreciated!",
-    "detailsInputLabel": "What can we do better?",
-    "detailsInputPlaceholder": "Add some more details here…",
     "dislikeButtonLabel": "Dislike",
     "error": {
       "storeReviewNotAvailable": "Store review is not available."
     },
     "likeButtonLabel": "Like",
+    "liveChatGreeting": "Sorry to hear Neon didn't meet your expectations. What could we do better? Tell us what happened and our team will get back to you.",
     "notNowButtonLabel": "Not now",
     "requestReview": "Enjoying Neon? Leave us a review, it really helps!",
-    "submitButtonLabel": "Submit",
     "title": "How was your experience?",
     "titleFeedbackSubmitted": "Thank you!"
   },
@@ -768,8 +827,9 @@
     },
     "extraIdToReceive": "Destination tag/memo",
     "failed": "Failed",
-    "help": "Need help? Chat with us",
+    "help": "Need help? Live support",
     "log": "Swap log",
+    "notFound": "We couldn't load the details of this swap",
     "pending": "Pending…",
     "processingInfo": "We aim to complete swaps in under 7 minutes",
     "receivingAddress": "Receiving address",
@@ -797,13 +857,14 @@
   },
   "swapExplanation": {
     "description1": "Exchange tokens for other token, across chains, without using an exchange.",
-    "description2": "Directly and immediately exchanging tokens in NEON is convenient and allows you to save time and pay lower fees.",
-    "help": "Need help? Chat with us",
-    "title": "How do swap work?"
+    "description2": "Directly and immediately exchanging tokens in Neon is convenient and allows you to save time and pay lower fees.",
+    "help": "Need help? Live support",
+    "title": "How does swap work?"
   },
   "tokenSelection": {
     "balanceLabel": "Balance",
     "emptyList": "No token",
+    "inputLabel": "Token",
     "inputPlaceholder": "Search for a token…",
     "title": "Tokens",
     "tokenLabel": "Token"

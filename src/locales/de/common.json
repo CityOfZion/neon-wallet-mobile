@@ -1,49 +1,22 @@
 {
-  "blockchainServices": {
-    "arbitrum": {
-      "accountName": "Arbitrum Konto",
-      "label": "Arbitrum"
-    },
-    "base": {
-      "accountName": "Base Konto",
-      "label": "Base"
-    },
-    "bitcoin": {
-      "accountName": "Bitcoin Konto",
-      "label": "Bitcoin"
-    },
-    "ethereum": {
-      "accountName": "Ethereum Konto",
-      "label": "Ethereum"
-    },
-    "neo3": {
-      "accountName": "Neo 3 Konto",
-      "label": "Neo 3"
-    },
-    "neoLegacy": {
-      "accountName": "Neo Legacy Konto",
-      "label": "Neo Legacy"
-    },
-    "neox": {
-      "accountName": "Neo X Konto",
-      "label": "Neo X"
-    },
-    "polygon": {
-      "accountName": "Polygon Konto",
-      "label": "Polygon"
-    },
-    "solana": {
-      "accountName": "Solana Konto",
-      "label": "Solana"
-    },
-    "stellar": {
-      "accountName": "Stellar Konto",
-      "label": "Stellar"
-    }
+  "account": {
+    "defaultName": "Konto {{accountNumber}}"
+  },
+  "blockchain": {
+    "arbitrum": "Arbitrum",
+    "base": "Base",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "neo3": "Neo 3",
+    "neoLegacy": "Neo Legacy",
+    "neox": "Neo X",
+    "polygon": "Polygon",
+    "solana": "Solana",
+    "stellar": "Stellar"
   },
   "deeplink": {
     "errors": {
-      "firstTime": "Sie müssen zuerst den Onboarding-Prozess durchlaufen. Versuchen Sie es erneut, nachdem Sie ihn abgeschlossen haben."
+      "firstTime": "Richten Sie zuerst eine Wallet in Neon ein und öffnen Sie den Link dann erneut."
     }
   },
   "errors": {
@@ -142,11 +115,15 @@
     "firstWalletName": "Mein erstes Wallet",
     "importedName": "Importiertes Wallet",
     "ledgerName": "Ledger Wallet",
+    "migratedAccountLabel": "Migriertes Konto",
+    "migratedContactName": "Migrierter Kontakt",
+    "migratedWalletName": "Migriertes Wallet",
     "mnemonicWalletName": "Mnemonic Wallet",
     "watchAccount": "Watch Konto"
   },
   "walletConnect": {
     "errorsByCode": {
+      "NO_ACCOUNTS": "Für diese Verbindung wurde kein Konto gefunden. Bitte wählen Sie ein gültiges Konto aus und versuchen Sie es erneut.",
       "NO_SERVICE": "Die dApp versucht, eine Verbindung zu einer anderen Blockchain oder einem anderen Netzwerk als dem ausgewählten herzustellen.",
       "UNEXPECTED_ERROR": "Es ist ein unerwarteter Fehler aufgetreten. Bitte versuchen Sie es erneut oder kontaktieren Sie den Support."
     }

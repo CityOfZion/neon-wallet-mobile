@@ -2,7 +2,7 @@
   "account": {
     "blockHeightTitle": "{{ blockchain }} block height",
     "buttons": {
-      "buyAndSell": "Buy + Sell",
+      "buyAndSell": "Buy + sell",
       "neo3NeoXBridge": "Bridge",
       "neo3Vote": "Voting Neo 3",
       "receive": "Receive",
@@ -32,8 +32,10 @@
     }
   },
   "accountAssets": {
+    "actionsButtonLabel": "Actions",
     "balanceLabel": "Balance",
     "lastUpdatedLabel": "Last updated",
+    "refreshButtonLabel": "Refresh",
     "tabs": {
       "activeLabel": "Active",
       "hiddenLabel": "Hidden"
@@ -50,7 +52,7 @@
   },
   "accountNfts": {
     "emptyList": "No NFT to list",
-    "title": "NFTS"
+    "title": "NFTs"
   },
   "accountSettings": {
     "customize": "Customize account",
@@ -108,7 +110,7 @@
       "buyTokens": "Buy tokens",
       "sellTokens": "Sell tokens"
     },
-    "title": "Buy + Sell"
+    "title": "Buy + sell"
   },
   "contact": {
     "title": "Contact",
@@ -121,11 +123,13 @@
   "createWalletStep1": {
     "body1": "This set of secret words make it easy to back up and restore your account. This makes your wallet really secure ",
     "body2": "It’s really important you remember your phrase correctly so we will help you with that. If you’re in a rush you can do it another time.",
-    "body3": "Give your wallet a memorable name and you're ready to go!",
+    "body3": "Give your wallet a memorable name.",
+    "body4": "Choose which blockchains you want to create accounts for and you're ready to go!",
     "createWallet": "Create Wallet",
     "label1": "Generate security phrase",
     "label2": "Confirm security phrase",
     "label3": "Give your wallet a name",
+    "label4": "Select blockchains",
     "title": "Create Wallet"
   },
   "createWalletStep2": {
@@ -136,7 +140,7 @@
     "dialogDismiss": "OK, I understand",
     "dialogTitle": "Make sure you keep your security phrase safe",
     "label": "Generate security phrase",
-    "oneOfThree": "1 of 3",
+    "oneOfFour": "1 of 4",
     "title": "Create Wallet"
   },
   "createWalletStep3": {
@@ -147,21 +151,23 @@
     "dialog2Title": "Incorrect word order",
     "label": "Confirm security phrase",
     "title": "Create Wallet",
-    "twoOfThree": "2 of 3"
+    "twoOfFour": "2 of 4"
   },
   "createWalletStep4": {
     "body1": "Give your wallet a memorable name, maybe it could be related to what you want to use the wallet for like “trading” or “investments”.",
     "errors": {
-      "name": "Must be at least 1 character and less than 21 characters"
+      "name": "Must be at least 1 character and max of 20 characters"
     },
     "label": "Give your wallet a name",
-    "labelWalletName": "Wallet Name",
-    "threeOfThree": "3 of 3",
-    "title": "Create Wallet"
+    "labelWalletName": "Wallet name",
+    "threeOfFour": "3 of 4",
+    "title": "Create wallet"
   },
   "createWalletStep5": {
     "continueButtonLabel": "Create Now",
-    "subtitle": "Select the desired blockchain for your new account",
+    "fourOfFour": "4 of 4",
+    "label": "Select blockchains",
+    "subtitle": "Select which blockchains you would like to use for this wallet.",
     "title": "Create Wallet"
   },
   "createWalletStep6": {
@@ -179,18 +185,19 @@
   },
   "import": {
     "enterAnAddress": "Enter an address, encrypted key, private key or mnemonic words",
+    "label": "Information",
     "mnemonicComplete": "Mnemonic complete",
     "mnemonicIncorrect": "Mnemonic incorrect",
     "placeholder": "Please enter information",
     "title": "Import"
   },
   "more": {
-    "chatWithUsButtonLabel": "Chat with us",
     "contactsButtonLabel": "Contacts",
     "createWalletButtonLabel": "Create wallet",
+    "discordButtonLabel": "Join our Discord",
     "helpButtonLabel": "Help",
     "importButtonLabel": "Import",
-    "openSupportTicketButtonLabel": "Open support ticket",
+    "liveSupportButtonLabel": "Live support",
     "privatePolicyButtonLabel": "Privacy policy",
     "settingsButtonLabel": "Settings",
     "title": "More options"
@@ -290,6 +297,9 @@
     "actionsButtonLabel": "Actions",
     "emptyListBody": "You’re caught up!",
     "emptyListTitle": "Nothing to see here",
+    "providerLabels": {
+      "system": "System"
+    },
     "relatedAccountLabel": "Account:",
     "relatedAddressLabel": "Address:",
     "title": "Notifications"
@@ -348,6 +358,7 @@
       "noFunction": "There is no action available for this item. Please, contact our support."
     },
     "idleResultDescription": "Looking for something?",
+    "inputLabel": "Search",
     "inputPlaceholder": "Enter your search…",
     "resetButtonLabel": "Reset",
     "resultDescription": "You may be interested in these topics:",
@@ -388,7 +399,8 @@
       "feeError": "Error calculating the fee",
       "insufficientFunds": "You don't have enough balance",
       "invalidKey": "There was an error with the account key",
-      "noAmountToTip": "Not enough amount to pay the tip",
+      "memoRequired": "The recipient requires a memo, please fill in the memo field and try again",
+      "noAmountToTip": "Insufficient balance to pay the tip",
       "noFiatPriceToTip": "Fiat price not found to the tip",
       "noTokenToTip": "No token to pay the tip",
       "sendError": "Transaction failed to send",
@@ -400,8 +412,10 @@
       "title": "Transfer completed"
     },
     "tipCheckbox": {
-      "tipCheckboxLabel": "I want to support COZ with a tip of {{ amount }} {{ tokenSymbol }} ({{ fiatAmount }})",
-      "tipCheckboxOptionalLabel": "*Optional"
+      "editButtonLabel": "Edit amount",
+      "tipCheckboxLabel": "I want to support COZ with a {{ percentage }}% tip of {{ amount }} {{ tokenSymbol }} ({{ fiatAmount }})",
+      "tipCheckboxOptionalLabel": "*Optional",
+      "tipCustomAmountCheckboxLabel": "I want to support COZ with a tip of {{ amount }} {{ tokenSymbol }} ({{ fiatAmount }})"
     },
     "title": "Send tokens"
   },
@@ -410,12 +424,12 @@
       "personalisation": {
         "currencyButtonLabel": "Currency",
         "languageButtonLabel": "Language",
-        "networkConfigurationButtonLabel": "Network Configuration",
+        "networkConfigurationButtonLabel": "Network configuration",
         "title": "Personalisation"
       },
       "security": {
-        "backupButtonLabel": "Backup NEON",
-        "importBackupButtonLabel": "Import NEON Backup",
+        "backupButtonLabel": "Backup Neon",
+        "importBackupButtonLabel": "Import backup",
         "title": "Security",
         "verificationButtonLabel": "Verification",
         "verificationSubtitle": {
@@ -455,69 +469,63 @@
     "emptyList": "No trustlines found",
     "title": "Stellar Trustline"
   },
-  "supportTicket": {
-    "descriptionLabel": "Description",
-    "descriptionPlaceholder": "Describe your issue…",
-    "emailLabel": "Email",
-    "emailPlaceholder": "Enter your email…",
-    "errors": {
-      "descriptionRequired": "Description is required",
-      "emailRequired": "Email is required",
-      "invalidEmail": "Please enter a valid email address",
-      "nameRequired": "Name is required",
-      "submitError": "There was an error trying to submit your ticket. Please try again later."
-    },
-    "nameLabel": "Name",
-    "namePlaceholder": "Enter your name…",
-    "submitTicketButtonLabel": "Submit ticket",
-    "successToast": "We've received your support ticket and will get back to you soon.",
-    "title": "Open support ticket"
-  },
   "swap": {
-    "form": {
-      "accountToUseModalTitle": "Select a source account",
-      "accountToUseTitle": "Send from here",
-      "addressToReceiveModalTitle": "Select a receiving account",
-      "addressToReceiveTitle": "Receive here",
+    "amountsCard": {
       "amountPlaceholder": "0.00",
       "amountToReceiveDescription": "(after fees)",
       "amountToReceiveTitle": "Amount you'll get",
       "amountToUseTitle": "Amount",
       "amounts": "Amounts",
-      "assets": "Assets",
       "balanceLabel": "Balance",
-      "buttonSubmitLabel": "Swap now",
-      "errors": {
-        "amountMax": "Amount is too high. Maximum amount is {{amount}}",
-        "amountMin": "Amount is too low. Minimum amount is {{amount}}",
-        "insufficientFunds": "You don't have enough balance",
-        "insufficientFundsFee": "You don't have enough balance to pay the fee",
-        "invalidAddress": "Invalid receiver address",
-        "invalidExtraIdToReceive": "Invalid destination tag/memo"
-      },
-      "extraIdToReceive": "Dest. tag/memo",
-      "extraIdToReceiveLabel": "Destination tag/memo",
-      "extraIdToReceivePlaceholder": "Enter…",
-      "feePlaceholder": "0.00",
-      "minimumAmountTitle": "Minimum {{amount}}",
-      "openAboutExtraIdToReceive": "Open destination tag/memo about modal",
+      "tooltipTitle": "Exchange rates are better with higher swap amounts, experiment!"
+    },
+    "assetsCard": {
+      "addressToReceiveModalTitle": "Select a receiving account",
+      "addressToReceiveTitle": "Receive here",
+      "assets": "Assets",
       "selectPlaceholder": "Select…",
-      "source": "Account details",
       "tokenToReceiveModalTitle": "Select a token to receive",
       "tokenToReceiveTitle": "For this",
       "tokenToUseModalTitle": "Select a token to swap",
-      "tokenToUseTitle": "Swap this",
-      "transactionFee": "Transaction fee"
+      "tokenToUseTitle": "Swap this"
     },
+    "buttonSubmitLabel": "Swap now",
+    "errors": {
+      "amountMax": "Amount is too high, maximum amount is {{amount}}",
+      "amountMin": "Amount is too low, minimum amount is {{amount}}",
+      "amountZero": "Amount must be greater than zero",
+      "executionFailed": "The swap could not be completed. Please try again or contact support if the problem persists.",
+      "generic": "Unable to prepare this swap. Try increasing the amount, choosing a different token, or try again later",
+      "insufficientFunds": "You don't have enough balance",
+      "insufficientFundsFee": "You don't have enough balance to pay the fee",
+      "invalidAddress": "Invalid receiver address",
+      "noQuotesAvailable": "No quotes available for this swap, try a different amount or token"
+    },
+    "extraIdCard": {
+      "extraIdToReceiveLabel": "Destination tag/memo",
+      "extraIdToReceivePlaceholder": "Enter…",
+      "openAboutExtraIdToReceive": "Open destination tag/memo about modal"
+    },
+    "feePlaceholder": "0.00",
+    "onlyMainnetWarning": "Swap is only available on Mainnet. Switch the network to Mainnet to continue.",
     "restartButtonLabel": "Restart",
-    "title": "Swap tokens",
-    "tooltips": {
-      "experimentHigherAmounts": "Exchange rates are better with higher swap amounts, experiment!"
+    "sourceCard": {
+      "accountToUseModalTitle": "Select a source account",
+      "accountToUseTitle": "Send from here",
+      "selectPlaceholder": "Select…",
+      "source": "Account details"
     },
+    "stellarTrustlineWarnings": {
+      "receiver": "To receive {{token}} on Stellar, the receiving account must have an active trustline for this token. Otherwise the swap will fail. You can set up a trustline on your account screen.",
+      "source": "To swap {{token}} on Stellar, the source account must have an active trustline for this token. Otherwise the swap will fail. You can set up a trustline on your account screen."
+    },
+    "title": "Swap tokens",
+    "transactionFee": "Transaction fee",
     "viewExplanationButtonLabel": "View explanation"
   },
   "wallet": {
     "addNewAccountButtonLabel": "Add new account",
+    "addedAccountSuccessMessage": "Account added successfully",
     "moreButtonLabel": "More"
   },
   "walletBackupStep1": {
@@ -559,10 +567,13 @@
     "title": "Wallet Settings"
   },
   "wallets": {
+    "actionsButtonLabel": "Actions",
     "createFirstWallet": "Create first wallet",
+    "goToNotificationsButtonLabel": "Go to notifications",
     "incompleteBalanceWarningButton": "OK, I understand",
     "incompleteBalanceWarningText": "We haven't been able to retrieve price data for all your tokens so the total may not be accurate",
     "incompleteBalanceWarningTitle": "Incomplete price data",
+    "showIncompleteBalanceWarningButtonLabel": "Show incomplete price data warning",
     "walletBackupButtonLabel": "wallet not backed up"
   }
 }

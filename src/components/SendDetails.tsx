@@ -1,4 +1,7 @@
+import { Fragment } from 'react'
+
 import type { TBSToken } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useNavigation } from '@react-navigation/native'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
@@ -14,8 +17,6 @@ import TbUsers from '@/assets/images/tb-users.svg'
 import { Details } from './Details'
 import { TwBlockchainIcon } from './TwBlockchainIcon'
 import { TwButton } from './TwButton'
-
-import type { TBlockchainServiceKey } from '@/types/blockchain'
 
 type TSendDetailsDataItem = {
   address: string
@@ -33,14 +34,15 @@ type TSendDetailsItemProps = {
   address: string
   amount: string
   token?: TBSToken
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   order: number
 }
 
 type TProps = {
   data: TSendDetailsData[]
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   fee?: string
+  memo?: string
 }
 
 const SendDetailsItem = ({ txId, address, amount, token, blockchain, order }: TSendDetailsItemProps) => {
@@ -84,7 +86,7 @@ const SendDetailsItem = ({ txId, address, amount, token, blockchain, order }: TS
   )
 }
 
-export const SendDetails = ({ data, blockchain, fee }: TProps) => {
+export const SendDetails = ({ data, blockchain, fee, memo }: TProps) => {
   const { t } = useTranslation('components', { keyPrefix: 'sendDetails' })
 
   const service = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[blockchain]
@@ -122,6 +124,16 @@ export const SendDetails = ({ data, blockchain, fee }: TProps) => {
       </Details.Root>
 
       <Details.Root>
+        {!!memo && (
+          <Fragment>
+            <Details.Item label={t('memoLabel')} contentClassName="flex-row justify-start">
+              <Text className="font-sans-medium text-base text-white">{memo}</Text>
+            </Details.Item>
+
+            <Details.ItemSeparator />
+          </Fragment>
+        )}
+
         <Details.Item label={t('totalFeeLabel')} className="p-0">
           <View className="flex-row items-center">
             <TwBlockchainIcon blockchain={blockchain} className="mr-2 mt-0.5 size-3.5 text-gray-300" />

@@ -1,5 +1,6 @@
 import React from 'react'
 
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 
 import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
@@ -14,12 +15,11 @@ import { useNameService } from '@/hooks/useNameService'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
-import type { TBlockchainServiceKey } from '@/types/blockchain'
 import type { TRootStackScreenProps } from '@/types/stacks'
 
-type TActionData = {
+type TActionsData = {
   address: string
-  blockchain?: TBlockchainServiceKey
+  blockchain?: TBSServiceName
 }
 
 export const PersistContactAddressModal = ({
@@ -40,19 +40,20 @@ export const PersistContactAddressModal = ({
     validatedAddress,
   } = useNameService()
 
-  const { actionData, setData } = useActions<TActionData>({
+  const { actionData, setData } = useActions<TActionsData>({
     address: address?.address || '',
     blockchain: address?.blockchain,
   })
 
   const handleSelectBlockchain = () => {
     navigation.navigate('BlockchainSelectionModal', {
-      onSelect: (blockchains: TBlockchainServiceKey[]) => {
+      onSelect: (blockchains: TBSServiceName[]) => {
         const [blockchain] = blockchains
 
         setData({ blockchain })
 
         if (actionData.address) validateAddressOrNS(actionData.address, blockchain)
+
         navigation.goBack()
       },
     })
@@ -80,7 +81,7 @@ export const PersistContactAddressModal = ({
       <ModalLayout.KeyboardAvoidingContent>
         <TwSelectButton
           className="mb-6"
-          value={actionData.blockchain ? tCommon(`blockchainServices.${actionData.blockchain}.label`) : undefined}
+          value={actionData.blockchain ? tCommon(`blockchain.${actionData.blockchain}`) : undefined}
           leftElement={actionData.blockchain ? <TwBlockchainIcon blockchain={actionData.blockchain} /> : undefined}
           label={t('chainLabel')}
           placeholder={t('chainPlaceholder')}

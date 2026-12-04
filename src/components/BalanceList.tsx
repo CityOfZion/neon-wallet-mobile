@@ -1,11 +1,11 @@
 import { useMemo } from 'react'
 
 import { BSBigHumanAmount } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import type { FlatListProps, ListRenderItem } from 'react-native'
 import { FlatList, Text, View } from 'react-native'
 
-import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
 import { I18nextHelper } from '@/helpers/I18nextHelper'
 import { StyleHelper } from '@/helpers/StyleHelper'
@@ -19,8 +19,7 @@ import { Skeleton } from './Skeleton'
 import { TwSeparator } from './TwSeparator'
 import { TwTokenIcon } from './TwTokenIcon'
 
-import type { TBlockchainServiceKey } from '@/types/blockchain'
-import type { TToken, TTokenBalance, TUseBalanceOptionShowType } from '@/types/query'
+import type { TTokenBalance, TUseBalanceOptionShowType } from '@/types/query'
 import type { TAccount } from '@/types/store'
 
 type Props = {
@@ -32,19 +31,13 @@ type Props = {
 
 type TItem = TTokenBalance & {
   tokenColor: string
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   formattedExchangeAmount: string
   onPress?: (token: TTokenBalance) => void
   onLongPress?: (token: TTokenBalance) => void
 }
 
 const { t } = I18nextHelper.get()
-
-const getTokenKey = (token: TToken) => {
-  const service = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[token.blockchain]
-
-  return `${service.tokenService.normalizeHash(token.hash)}-${token.blockchain}`
-}
 
 const renderItem: ListRenderItem<TItem> = ({ item }) => {
   return (
@@ -70,7 +63,7 @@ const renderItem: ListRenderItem<TItem> = ({ item }) => {
           </Text>
 
           <Text className="flex-grow font-sans-regular text-sm uppercase text-gray-100" numberOfLines={1}>
-            {t(`common:blockchainServices.${item.blockchain}.label`)}
+            {t(`common:blockchain.${item.blockchain}`)}
           </Text>
         </View>
       </View>
@@ -108,22 +101,21 @@ export const BalanceList = ({ onItemPress, onItemLongPress, accounts, className,
     if (balances.isLoading) return []
 
     const tokenBalancesMap: Map<string, TItem> = new Map()
-
     const allTokensBalances = balances.data.flatMap(balance => balance.tokensBalances)
 
     allTokensBalances.forEach(tokenBalance => {
-      const tokenKey = getTokenKey(tokenBalance.token)
+      const key = TokenHelper.getKey(tokenBalance.token.hash, tokenBalance.blockchain)
 
       let amountNumber = tokenBalance.amountNumber
       let exchangeAmountNumber = tokenBalance.exchangeAmount
 
-      const existentTokenBalance = tokenBalancesMap.get(tokenKey)
+      const existentTokenBalance = tokenBalancesMap.get(key)
       if (existentTokenBalance) {
         amountNumber += existentTokenBalance.amountNumber
         exchangeAmountNumber += existentTokenBalance.exchangeAmount
       }
 
-      tokenBalancesMap.set(tokenKey, {
+      tokenBalancesMap.set(key, {
         blockchain: tokenBalance.blockchain,
         token: tokenBalance.token,
         amountNumber,
@@ -144,7 +136,7 @@ export const BalanceList = ({ onItemPress, onItemLongPress, accounts, className,
   return (
     <FlatList
       data={data}
-      keyExtractor={item => getTokenKey(item.token)}
+      keyExtractor={item => TokenHelper.getKey(item.token.hash, item.blockchain)}
       className={StyleHelper.mergeStyles('w-full', className)}
       renderItem={renderItem}
       ItemSeparatorComponent={() => <TwSeparator withoutContainer />}

@@ -1,11 +1,14 @@
 {
   "accountCard": {
     "accountPlaceholder": "Minha Conta",
-    "address": "ENDEREÇO",
-    "balance": "SALDO"
+    "address": "Endereço",
+    "balance": "Saldo",
+    "showQrCodeButtonLabel": "Mostrar QR code"
   },
   "accountSelectionAccordion": {
+    "deselectAllButtonLabel": "Desmarcar todas",
     "notFoundLabel": "Nenhuma conta encontrada ou conta(s) já existente.",
+    "selectAllButtonLabel": "Selecionar todas",
     "selectedOfTotal": "{{selectedCount}} selecionada(s) de {{totalCount}} endereço(s)"
   },
   "accountTransactionsTransactionCard": {
@@ -38,6 +41,8 @@
     "value": "Valor"
   },
   "blockchainList": {
+    "deselectAllButtonLabel": "Desmarcar todas",
+    "selectAllButtonLabel": "Selecionar todas",
     "xExisting": "{{amount}} existente(s)"
   },
   "modalLayout": {
@@ -58,14 +63,15 @@
     "backButtonLabel": "Voltar"
   },
   "screenLayoutBars": {
-    "customMode": "Modo Rede Customizada",
-    "noInternet": "Sem conexão com a internet",
-    "testnetMode": "Modo Rede Testnet",
-    "warning": "AVISO"
+    "noInternetLabel": "Sem internet",
+    "nonMainnetLabel_one": "Rede não mainnet",
+    "nonMainnetLabel_other": "Redes não mainnet",
+    "warningLabel": "Aviso"
   },
   "sendDetails": {
     "amountLabel": "Quantia",
     "detailsLabel": "Detalhes da transação",
+    "memoLabel": "Memo",
     "recipientLabel": "Destinatário",
     "saveContactButtonLabel": "Salvar contato",
     "totalFeeLabel": "Taxa total",
@@ -75,6 +81,10 @@
   },
   "setup": {
     "accountTasksManager": {
+      "useBNeoShutdownNotificationProcess": {
+        "description": "BNeo será encerrado em 1º de agosto de 2026. A distribuição de GAS já foi interrompida. Troque seu BNeo agora para evitar perder o acesso aos seus fundos.",
+        "title": "BNeo está sendo encerrado!"
+      },
       "useFraudulentTokensNotificationProcess": {
         "notificationDescription": "Identificamos \"{{ value }}\" que foi sinalizado como token fraudulento pela comunidade. Sugerimos ocultá-lo e evitar qualquer outro tipo de interação com ele.",
         "notificationTitle": "\"{{ value }}\" é um token fraudulento!"
@@ -106,6 +116,12 @@
     "quickToolsButtonLabel": "Ferramentas",
     "searchStackButtonLabel": "Buscar",
     "walletsStackButtonLabel": "Carteiras"
+  },
+  "transactionMemoActionStep": {
+    "invalidMemo": "O Memo é muito longo para esta blockchain",
+    "optionalLabel": "*Opcional",
+    "placeholder": "Insira um memo…",
+    "title": "Memo"
   },
   "twAccountList": {
     "emptyList": "Nenhuma conta encontrada"

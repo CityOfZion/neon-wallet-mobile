@@ -1,4 +1,5 @@
 import type {
+  BSBigNumber,
   IBlockchainService,
   TBridgeToken,
   TBSBridgeName,
@@ -6,11 +7,10 @@ import type {
   TTransactionUtxo,
   TTransferIntent,
 } from '@cityofzion/blockchain-service'
-import type { TWalletKitHelperSessionDetails } from '@cityofzion/bs-multichain'
+import type { TBSServiceName, TWalletKitHelperSessionDetails } from '@cityofzion/bs-multichain'
 import type { TBSNeo3Name, TVoteServiceCandidate } from '@cityofzion/bs-neo3'
 import type { TBSStellarName } from '@cityofzion/bs-stellar'
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
-import type { ErrorResponse } from '@walletconnect/jsonrpc-utils'
 import type { PendingRequestTypes, ProposalTypes, SessionTypes } from '@walletconnect/types'
 import type { Dispatch, ReactNode } from 'react'
 
@@ -20,20 +20,16 @@ import type { TTwInputProps } from '@/components/TwInput'
 
 import type { TDepositActionsData } from '@/routes/screens/BuyAndSellTokensScreen'
 
-import type { TBlockchainServiceKey, TNetwork } from './blockchain'
-import type { TUseTransactionsTransaction } from './hooks'
+import type { TNetwork } from './blockchain'
+import type {
+  TUseImportNep6Account,
+  TUseNeonMigrateParsedContent,
+  TUseNep6ParsedContent,
+  TUseTransactionsTransaction,
+} from './hooks'
 import type { TTokenBalance, TUseBalanceOptionShowType } from './query'
 import type { TRootStackScreenProps } from './stacks'
-import type {
-  TAccount,
-  TAccountType,
-  TContact,
-  TContactAddress,
-  TNotification,
-  TSwapRecord,
-  TWallet,
-  TWalletType,
-} from './store'
+import type { TAccount, TAccountType, TContact, TContactAddress, TNotification, TWallet, TWalletType } from './store'
 
 export type TOnboardingBackupMnemonicModalParams = {
   wallet: TWallet
@@ -71,7 +67,7 @@ export type TBlockchainSelectionModalParams = {
   description?: string
   isMulti?: boolean
   buttonProps?: TTwButtonProps
-  onSelect: (blockchain: TBlockchainServiceKey[]) => void
+  onSelect: (blockchain: TBSServiceName[]) => void
 }
 
 export type TEditWalletModalParams = {
@@ -79,7 +75,7 @@ export type TEditWalletModalParams = {
 }
 
 export type TPersistNetworkModalParams = {
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   network?: TNetwork
 }
 
@@ -98,7 +94,7 @@ export type TQRCodeAddressContextModalParams = {
 export type TWalletSelectionModalParams = {
   onSelect: (wallet: TWallet) => void
   onRequestClose?: () => void
-  blockchains?: TBlockchainServiceKey[]
+  blockchains?: TBSServiceName[]
   title?: string
   description?: string
   walletTypes?: TWalletType[]
@@ -110,7 +106,7 @@ export type TTokenSelectionModalToken = {
   imageUrl?: string
   hash?: string
   network?: string
-  blockchain?: TBlockchainServiceKey
+  blockchain?: TBSServiceName
   amount?: string
 }
 
@@ -120,7 +116,7 @@ export type TTokenSelectionModalParams<T extends TTokenSelectionModalToken = TTo
   onSelect(token: T): void
   account?: TAccount
   title?: string
-  blockchain?: TBlockchainServiceKey
+  blockchain?: TBSServiceName
 }
 
 export type TCreateAccountBlockchainSelectionModalParams = {
@@ -144,7 +140,7 @@ export type TAccountStackListSelectionModalParams = {
   title: string
   description: string
   onSelect(account: TAccount): void
-  blockchains?: TBlockchainServiceKey[]
+  blockchains?: TBSServiceName[]
   onRequestClose?: () => void
   accountTypes?: TAccountType[]
 }
@@ -158,7 +154,7 @@ export type TDappPermissionModalParams = {
   request: PendingRequestTypes.Struct
   sessionDetails: TWalletKitHelperSessionDetails
   sessionAccount: TAccount
-  onReject: (reason?: ErrorResponse) => Promise<void>
+  onReject: (error?: unknown) => Promise<void>
   onAccept: () => Promise<any>
 }
 
@@ -166,7 +162,7 @@ export type TDappPermissionContractDetailsModalParams = {
   session: SessionTypes.Struct
   hash: string
   operation: string
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   values: any[]
 }
 
@@ -180,31 +176,39 @@ export type TSendTipUncheckedConfirmationModalParams = {
   onConfirmation: (value: boolean) => void
 }
 
+export type TSendTipCustomAmountModalParams = {
+  token: TBSToken
+  minBn: BSBigNumber
+  customAmountBn?: BSBigNumber
+  onSave: (customAmountBn?: BSBigNumber) => void
+}
+
 export type TSendConfirmModalParams = {
   intents: TTransferIntent[]
   fee?: string
-  service: IBlockchainService<TBlockchainServiceKey>
+  memo?: string
+  service: IBlockchainService<TBSServiceName>
   onConfirm: (navigation: TRootStackScreenProps<'SendConfirmModal'>['navigation']) => Promise<void>
 }
 
 export type TAccountSelectionModalParams = {
   title?: string
   onSelect: (account: TAccount, wallet: TWallet) => void
-  blockchains?: TBlockchainServiceKey[]
+  blockchains?: TBSServiceName[]
 }
 
 export type TAddressSelectionModalParams = {
   title?: string
   onSelect: (address: string) => void
-  blockchain?: TBlockchainServiceKey
+  blockchain?: TBSServiceName
 }
 
 export type TSwapDetailsModalParams = {
-  swapRecord: TSwapRecord
+  orderId: string
 }
 
 export type TSwapDetailsLogModalParams = {
-  swapRecord: TSwapRecord
+  orderId: string
 }
 
 export type TPasswordModalParams = {
@@ -266,7 +270,7 @@ export type TAccountTransactionsContextModalParams = {
 }
 
 export type TAccountTransactionsUtxoDetailsModalParams = {
-  transaction: TTransactionUtxo<TBlockchainServiceKey>
+  transaction: TTransactionUtxo<TBSServiceName>
 }
 
 export type TAccountAssetActionsModalParams = {
@@ -275,7 +279,7 @@ export type TAccountAssetActionsModalParams = {
 }
 
 export type TNetworkUrlSelectionModalParams = {
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
 }
 
 export type TExportFullTransactionsModalParams = {
@@ -360,6 +364,27 @@ export type TImportKeySelectionModalParams = {
 export type TImportEncryptedKeySelectionModalParams = {
   encryptedKey: string
   onSuccess: () => void
+}
+
+export type TNep6BackupImportAccountSelectionModalParams = {
+  content: TUseNep6ParsedContent
+  onSuccess?: () => void
+}
+
+export type TMigrateFromNeon2AccountSelectionModalParams = {
+  content: TUseNeonMigrateParsedContent
+  onSuccess?: () => void
+}
+
+export type TNep6BackupImportPasswordModalParams = {
+  accounts: TUseImportNep6Account[]
+  onSuccess?: () => void
+}
+
+export type TMigrateFromNeon2PasswordModalParams = {
+  accounts: TUseImportNep6Account[]
+  content: TUseNeonMigrateParsedContent
+  onSuccess?: () => void
 }
 
 export type TNeo3NeoXBridgeDetailsModalParams = {
