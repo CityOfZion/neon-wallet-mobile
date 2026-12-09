@@ -1,6 +1,7 @@
 import React, { Fragment } from 'react'
 
 import { hasWalletConnect } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import type { ListRenderItem } from 'react-native'
 import { FlatList } from 'react-native'
 
@@ -9,6 +10,7 @@ import { TwSeparator } from '@/components/TwSeparator'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { I18nextHelper } from '@/helpers/I18nextHelper'
+import { NetworkHelper } from '@/helpers/NetworkHelper'
 import { WalletKitHelper } from '@/helpers/WalletKitHelper'
 
 import { useAppDispatch } from '@/hooks/useRedux'
@@ -22,11 +24,11 @@ import TbPencil from '@/assets/images/tb-pencil.svg'
 import TbPlus from '@/assets/images/tb-plus.svg'
 
 import { settingsReducerActions } from '@/store/reducers/settings'
-import type { TBlockchainServiceKey, TNetwork } from '@/types/blockchain'
+import type { TNetwork } from '@/types/blockchain'
 import type { TMoreStackScreenProps } from '@/types/stacks'
 
 type TItem = {
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   network: TNetwork
   selectedNetwork: TNetwork
   isDefault?: boolean
@@ -61,9 +63,14 @@ export const SettingsProtocolEditScreen = ({
   const { customNetworks } = useCustomNetworksSelector(blockchain)
 
   const service = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[blockchain]
-  const isSelectedNetworkCustom = selectedNetwork.type === 'custom'
+
+  const isSelectedNetworkEditable =
+    selectedNetwork.type === 'custom' && !NetworkHelper.isDefaultCustomNetwork(selectedNetwork)
 
   const handlePress = async (network: TNetwork) => {
+    // Don't do anything if the network is already selected
+    if (network.id === selectedNetwork.id) return
+
     dispatch(
       settingsReducerActions.setSelectNetwork({
         blockchain,
@@ -125,7 +132,7 @@ export const SettingsProtocolEditScreen = ({
     <ScreenLayout.Root>
       <ScreenLayout.Header>
         <ScreenLayout.BackButton />
-        <ScreenLayout.Title>{t(`common:blockchainServices.${blockchain}.label`)}</ScreenLayout.Title>
+        <ScreenLayout.Title>{t(`common:blockchain.${blockchain}`)}</ScreenLayout.Title>
       </ScreenLayout.Header>
       <ScreenLayout.ViewContent>
         <FlatList data={data} renderItem={renderItem} ItemSeparatorComponent={TwSeparator} />
@@ -146,12 +153,12 @@ export const SettingsProtocolEditScreen = ({
 
             <TwMenuButton
               label={
-                isSelectedNetworkCustom
+                isSelectedNetworkEditable
                   ? t('screens:settingsProtocolEdit.editCustomNetworkButtonLabel')
                   : t('screens:settingsProtocolEdit.addCustomNetworkButtonLabel')
               }
-              leftElement={isSelectedNetworkCustom ? <TbPencil aria-hidden /> : <TbPlus aria-hidden />}
-              onPress={isSelectedNetworkCustom ? handleEditCustomNetwork : handleAddCustomNetwork}
+              leftElement={isSelectedNetworkEditable ? <TbPencil aria-hidden /> : <TbPlus aria-hidden />}
+              onPress={isSelectedNetworkEditable ? handleEditCustomNetwork : handleAddCustomNetwork}
             />
           </Fragment>
         )}

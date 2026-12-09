@@ -1,21 +1,22 @@
 import React from 'react'
 
 import type { TNftResponse } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { Image } from 'expo-image'
+import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
 import { Skeleton } from '@/components/Skeleton'
 
 import { useNftQuery } from '@/hooks/useNftsQuery'
 
-import type { TBlockchainServiceKey } from '@/types/blockchain'
-
 type TProps = {
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   nft: TNftResponse
 }
 
 export const AccountTransactionsTransactionItemNft = ({ blockchain, nft }: TProps) => {
+  const { t: tCommonGeneral } = useTranslation('common', { keyPrefix: 'general' })
   const { data, isLoading } = useNftQuery(blockchain, nft.hash, nft.collection?.hash)
 
   return (
@@ -41,7 +42,7 @@ export const AccountTransactionsTransactionItemNft = ({ blockchain, nft }: TProp
             )}
 
             <Text className="max-w-36 font-sans-regular text-xs text-gray-100" numberOfLines={1}>
-              #{nft.hash}
+              {nft.hash ? `#${nft.hash}` : tCommonGeneral('emptyData')}
             </Text>
           </View>
         </View>

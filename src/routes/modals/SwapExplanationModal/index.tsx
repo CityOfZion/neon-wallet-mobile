@@ -5,19 +5,18 @@ import { Text, View } from 'react-native'
 
 import { TwButton } from '@/components/TwButton'
 
-import { ConstantsHelper } from '@/helpers/ConstantsHelper'
-import { LinkHelper } from '@/helpers/LinkHelper'
+import { CrispHelper } from '@/helpers/CrispHelper'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
-import MdOpenInNew from '@/assets/images/md-open-in-new.svg'
+import TbMessage from '@/assets/images/tb-message.svg'
 import TbReplace from '@/assets/images/tb-replace.svg'
 
 export const SwapExplanationModal = () => {
   const { t } = useTranslation('modals', { keyPrefix: 'swapExplanation' })
 
-  const handleOpenDiscord = async () => {
-    await LinkHelper.open(ConstantsHelper.cozDiscordUrl)
+  const handleLiveSupport = () => {
+    CrispHelper.show()
   }
 
   return (
@@ -27,7 +26,7 @@ export const SwapExplanationModal = () => {
         <ModalLayout.CloseButton />
       </ModalLayout.Header>
       <ModalLayout.ScrollContent contentContainerClassName="items-center">
-        <TbReplace className="mt-10 size-32 stroke-1 text-blue" />
+        <TbReplace className="mt-10 size-32 stroke-1 text-blue min-size-32 max-size-32" />
 
         <View className="mt-14 flex-grow gap-8 px-4">
           <Text className="font-sans-bold text-lg text-white">{t('description1')}</Text>
@@ -39,8 +38,8 @@ export const SwapExplanationModal = () => {
           label={t('help')}
           variant="contained-light"
           className="mt-8"
-          leftElement={<MdOpenInNew aria-hidden className="text-neon" />}
-          onPress={handleOpenDiscord}
+          leftElement={<TbMessage aria-hidden className="text-neon" />}
+          onPress={handleLiveSupport}
         />
       </ModalLayout.ScrollContent>
     </ModalLayout.Root>

@@ -1,49 +1,22 @@
 {
-  "blockchainServices": {
-    "arbitrum": {
-      "accountName": "Arbitrum 帳戶",
-      "label": "Arbitrum"
-    },
-    "base": {
-      "accountName": "Base 帳戶",
-      "label": "Base"
-    },
-    "bitcoin": {
-      "accountName": "比特幣帳戶",
-      "label": "Bitcoin"
-    },
-    "ethereum": {
-      "accountName": "以太坊帳戶",
-      "label": "以太坊"
-    },
-    "neo3": {
-      "accountName": "Neo 3 帳戶",
-      "label": "Neo 3"
-    },
-    "neoLegacy": {
-      "accountName": "Neo 傳統帳戶",
-      "label": "Neo 傳統版"
-    },
-    "neox": {
-      "accountName": "Neo X 帳戶",
-      "label": "Neo X"
-    },
-    "polygon": {
-      "accountName": "Polygon 帳戶",
-      "label": "Polygon"
-    },
-    "solana": {
-      "accountName": "Solana 帳戶",
-      "label": "索拉納"
-    },
-    "stellar": {
-      "accountName": "Stellar 帳戶",
-      "label": "Stellar"
-    }
+  "account": {
+    "defaultName": "帳戶 {{accountNumber}}"
+  },
+  "blockchain": {
+    "arbitrum": "Arbitrum",
+    "base": "Base",
+    "bitcoin": "Bitcoin",
+    "ethereum": "以太坊",
+    "neo3": "Neo 3",
+    "neoLegacy": "Neo 傳統版",
+    "neox": "Neo X",
+    "polygon": "Polygon",
+    "solana": "索拉納",
+    "stellar": "Stellar"
   },
   "deeplink": {
     "errors": {
-      "firstTime": "您必須先完成初始引導流程。完成後請重試。"
+      "firstTime": "請先在 Neon 中設定錢包，然後再次開啟連結。"
     }
   },
   "errors": {
@@ -134,11 +107,15 @@
     "firstWalletName": "我的第一個錢包",
     "importedName": "已匯入錢包",
     "ledgerName": "Ledger 錢包",
+    "migratedAccountLabel": "已遷移帳戶",
+    "migratedContactName": "已遷移聯絡人",
+    "migratedWalletName": "已遷移錢包",
     "mnemonicWalletName": "助記詞錢包",
     "watchAccount": "只讀帳戶"
   },
   "walletConnect": {
     "errorsByCode": {
+      "NO_ACCOUNTS": "找不到此連線的帳戶。請選擇有效的帳戶後重試。",
       "NO_SERVICE": "該 dApp 嘗試連接到與所選區區塊鏈或網路不同的區塊鏈或網路。",
       "UNEXPECTED_ERROR": "發生意外錯誤。請重試或聯絡客服。"
     }

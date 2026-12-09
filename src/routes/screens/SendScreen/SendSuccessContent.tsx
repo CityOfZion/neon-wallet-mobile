@@ -1,11 +1,10 @@
+import { BSUtilsHelper } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
 import type { TSendDetailsData } from '@/components/SendDetails'
 import { SendDetails } from '@/components/SendDetails'
 import { TwButton } from '@/components/TwButton'
-
-import { UtilsHelper } from '@/helpers/UtilsHelper'
 
 import { useModalErase } from '@/hooks/useModalErase'
 import { useWalletByIdSelector } from '@/hooks/useWalletSelector'
@@ -21,10 +20,11 @@ type TProps = {
   transactions: TUseTransactionsTransaction[]
   selectedAccount: TAccount
   fee?: string
+  memo?: string
   navigation: TWalletsStackScreenProps<'SendScreen'>['navigation']
 }
 
-export const SendSuccessContent = ({ transactions, selectedAccount, fee, navigation }: TProps) => {
+export const SendSuccessContent = ({ transactions, selectedAccount, fee, memo, navigation }: TProps) => {
   const { t } = useTranslation('modals', { keyPrefix: 'sendConfirm.successContent' })
   const { wallet } = useWalletByIdSelector(selectedAccount.idWallet)
   const { handleErase } = useModalErase()
@@ -56,7 +56,7 @@ export const SendSuccessContent = ({ transactions, selectedAccount, fee, navigat
   const handleNavigateViewTransactionStatus = async () => {
     handleErase()
 
-    await UtilsHelper.sleep(500)
+    await BSUtilsHelper.wait(500)
 
     navigation.replace('TabStack', {
       screen: 'WalletsStack',
@@ -66,7 +66,7 @@ export const SendSuccessContent = ({ transactions, selectedAccount, fee, navigat
       },
     })
 
-    await UtilsHelper.sleep(500)
+    await BSUtilsHelper.wait(500)
 
     navigation.navigate('TabStack', {
       screen: 'WalletsStack',
@@ -76,7 +76,7 @@ export const SendSuccessContent = ({ transactions, selectedAccount, fee, navigat
       },
     })
 
-    await UtilsHelper.sleep(500)
+    await BSUtilsHelper.wait(500)
 
     navigation.navigate('TabStack', {
       screen: 'WalletsStack',
@@ -87,8 +87,12 @@ export const SendSuccessContent = ({ transactions, selectedAccount, fee, navigat
     })
   }
 
-  const handlePressHelp = () => {
-    navigation.navigate('TabStack', {
+  const handlePressHelp = async () => {
+    handleErase()
+
+    await BSUtilsHelper.wait(500)
+
+    navigation.replace('TabStack', {
       screen: 'MoreStack',
       params: {
         screen: 'MoreScreen',
@@ -102,7 +106,7 @@ export const SendSuccessContent = ({ transactions, selectedAccount, fee, navigat
       <Text className="mx-12 mb-6 text-center font-sans-medium text-1xl text-white">{t('description')}</Text>
 
       {/* Assuming all transactions are from the same blockchain */}
-      <SendDetails data={data} blockchain={selectedAccount.blockchain} fee={fee} />
+      <SendDetails data={data} blockchain={selectedAccount.blockchain} fee={fee} memo={memo} />
 
       <View className="mt-auto flex flex-col items-center justify-between gap-y-4 py-4">
         <TwButton

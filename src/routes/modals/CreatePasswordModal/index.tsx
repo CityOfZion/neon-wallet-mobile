@@ -1,5 +1,6 @@
 import { Fragment, useEffect } from 'react'
 
+import { BSUtilsHelper } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 import { Keyboard, Text, View } from 'react-native'
 
@@ -9,15 +10,13 @@ import { TwButton } from '@/components/TwButton'
 import { TwInput } from '@/components/TwInput'
 import { TwSeparator } from '@/components/TwSeparator'
 
-import { UtilsHelper } from '@/helpers/UtilsHelper'
-
 import { useActions } from '@/hooks/useActions'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
 import type { TRootStackScreenProps } from '@/types/stacks'
 
-type TActionData = {
+type TActionsData = {
   password: string
   confirmPassword: string
 }
@@ -39,7 +38,7 @@ export const CreatePasswordModal = ({ navigation, route }: TRootStackScreenProps
 
   const { t } = useTranslation('modals', { keyPrefix: 'createPassword' })
 
-  const { actionData, actionState, setData, setError, clearErrors, handleAct } = useActions<TActionData>(
+  const { actionData, actionState, setData, setError, clearErrors, handleAct } = useActions<TActionsData>(
     {
       password: '',
       confirmPassword: '',
@@ -50,10 +49,10 @@ export const CreatePasswordModal = ({ navigation, route }: TRootStackScreenProps
   const handleSubmit = async () => {
     try {
       Keyboard.dismiss()
-      await UtilsHelper.sleep(500)
+      await BSUtilsHelper.wait(500)
       await onCreate(actionData.password)
       navigation.goBack()
-      await UtilsHelper.sleep(500)
+      await BSUtilsHelper.wait(500)
       await onSuccess()
     } catch (error) {
       await onError?.(error as Error)

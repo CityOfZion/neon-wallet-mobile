@@ -33,11 +33,15 @@ import type {
   TImportEncryptedKeySelectionModalParams,
   TImportKeySelectionModalParams,
   TImportMnemonicSelectionModalParams,
+  TMigrateFromNeon2AccountSelectionModalParams,
+  TMigrateFromNeon2PasswordModalParams,
   TNeo3NeoXBridgeConfirmationModalParams,
   TNeo3NeoXBridgeDetailsModalParams,
   TNeo3VoteCandidateDetailsModalParams,
   TNeo3VoteConfirmationModalParams,
   TNeo3VoteSupportUsModalParams,
+  TNep6BackupImportAccountSelectionModalParams,
+  TNep6BackupImportPasswordModalParams,
   TNetworkUrlSelectionModalParams,
   TNotificationContextModalParams,
   TOnboardingBackupMnemonicModalParams,
@@ -51,6 +55,7 @@ import type {
   TSellTokensDepositModalParams,
   TSellTokensDepositSuccessModalParams,
   TSendConfirmModalParams,
+  TSendTipCustomAmountModalParams,
   TSendTipUncheckedConfirmationModalParams,
   TStellarPersistTrustlineModalParams,
   TStellarTrustilneTokenSelectionModalParams,
@@ -153,8 +158,6 @@ export type TMoreStackParamList = {
   SettingsWalletBackupStep2Screen: TSettingsWalletBackupStep2ScreenParams
   SettingsWalletBackupStep3Screen: TSettingsWalletBackupStep3ScreenParams
   NotificationsScreen: undefined
-  SupportTicketScreen: undefined
-  SupportTicketSuccessScreen: undefined
 
   ContactsScreen: undefined
   ContactScreen: TContactScreenParams
@@ -201,6 +204,7 @@ export type TRootStackParamList = {
   ExportKeyModal: TExportKeyModalParams
   SendConfirmModal: TSendConfirmModalParams
   SendTipUncheckedConfirmationModal: TSendTipUncheckedConfirmationModalParams
+  SendTipCustomAmountModal: TSendTipCustomAmountModalParams
   WalletContextModal: TWalletContextModalParams
   ReorderWalletsModal: undefined
   EditWalletModal: TEditWalletModalParams
@@ -227,6 +231,10 @@ export type TRootStackParamList = {
   AboutExtraIdToReceiveModal: undefined
 
   ImportBackupModal: undefined
+  Nep6BackupImportAccountSelectionModal: TNep6BackupImportAccountSelectionModalParams
+  Nep6BackupImportPasswordModal: TNep6BackupImportPasswordModalParams
+  MigrateFromNeon2AccountSelectionModal: TMigrateFromNeon2AccountSelectionModalParams
+  MigrateFromNeon2PasswordModal: TMigrateFromNeon2PasswordModalParams
   CreateBackupModal: undefined
   PasswordModal: TPasswordModalParams
   CreatePasswordModal: TCreatePasswordModalParams

@@ -1,10 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useLayoutEffect, useMemo, useState } from 'react'
 
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
+import orderBy from 'lodash/orderBy'
 import { useTranslation } from 'react-i18next'
 import { Pressable, Text, View } from 'react-native'
 import Accordion from 'react-native-collapsible/Accordion'
 
 import { AccountHelper } from '@/helpers/AccountHelper'
+import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { StyleHelper } from '@/helpers/StyleHelper'
 
 import { useAccountsSelector } from '@/hooks/useAccountSelector'
@@ -14,24 +17,25 @@ import TbMinus from '@/assets/images/tb-minus.svg'
 import TbPlus from '@/assets/images/tb-plus.svg'
 
 import { TwBlockchainIcon } from './TwBlockchainIcon'
-
-import type { TBlockchainServiceKey } from '@/types/blockchain'
+import { TwButton } from './TwButton'
 
 export type TAccountSelectionAccordionAccount = {
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   address: string
   bipPath?: string
   key?: string
+  order?: number
 }
 
 type TProps = {
   accounts: TAccountSelectionAccordionAccount[]
   selectedAccounts: TAccountSelectionAccordionAccount[]
   onPressAccount: (account: TAccountSelectionAccordionAccount) => void
+  onToggleAll: (accounts: TAccountSelectionAccordionAccount[]) => void
 }
 
 type TAccountSelectionAccordionHeaderProps = {
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   accountsSelectedCount: number
   accountsCount: number
   isOpened: boolean
@@ -62,7 +66,7 @@ const AccountSelectionAccordionHeader = ({
           ellipsizeMode="tail"
           numberOfLines={1}
         >
-          {tCommon(`blockchainServices.${blockchain}.label`)}
+          {tCommon(`blockchain.${blockchain}`)}
         </Text>
       </View>
 
@@ -120,12 +124,23 @@ const AccountSelectionAccordionContent = ({
   )
 }
 
-export const AccountSelectionAccordion = ({ accounts, onPressAccount, selectedAccounts }: TProps) => {
+export const AccountSelectionAccordion = ({ accounts, onPressAccount, onToggleAll, selectedAccounts }: TProps) => {
   const { t } = useTranslation('components', { keyPrefix: 'accountSelectionAccordion' })
+  const { accountsRef } = useAccountsSelector()
   const [openedSections, setOpenedSections] = useState<number[]>([])
 
+  const selectableAccounts = accounts.filter(account => !accountsRef.current.some(AccountHelper.predicate(account)))
+
+  const areAllAccountsSelected =
+    selectableAccounts.length > 0 &&
+    selectableAccounts.every(account => selectedAccounts.some(AccountHelper.predicate(account)))
+
+  const handleToggleAll = () => {
+    onToggleAll(areAllAccountsSelected ? [] : selectableAccounts)
+  }
+
   const accountsByBlockchain = useMemo(() => {
-    const accountsByBlockchain = new Map<TBlockchainServiceKey, TAccountSelectionAccordionAccount[]>()
+    const accountsByBlockchain = new Map<TBSServiceName, TAccountSelectionAccordionAccount[]>()
 
     accounts.forEach(account => {
       const accountsForBlockchain = accountsByBlockchain.get(account.blockchain) || []
@@ -133,11 +148,15 @@ export const AccountSelectionAccordion = ({ accounts, onPressAccount, selectedAc
       accountsByBlockchain.set(account.blockchain, [...accountsForBlockchain, account])
     })
 
-    return accountsByBlockchain
+    return orderBy(
+      Array.from(accountsByBlockchain.entries()),
+      [([blockchain]) => BlockchainServiceHelper.blockchainNames.indexOf(blockchain)],
+      ['asc']
+    )
   }, [accounts])
 
   const selectedAccountsByBlockchain = useMemo(() => {
-    const selectedAccountsByBlockchain = new Map<TBlockchainServiceKey, TAccountSelectionAccordionAccount[]>()
+    const selectedAccountsByBlockchain = new Map<TBSServiceName, TAccountSelectionAccordionAccount[]>()
 
     selectedAccounts.forEach(account => {
       const accountsForBlockchain = selectedAccountsByBlockchain.get(account.blockchain) || []
@@ -148,6 +167,10 @@ export const AccountSelectionAccordion = ({ accounts, onPressAccount, selectedAc
     return selectedAccountsByBlockchain
   }, [selectedAccounts])
 
+  useLayoutEffect(() => {
+    setOpenedSections([0])
+  }, [])
+
   if (accounts.length === 0)
     return (
       <Text className="mx-auto px-6 text-center font-sans-regular text-base leading-5 text-gray-100">
@@ -156,27 +179,39 @@ export const AccountSelectionAccordion = ({ accounts, onPressAccount, selectedAc
     )
 
   return (
-    <Accordion
-      onChange={setOpenedSections}
-      expandMultiple
-      activeSections={openedSections}
-      keyExtractor={(_item, index) => index}
-      sections={Array.from(accountsByBlockchain.entries())}
-      renderHeader={(content, _index, isOpened) => (
-        <AccountSelectionAccordionHeader
-          blockchain={content[0]}
-          isOpened={isOpened}
-          accountsCount={content[1].length}
-          accountsSelectedCount={selectedAccountsByBlockchain.get(content[0])?.length || 0}
+    <View className="flex w-full flex-col">
+      <View className="mb-2 flex-row justify-end">
+        <TwButton
+          variant="text-slim"
+          label={areAllAccountsSelected ? t('deselectAllButtonLabel') : t('selectAllButtonLabel')}
+          labelProps={{ className: 'text-sm' }}
+          disabled={selectableAccounts.length === 0}
+          onPress={handleToggleAll}
         />
-      )}
-      renderContent={content => (
-        <AccountSelectionAccordionContent
-          accounts={content[1]}
-          onPress={onPressAccount}
-          selectedAccounts={selectedAccountsByBlockchain.get(content[0]) || []}
-        />
-      )}
-    />
+      </View>
+
+      <Accordion
+        keyExtractor={(_item, index) => index}
+        expandMultiple
+        activeSections={openedSections}
+        sections={accountsByBlockchain}
+        onChange={setOpenedSections}
+        renderHeader={([blockchain], _index, isOpened) => (
+          <AccountSelectionAccordionHeader
+            blockchain={blockchain}
+            isOpened={isOpened}
+            accountsCount={selectableAccounts.filter(account => account.blockchain === blockchain).length}
+            accountsSelectedCount={selectedAccountsByBlockchain.get(blockchain)?.length || 0}
+          />
+        )}
+        renderContent={([blockchain, accounts]) => (
+          <AccountSelectionAccordionContent
+            accounts={accounts}
+            selectedAccounts={selectedAccountsByBlockchain.get(blockchain) || []}
+            onPress={onPressAccount}
+          />
+        )}
+      />
+    </View>
   )
 }

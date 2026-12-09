@@ -1,5 +1,7 @@
 import React, { Fragment } from 'react'
 
+import { BSUtilsHelper } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
@@ -8,7 +10,7 @@ import { ScreenLoader } from '@/components/ScreenLoader'
 import { TwButton } from '@/components/TwButton'
 
 import { AppError } from '@/helpers/ErrorHelper'
-import { UtilsHelper } from '@/helpers/UtilsHelper'
+import { ToastHelper } from '@/helpers/ToastHelper'
 
 import { useCreateAccount } from '@/hooks/useAccountActions'
 import { useAccountsByWalletIdSelector } from '@/hooks/useAccountSelector'
@@ -16,11 +18,10 @@ import { useActions } from '@/hooks/useActions'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
-import type { TBlockchainServiceKey } from '@/types/blockchain'
 import type { TRootStackScreenProps } from '@/types/stacks'
 
-type TActionData = {
-  blockchain: TBlockchainServiceKey
+type TActionsData = {
+  blockchain: TBSServiceName
 }
 
 export const CreateAccountBlockchainSelectionModal = ({
@@ -34,18 +35,18 @@ export const CreateAccountBlockchainSelectionModal = ({
   const { createAccount } = useCreateAccount()
   const { accountsByWalletId } = useAccountsByWalletIdSelector(wallet.id)
 
-  const { actionData, actionState, setData, handleAct } = useActions<TActionData>({
+  const { actionData, actionState, setData, handleAct } = useActions<TActionsData>({
     blockchain: wallet.type === 'hardware' ? accountsByWalletId[0].blockchain : 'neo3',
   })
 
-  const handleSelect = (blockchains: TBlockchainServiceKey[]) => {
+  const handleSelect = (blockchains: TBSServiceName[]) => {
     setData({
       blockchain: blockchains[0],
     })
   }
 
   const handlePressAdd = async () => {
-    await UtilsHelper.sleep(1000)
+    await BSUtilsHelper.wait(1000)
 
     if (wallet.type !== 'standard') throw new AppError(t('errors.walletCannotDerivate'))
 
@@ -53,6 +54,8 @@ export const CreateAccountBlockchainSelectionModal = ({
       blockchain: actionData.blockchain,
       wallet,
     })
+
+    ToastHelper.success({ message: t('successMessage') })
 
     navigation.goBack()
   }

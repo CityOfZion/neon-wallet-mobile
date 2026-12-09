@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import type { ListRenderItem } from 'react-native'
 import { FlatList } from 'react-native'
@@ -14,11 +15,10 @@ import { useSelectedNetworkByBlockchainSelector } from '@/hooks/useSettingsSelec
 
 import { ScreenLayout } from '@/layouts/ScreenLayout'
 
-import type { TBlockchainServiceKey } from '@/types/blockchain'
 import type { TMoreStackScreenProps } from '@/types/stacks'
 
 type TItem = {
-  blockchain: TBlockchainServiceKey
+  blockchain: TBSServiceName
   label: string
   subtitle: string
   onPress(): void
@@ -41,7 +41,7 @@ export const SettingsProtocolsScreen = ({ navigation }: TMoreStackScreenProps<'S
   const data = useMemo<TItem[]>(() => {
     return BlockchainServiceHelper.blockchainNames.map(blockchain => ({
       blockchain,
-      label: tCommon(`blockchainServices.${blockchain}.label`),
+      label: tCommon(`blockchain.${blockchain}`),
       subtitle: selectedNetworkByBlockchain[blockchain].name,
       onPress: () => {
         navigation.navigate('SettingsProtocolEditScreen', { blockchain })

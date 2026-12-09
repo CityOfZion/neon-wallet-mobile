@@ -1,6 +1,6 @@
 {
   "useExportMnemonic": {
-    "fileTemplate": "Important: Keep this file secure and never share it with anyone! Anyone with this mnemonic will be able to access your assets.\n\n--- MNEMONIC PHRASE ---\n\n{{mnemonic}}\n\n-----------------------\n\n{{generatedAt}}"
+    "fileTemplate": "Important: Keep this file secure and never share it with anyone! Anyone with this mnemonic will be able to access your assets.\n\n--- Mnemonic ---\n\n{{mnemonic}}\n\n-----------------------\n\n{{generatedAt}}"
   },
   "useFileSystem": {
     "errors": {
@@ -14,8 +14,16 @@
       "mnemonicIncomplete": "Mnemonic incomplete"
     }
   },
+  "useImportFromFile": {
+    "backupFileDetected": "Neon backup file detected",
+    "errors": {
+      "invalidFile": "The selected file is not a valid Neon backup, NEP-6 backup or Neon 2 migration file."
+    },
+    "migrateFileDetected": "Neon 2 migration file detected",
+    "nep6FileDetected": "NEP-6 backup file detected"
+  },
   "useItemNfiAuthentication": {
-    "authenticateMessage": "Scan your CURRENT NFI object",
+    "authenticateMessage": "Scan your current NFI object",
     "confirmLinkMessage": "Please re-confirm your NFI object",
     "createPassword": {
       "confirmPasswordInputLabel": "Confirm your passcode",
@@ -44,13 +52,10 @@
     "twinNfiError": "It was not possible to get your ITEM twin information. Please contact support.",
     "wrongNfiPasscodeError": "Wrong NFI passcode"
   },
-  "useNeonImportBackup": {
+  "useNeonBackupFile": {
     "errors": {
-      "deprecatedFile": "You have selected a deprecated backup file. Please try to generate a new backup in the latest NEON version.",
-      "importData": "There was an error importing the data (It might imported partially).",
-      "wrongFile": "You have selected the wrong file. Please select a file with '{{extension}}' extension.",
-      "wrongPassword": "The password is incorrect. Please try again.",
-      "wrongVersion": "The backup file version is not supported. Please try to generate a new backup in the latest NEON version."
+      "importData": "There was an error importing the data (it might have been imported partially).",
+      "wrongPassword": "The password is incorrect. Please try again."
     }
   },
   "usePasswordAuthentication": {

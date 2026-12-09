@@ -1,10 +1,10 @@
 import { useCallback, useMemo } from 'react'
 
 import { BSBigHumanAmount } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import type { QueryClient } from '@tanstack/react-query'
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
-import { cloneDeep } from 'lodash'
-import { match } from 'ts-pattern'
+import cloneDeep from 'lodash/cloneDeep'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { ExchangeHelper } from '@/helpers/ExchangeHelper'
@@ -15,7 +15,7 @@ import { fetchExchange } from './useExchanges'
 import { useCurrencySelector, useSelectedNetworkByBlockchainSelector } from './useSettingsSelector'
 import { useHiddenTokensByBlockchainSelector } from './useUtilitySelector'
 
-import type { TBlockchainServiceKey, TNetwork } from '@/types/blockchain'
+import type { TNetwork } from '@/types/blockchain'
 import type {
   TBalance,
   TTokenBalance,
@@ -30,7 +30,7 @@ import type { TCurrency, THiddenTokenByBlockchain } from '@/types/store'
 
 export function buildQueryKeyBalance(
   address: string,
-  blockchain: TBlockchainServiceKey,
+  blockchain: TBSServiceName,
   network: TNetwork,
   currency?: TCurrency,
   hasCurrencyRatio?: boolean
@@ -49,24 +49,26 @@ export function buildQueryKeyBalance(
 }
 
 const fetchBalance = async (
-  param: TUseBalancesParams,
+  params: TUseBalancesParams,
   network: TNetwork,
   queryClient: QueryClient,
   currency: TCurrency,
   currencyRatio: number
 ): Promise<TUseBalancesFetchResult> => {
+  const { address, blockchain } = params
+
   try {
-    const service = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[param.blockchain]
-    const balance = await service.blockchainDataService.getBalance(param.address)
+    const service = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[blockchain]
+    const balance = await service.blockchainDataService.getBalance(address)
     const tokens = balance.map(balance => balance.token)
-    const exchange = await fetchExchange(param.blockchain, tokens, network, queryClient, currency, currencyRatio)
+    const exchange = await fetchExchange(blockchain, tokens, network, queryClient, currency, currencyRatio)
     const tokensBalancesMap: Map<string, TTokenBalance> = new Map()
 
     await Promise.allSettled(
       balance.map(async balance => {
         const exchangeConvertedPrice = ExchangeHelper.getExchangeConvertedPrice(
           balance.token.hash,
-          param.blockchain,
+          blockchain,
           exchange
         )
 
@@ -75,9 +77,9 @@ const fetchBalance = async (
         const amountNumber = amountBn.toNumber()
         const exchangeAmount = amountNumber * exchangeConvertedPrice
 
-        tokensBalancesMap.set(service.tokenService.normalizeHash(balance.token.hash), {
-          token: { ...balance.token, blockchain: param.blockchain },
-          blockchain: param.blockchain,
+        tokensBalancesMap.set(TokenHelper.getKey(balance.token.hash, blockchain), {
+          token: { ...balance.token, blockchain },
+          blockchain,
           amount,
           amountNumber,
           exchangeAmount,
@@ -86,17 +88,9 @@ const fetchBalance = async (
       })
     )
 
-    return {
-      address: param.address,
-      blockchain: param.blockchain,
-      tokensBalancesMap,
-    }
+    return { address, blockchain, tokensBalancesMap }
   } catch {
-    return {
-      address: param.address,
-      blockchain: param.blockchain,
-      tokensBalancesMap: new Map(),
-    }
+    return { address, blockchain, tokensBalancesMap: new Map() }
   }
 }
 
@@ -106,49 +100,44 @@ const fixBalanceResult = (
   hiddenTokensByBlockchain: THiddenTokenByBlockchain
 ): TBalance => {
   const tokensBalancesMapClone = cloneDeep(result.tokensBalancesMap)
-  const service = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[result.blockchain]
-  const mandatorySymbols = TokenHelper.mandatorySymbolsMap.get(result.blockchain) || []
+  const blockchain = result.blockchain
+  const service = BlockchainServiceHelper.bsAggregator.blockchainServicesByName[blockchain]
+  const hiddenTokens = hiddenTokensByBlockchain[blockchain] || []
+  const keepHidden = showType === 'hidden'
+  const mandatorySymbols = TokenHelper.mandatorySymbolsMap.get(blockchain) || []
 
   mandatorySymbols.forEach(symbol => {
-    const token = TokenHelper.getTokenBySymbol(symbol, result.blockchain)
+    const token = TokenHelper.getTokenBySymbol(symbol, blockchain)
+
     if (!token) return
 
-    if (tokensBalancesMapClone.has(token.hash)) return
+    const key = TokenHelper.getKey(token.hash, blockchain)
 
-    tokensBalancesMapClone.set(token.hash, {
+    if (tokensBalancesMapClone.has(key)) return
+
+    tokensBalancesMapClone.set(key, {
       amountNumber: 0,
       amount: '0',
       exchangeAmount: 0,
       exchangeConvertedPrice: 0,
-      blockchain: result.blockchain,
+      blockchain,
       token,
     })
   })
 
-  const hiddenTokens = hiddenTokensByBlockchain[result.blockchain]
-  let tokensBalances: TTokenBalance[] = []
+  for (const [key, { token }] of tokensBalancesMapClone) {
+    const isHidden = hiddenTokens.some(tokenHash => service.tokenService.predicateByHash(tokenHash, token.hash))
 
-  match(showType)
-    .with('active', () => {
-      hiddenTokens?.forEach(tokenHash => {
-        tokensBalancesMapClone.delete(service.tokenService.normalizeHash(tokenHash))
-      })
+    if (isHidden !== keepHidden) {
+      tokensBalancesMapClone.delete(key)
+    }
+  }
 
-      tokensBalances = Array.from(tokensBalancesMapClone.values())
-    })
-    .otherwise(() => {
-      hiddenTokens?.forEach(tokenHash => {
-        const tokenBalance = tokensBalancesMapClone.get(service.tokenService.normalizeHash(tokenHash))
-
-        if (!tokenBalance) return
-
-        tokensBalances.push(tokenBalance)
-      })
-    })
+  const tokensBalances = Array.from(tokensBalancesMapClone.values())
 
   return {
     address: result.address,
-    blockchain: result.blockchain,
+    blockchain,
     tokensBalances,
     tokensBalancesMap: tokensBalancesMapClone,
     exchangeTotal: tokensBalances.reduce((acc, tokenBalance) => acc + tokenBalance.exchangeAmount, 0),
@@ -228,6 +217,7 @@ export function useBalance(
 
   const data = useMemo<TBalance | undefined>(() => {
     if (!query.data) return undefined
+
     return fixBalanceResult(query.data, showType, hiddenTokensByBlockchain)
   }, [query.data, showType, hiddenTokensByBlockchain])
 

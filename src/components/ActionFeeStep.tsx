@@ -1,4 +1,5 @@
 import type { IBlockchainService } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
@@ -16,14 +17,12 @@ import TbReceipt from '@/assets/images/tb-receipt.svg'
 
 import { ActionStep } from './ActionStep'
 
-import type { TBlockchainServiceKey } from '@/types/blockchain'
-
 type TProps = {
   title: string
   feePlaceholder: string
   isCalculatingFee: boolean
   fee?: string
-  service?: IBlockchainService<TBlockchainServiceKey>
+  service?: IBlockchainService<TBSServiceName>
   className?: string
   iconClassName?: string
 }
@@ -37,7 +36,7 @@ export const ActionFeeStep = ({
   className,
   iconClassName,
 }: TProps) => {
-  const { t: tCommonBlockchainServices } = useTranslation('common', { keyPrefix: 'blockchainServices' })
+  const { t: tCommonBlockchain } = useTranslation('common', { keyPrefix: 'blockchain' })
   const { currency } = useCurrencySelector()
   const exchange = useExchange(service ? [{ blockchain: service.name, tokens: [service.feeToken] }] : [])
 
@@ -72,7 +71,7 @@ export const ActionFeeStep = ({
         {service && !isCalculatingFee && fee && (
           <View className="flex-row">
             <Text className="font-sans-regular text-lg text-white">{service.feeToken.symbol}</Text>
-            <Text className="font-sans-regular text-lg text-gray-100">{` | ${tCommonBlockchainServices(`${service.name}.label`)}`}</Text>
+            <Text className="font-sans-regular text-lg text-gray-100">{` | ${tCommonBlockchain(service.name)}`}</Text>
           </View>
         )}
       </View>

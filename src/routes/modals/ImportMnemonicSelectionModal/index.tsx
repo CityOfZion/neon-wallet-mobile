@@ -1,5 +1,6 @@
-import React, { Fragment, useState } from 'react'
+import React, { Fragment, useMemo, useState } from 'react'
 
+import { BSKeychainHelper } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
@@ -13,7 +14,6 @@ import { AnalyticsHelper } from '@/helpers/AnalyticsHelper'
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 
 import { useImportAccounts } from '@/hooks/useAccountActions'
-import { useAccountsSelector } from '@/hooks/useAccountSelector'
 import { useMount } from '@/hooks/useMount'
 import { usePressOnce } from '@/hooks/usePressOnce'
 import { useLastIndexesByWallet } from '@/hooks/useUtilitySelector'
@@ -27,7 +27,6 @@ import type { TRootStackScreenProps } from '@/types/stacks'
 export const ImportMnemonicSelectionModal = ({ route }: TRootStackScreenProps<'ImportMnemonicSelectionModal'>) => {
   const { mnemonic, onSuccess } = route.params
 
-  const { accountsRef } = useAccountsSelector()
   const { t } = useTranslation('modals', { keyPrefix: 'importMnemonicSelection' })
   const { t: tCommon } = useTranslation('common')
   const { lastIndexesByWallet } = useLastIndexesByWallet()
@@ -37,11 +36,13 @@ export const ImportMnemonicSelectionModal = ({ route }: TRootStackScreenProps<'I
   const [generatedAccounts, setGeneratedAccounts] = useState<TAccountSelectionAccordionAccount[]>([])
   const [selectedAccounts, setSelectedAccounts] = useState<TAccountSelectionAccordionAccount[]>([])
 
+  const normalizedMnemonic = useMemo(() => BSKeychainHelper.normalizeMnemonic(mnemonic), [mnemonic])
+
   const [isImporting, startImport] = usePressOnce(async () => {
     const wallet = await createWallet({
       name: tCommon('wallet.mnemonicWalletName'),
       type: 'standard',
-      mnemonic,
+      mnemonic: normalizedMnemonic,
       backupStatus: 'successful',
     })
 
@@ -50,6 +51,7 @@ export const ImportMnemonicSelectionModal = ({ route }: TRootStackScreenProps<'I
       blockchain: account.blockchain,
       type: 'standard',
       key: account.key,
+      order: account.order,
     }))
 
     await importAccounts({ wallet, accountsToImport })
@@ -75,18 +77,15 @@ export const ImportMnemonicSelectionModal = ({ route }: TRootStackScreenProps<'I
   const { isMounting } = useMount(
     async () => {
       const generatedAccounts = await BlockchainServiceHelper.bsAggregator.generateAccountsFromMnemonic(
-        mnemonic,
+        normalizedMnemonic,
         lastIndexesByWallet
       )
 
-      const generatedAccountsArray = Array.from(generatedAccounts.entries()).flatMap(([, accounts]) => accounts)
-      setGeneratedAccounts(generatedAccountsArray)
-
-      const selectedAccounts = generatedAccountsArray.filter(
-        account => !accountsRef.current.some(AccountHelper.predicate(account))
+      const fixGeneratedAccounts = Array.from(generatedAccounts.entries()).flatMap(([, accounts]) =>
+        accounts.map((account, order) => ({ ...account, order }))
       )
 
-      setSelectedAccounts(selectedAccounts)
+      setGeneratedAccounts(fixGeneratedAccounts)
     },
     [],
     1000
@@ -112,6 +111,7 @@ export const ImportMnemonicSelectionModal = ({ route }: TRootStackScreenProps<'I
                 selectedAccounts={selectedAccounts}
                 accounts={generatedAccounts}
                 onPressAccount={handleSelectAccount}
+                onToggleAll={setSelectedAccounts}
               />
             </View>
 

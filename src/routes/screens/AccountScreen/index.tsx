@@ -1,6 +1,7 @@
 import React from 'react'
 
 import { hasWalletConnect, isClaimable } from '@cityofzion/blockchain-service'
+import { SwapHelper } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import { Dimensions, Platform, View } from 'react-native'
 
@@ -71,6 +72,11 @@ export const AccountScreen = ({ navigation, route }: TWalletsStackScreenProps<'A
   const isAbleToNeo3Vote = account?.blockchain === 'neo3'
 
   const isAbleToStellarTrustline = account?.blockchain === 'stellar'
+
+  const isAbleToSwap =
+    !isWatchAccount &&
+    !!selectedNetwork &&
+    SwapHelper.isBlockchainSupported(account.blockchain, BlockchainServiceHelper.bsAggregator)
 
   const isSendDisabled =
     isNotConnected ||
@@ -220,7 +226,7 @@ export const AccountScreen = ({ navigation, route }: TWalletsStackScreenProps<'A
               <AccountScreenActionButton
                 label={t('buttons.swap')}
                 className="w-full"
-                disabled={isWatchAccount}
+                disabled={!isAbleToSwap}
                 icon={<TbTransform aria-hidden className="size-5 text-neon" />}
                 onPress={handlePressSwapButton}
               />

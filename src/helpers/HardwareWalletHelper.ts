@@ -1,10 +1,11 @@
 import type { TBSAccount } from '@cityofzion/blockchain-service'
-import { BSKeychainHelper, hasLedger } from '@cityofzion/blockchain-service'
+import { BSKeychainHelper, BSUtilsHelper, hasLedger } from '@cityofzion/blockchain-service'
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { ledgerUSBVendorId } from '@ledgerhq/devices'
 import type Transport from '@ledgerhq/hw-transport'
 import HIDTransport from '@ledgerhq/react-native-hid'
 import BleTransport from '@ledgerhq/react-native-hw-transport-ble'
-import { cloneDeep } from 'lodash'
+import cloneDeep from 'lodash/cloneDeep'
 import { DeviceEventEmitter } from 'react-native'
 import type { Device as BleDevice } from 'react-native-ble-plx'
 
@@ -14,9 +15,7 @@ import { BlockchainServiceHelper } from './BlockchainServiceHelper'
 import { AbortError, AppError } from './ErrorHelper'
 import { LoggerHelper } from './LoggerHelper'
 import { ReduxHelper } from './ReduxHelper'
-import { UtilsHelper } from './UtilsHelper'
 
-import type { TBlockchainServiceKey } from '@/types/blockchain'
 import type { THardwareWalletHelperConnectByUsbParams, THardwareWalletHelperGetAccountParams } from '@/types/helpers'
 
 const { t } = I18nextHelper.get()
@@ -28,12 +27,12 @@ export class HardwareWalletHelper {
   static removeDeviceDetachListener?: () => void
   static onHardwareWalletDisconnect?: () => void
 
-  static async #connect(transport: Transport): Promise<TBSAccount<TBlockchainServiceKey>[]> {
+  static async #connect(transport: Transport): Promise<TBSAccount<TBSServiceName>[]> {
     if (this.#transport) {
       throw new AppError(t('hardwareWallet.errors.disconnectFirst'))
     }
 
-    const newAccounts: TBSAccount<TBlockchainServiceKey>[] = []
+    const newAccounts: TBSAccount<TBSServiceName>[] = []
 
     const services = Object.values(BlockchainServiceHelper.bsAggregator.blockchainServicesByName)
 
@@ -64,7 +63,7 @@ export class HardwareWalletHelper {
   static async connectByUsb({ abortSignal }: THardwareWalletHelperConnectByUsbParams) {
     for (let index = 0; index < this.#connectByUsbMaxAttempts; index++) {
       if (index > 0) {
-        await UtilsHelper.sleep(2000)
+        await BSUtilsHelper.wait(2000)
       }
 
       if (abortSignal?.aborted) {
@@ -142,7 +141,7 @@ export class HardwareWalletHelper {
     return cloneDeep(account)
   }
 
-  static async getTransport(account: TBSAccount<TBlockchainServiceKey>) {
+  static async getTransport(account: TBSAccount<TBSServiceName>) {
     try {
       if (!this.#transport) throw new AppError(t('hardwareWallet.errors.hardwareWalletNotFound'))
 
@@ -160,7 +159,7 @@ export class HardwareWalletHelper {
       }
 
       // Give some time for the transport to be ready for the next request
-      await UtilsHelper.sleep(500)
+      await BSUtilsHelper.wait(500)
 
       return this.#transport
     } catch (error) {

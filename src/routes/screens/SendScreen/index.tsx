@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 
-import type { TTransferIntent } from '@cityofzion/blockchain-service'
-import { BSBigHumanAmount, isCalculableFee } from '@cityofzion/blockchain-service'
+import type { BSBigNumber, TTransferIntent } from '@cityofzion/blockchain-service'
+import { BSBigHumanAmount, BSError, hasMemo, isCalculableFee } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
 
@@ -9,6 +9,7 @@ import { ActionAddressButton } from '@/components/ActionAddressButton'
 import { ActionCard } from '@/components/ActionCard'
 import { ActionFeeStep } from '@/components/ActionFeeStep'
 import { ActionStep } from '@/components/ActionStep'
+import { TransactionMemoActionStep, type TTransactionMemo } from '@/components/TransactionMemoStep'
 import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
 import { TwButton } from '@/components/TwButton'
 import { TwStepSeparator } from '@/components/TwStepSeparator'
@@ -51,9 +52,11 @@ type TActionsData = {
   maxAmountRecipientId?: string
   isTipChecked: boolean
   isTipDisabled: boolean
-  tipAmountBn?: BigNumber
-  tipFiatPriceBn?: BigNumber
+  tipAmountBn?: BSBigNumber
+  tipCustomAmountBn?: BSBigNumber
+  tipFiatPriceBn?: BSBigNumber
   tipError?: string
+  memo?: TTransactionMemo
 }
 
 export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'SendScreen'>) => {
@@ -66,7 +69,7 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
   const currentRecipientAddress = useRef(undefined)
   const isDisabledMaxAmountRef = useRef(false)
 
-  const { actionData, actionState, setData, setError, clearErrors, handleAct, reset, setDataWrapper } =
+  const { actionData, actionState, setData, setDataWrapper, setError, clearErrors, handleAct, reset } =
     useActions<TActionsData>({
       selectedAccount: route.params?.account || undefined,
       recipients: [],
@@ -103,13 +106,19 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
   const isAmountsLoading = actionData.recipients.some(recipient => !!recipient.isAmountLoading)
   const isMainnetNetwork = service ? selectedNetworkByBlockchain[service.name].type === 'mainnet' : false
   const isFeeInvalid = service ? isCalculableFee(service) && (!actionData.fee || !!actionState.errors.fee) : false
+
   const isButtonDisabled =
     !actionState.isValid ||
     !actionData.selectedAccount ||
     !!actionState.errors.recipients ||
     !service ||
     isCalculatingForm ||
-    isFeeInvalid
+    isFeeInvalid ||
+    !!actionData.tipError ||
+    (!!actionData.memo && !actionData.memo.isReady) ||
+    !!actionState.errors.memo
+
+  const tipAmount = actionData.tipAmountBn?.toFixed()
 
   const getSendFields = async () => {
     const { selectedAccount } = actionData
@@ -131,9 +140,9 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
 
     const serviceAccount = await BlockchainServiceHelper.getServiceAccount(selectedAccount!)
 
-    const { isTipChecked, isTipDisabled, tipAmountBn, tipFiatPriceBn } = actionData
+    const { isTipChecked, isTipDisabled, tipAmountBn, tipFiatPriceBn, tipError } = actionData
 
-    if (isTipChecked && !isTipDisabled && tipAmountBn && tipFiatPriceBn && tipConfig) {
+    if (isTipChecked && !isTipDisabled && !tipError && tipAmountBn && tipFiatPriceBn && tipConfig) {
       intents.push({
         amount: tipAmountBn.toFixed(),
         receiverAddress: tipConfig.address,
@@ -141,16 +150,19 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
       })
     }
 
+    const memo = hasMemo(service) ? actionData.memo?.value : undefined
+
     return {
       service,
       serviceAccount,
       selectedAccount,
       intents,
+      memo,
     }
   }
 
   const handleSetRecipients = (setRecipients: (prevRecipients: TSendRecipient[]) => TSendRecipient[]) => {
-    setData({ isTipChecked: false })
+    handleIsTipCheckedChange(false)
 
     let recipients: TSendRecipient[] = []
 
@@ -189,7 +201,7 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
 
   const handleSelectAccount = (account?: TAccount) => {
     handleSetRecipients(() => [{ id: UtilsHelper.uuid(), addressInput: currentRecipientAddress.current }])
-    setData({ selectedAccount: account })
+    setData({ selectedAccount: account, memo: undefined })
   }
 
   const handleAddRecipient = () => {
@@ -218,6 +230,10 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
     handleUpdateRecipient(id, {
       amount: new BSBigHumanAmount(amount, decimals).toFormatted(),
     })
+  }
+
+  const handleIsTipCheckedChange = (isTipChecked: boolean) => {
+    setData({ isTipChecked, tipError: undefined })
   }
 
   const initializeOrRestartService = () => {
@@ -300,6 +316,7 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
     navigation.navigate('SendConfirmModal', {
       intents: fields.intents,
       fee: actionData.fee,
+      memo: fields.memo,
       service: service!,
       onConfirm: handleConfirm,
     })
@@ -311,11 +328,11 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
 
       if (!fields || isCalculatingForm || actionState.isActing || isFeeInvalid) return
 
-      const { service, intents, selectedAccount } = fields
+      const { service, intents, selectedAccount, memo } = fields
 
       await authenticate(selectedAccount)
 
-      const transactions = await service.transfer({ senderAccount: fields.serviceAccount, intents })
+      const transactions = await service.transfer({ senderAccount: fields.serviceAccount, intents, memo })
 
       const notificationPrefix = 'screens:send'
       const notificationSuccessPrefix = `${notificationPrefix}.successNotification`
@@ -350,6 +367,7 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
           <SendSuccessContent
             transactions={transactions}
             fee={actionData.fee}
+            memo={memo}
             selectedAccount={selectedAccount}
             navigation={navigation}
           />
@@ -364,6 +382,13 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
       })
     } catch (error: any) {
       LoggerHelper.sentry(error, { where: 'SendScreen', operation: 'processSend' })
+
+      if (error instanceof BSError && error.code === 'MEMO_REQUIRED') {
+        setError('memo', t('messages.memoRequired'))
+        ToastHelper.error({ message: t('messages.memoRequired') })
+        return
+      }
+
       ToastHelper.error({ message: AppError.wrap(error, t('messages.sendError')).message })
     }
   }
@@ -385,6 +410,7 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
         const fee = await fields.service.calculateTransferFee({
           senderAccount: fields.serviceAccount,
           intents: fields.intents,
+          memo: fields.memo,
         })
 
         setData({ fee })
@@ -423,7 +449,7 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
     handleCalculateFee()
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [balanceQuery.data, actionData.recipients, actionData.isTipChecked])
+  }, [balanceQuery.data, actionData.recipients, actionData.isTipChecked, tipAmount, actionData.memo?.value])
 
   useEffect(() => {
     if (!service || !isMainnetNetwork || !tipConfig) {
@@ -431,6 +457,7 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
         isTipChecked: false,
         isTipDisabled: true,
         tipAmountBn: undefined,
+        tipCustomAmountBn: undefined,
         tipFiatPriceBn: undefined,
         tipError: undefined,
       })
@@ -502,8 +529,16 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
       exchangeQuery.data
     )
 
-    let tipFiatPriceBn = totalFiatPricesBn.multipliedBy(ConstantsHelper.tipPercentageBn)
-    let tipAmountBn = tipFiatPriceBn.div(tokenFiatPrice)
+    let tipFiatPriceBn: BSBigNumber
+    let tipAmountBn: BSBigNumber
+
+    if (actionData.tipCustomAmountBn) {
+      tipAmountBn = actionData.tipCustomAmountBn
+      tipFiatPriceBn = tipAmountBn.multipliedBy(tokenFiatPrice)
+    } else {
+      tipFiatPriceBn = totalFiatPricesBn.multipliedBy(ConstantsHelper.tipPercentageBn)
+      tipAmountBn = new BSBigHumanAmount(tipFiatPriceBn.toFixed(), tipConfig.token.decimals).dividedBy(tokenFiatPrice)
+    }
 
     if (tipAmountBn.isLessThan(tipConfig.minBn)) {
       tipFiatPriceBn = tipConfig.minBn.multipliedBy(tokenFiatPrice)
@@ -512,9 +547,8 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
 
     totalAmountsBn = totalAmountsBn.plus(tipAmountBn)
 
-    if (totalAmountsBn.isGreaterThan(tipTokenBalance.amount)) {
+    if (actionData.isTipChecked && totalAmountsBn.isGreaterThan(tipTokenBalance.amount)) {
       setData({
-        isTipChecked: false,
         isTipDisabled,
         tipAmountBn,
         tipFiatPriceBn,
@@ -529,7 +563,9 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     actionData.fee,
+    actionData.isTipChecked,
     actionData.recipients,
+    actionData.tipCustomAmountBn,
     actionState.errors.recipients,
     actionState.isActing,
     actionState.isValid,
@@ -611,35 +647,49 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
         )}
 
         <TwButton
-          leftElement={<TbPlus aria-hidden />}
           label={t('form.addRecipientButtonLabel')}
           variant="text"
           iconsOnEdge={false}
           disabled={isAccountDisabled}
           colorSchema={isAccountDisabled ? 'white' : 'neon'}
           className="mx-auto my-2 w-64"
+          leftElement={<TbPlus aria-hidden />}
           onPress={handleAddRecipient}
         />
 
+        {service && hasMemo(service) && (
+          <TransactionMemoActionStep
+            service={service}
+            memo={actionData.memo}
+            disabled={isAccountDisabled}
+            errorMessage={actionState.errors.memo}
+            onChange={memo => setData({ memo })}
+          />
+        )}
+
         <ActionFeeStep
+          className="mb-4"
           title={t('form.totalFeeLabel')}
           feePlaceholder={t('form.totalFeePlaceholder')}
-          fee={actionData.fee || undefined}
+          fee={actionData.fee}
           isCalculatingFee={actionData.isCalculatingFee}
           service={service}
-          className="mb-4"
         />
 
         {!!tipConfig && actionData.tipAmountBn && actionData.tipFiatPriceBn && (
           <SendTipCheckbox
+            className="mb-8"
             amountBn={actionData.tipAmountBn}
-            tokenSymbol={tipConfig.token}
+            customAmountBn={actionData.tipCustomAmountBn}
+            token={tipConfig.token}
+            minBn={tipConfig.minBn}
+            fiatPriceBn={actionData.tipFiatPriceBn}
             isChecked={actionData.isTipChecked}
-            onCheckChange={setDataWrapper('isTipChecked')}
             isDisabled={actionData.isTipDisabled}
             isLoading={exchangeQuery.isLoading}
-            fiatPriceBn={actionData.tipFiatPriceBn}
-            className="mb-8"
+            error={actionData.tipError}
+            onCheckChange={handleIsTipCheckedChange}
+            onCustomAmountChange={setDataWrapper('tipCustomAmountBn')}
           />
         )}
 
@@ -648,9 +698,9 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
           className="mb-8 mt-auto"
           variant="card"
           disabled={isButtonDisabled}
+          isLoading={actionState.isActing}
           leftElement={<TbStepOut aria-hidden className="text-neon" />}
           onPress={handleAct(handleGoToConfirmStep)}
-          isLoading={actionState.isActing}
         />
       </ScreenLayout.KeyboardAvoidingContent>
     </ScreenLayout.Root>

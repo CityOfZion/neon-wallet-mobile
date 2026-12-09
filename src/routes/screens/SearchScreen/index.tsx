@@ -1,7 +1,8 @@
 import { Fragment, useCallback, useMemo } from 'react'
 
 import { search } from 'fast-fuzzy'
-import { debounce, orderBy } from 'lodash'
+import debounce from 'lodash/debounce'
+import orderBy from 'lodash/orderBy'
 import { useTranslation } from 'react-i18next'
 import type { ListRenderItem } from 'react-native'
 import { FlatList, Text, View } from 'react-native'
@@ -38,7 +39,7 @@ type TItem = {
   nonVerbsMatchedQuantity: number
 }
 
-type TActionData = {
+type TActionsData = {
   isSearching: boolean
   foundActions?: TSearchAction[]
   search: string
@@ -78,7 +79,7 @@ export const SearchScreen = ({ navigation }: TSearchStackScreenProps<'SearchScre
   const { t } = useTranslation('screens', { keyPrefix: 'search' })
   const { t: tSearch } = useTranslation('search')
 
-  const { actionData, setData, reset } = useActions<TActionData>({
+  const { actionData, setData, reset } = useActions<TActionsData>({
     isSearching: false,
     search: '',
     foundActions: undefined,
@@ -92,9 +93,11 @@ export const SearchScreen = ({ navigation }: TSearchStackScreenProps<'SearchScre
   const handleClick = async (action: Omit<TSearchAction, 'onPress'>) => {
     try {
       const func = functionsByActionId[action.id]
+
       if (!func) throw new AppError(t('errors.noFunction'))
 
       await func({ navigation })
+
       reset()
     } catch (error) {
       LoggerHelper.error(error, { where: 'SearchScreen', operation: 'handleClick' })
@@ -204,6 +207,7 @@ export const SearchScreen = ({ navigation }: TSearchStackScreenProps<'SearchScre
       </ScreenLayout.Header>
       <ScreenLayout.ViewContent>
         <TwInput
+          aria-label={t('inputLabel')}
           containerProps={{ className: 'w-full' }}
           placeholder={t('inputPlaceholder')}
           inputContainerProps={{ className: 'bg-gray-300/15' }}
