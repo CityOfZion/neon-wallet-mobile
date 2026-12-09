@@ -19,6 +19,9 @@ type TProps = {
   disabled: boolean
 }
 
+// Tag/memo format depends on the blockchain and the swap backend does not tell it, so only a generic limit is applied
+const EXTRA_ID_MAX_LENGTH = 100
+
 export const SwapScreenExtraIdCard = ({ swapOrchestrator, state, disabled }: TProps) => {
   const { t } = useTranslation('screens', { keyPrefix: 'swap.extraIdCard' })
   const navigation = useNavigation()
@@ -58,6 +61,7 @@ export const SwapScreenExtraIdCard = ({ swapOrchestrator, state, disabled }: TPr
           pastable
           disabled={disabled}
           value={state.extraId.value || ''}
+          maxLength={EXTRA_ID_MAX_LENGTH}
           onChangeText={handleChange}
         />
       </View>
