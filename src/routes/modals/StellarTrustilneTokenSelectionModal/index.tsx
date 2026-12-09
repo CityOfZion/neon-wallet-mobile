@@ -119,6 +119,7 @@ export const StellarTrustilneTokenSelectionModal = ({
           className="placeholder:text-neon"
           placeholder={t('searchInputPlaceholder')}
           value={actionData.filter}
+          maxLength={50}
           onChangeText={handleValueChange}
           clearable
           autoCapitalize="none"

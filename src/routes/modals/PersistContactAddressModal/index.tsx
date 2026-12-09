@@ -94,6 +94,7 @@ export const PersistContactAddressModal = ({
           placeholder={t('addressPlaceholder')}
           onChangeText={handleChangeAddress}
           value={actionData.address}
+          maxLength={200}
           error={isValidAddressOrDomainAddress === false ? t('invalidMessage') : undefined}
           success={isValidAddressOrDomainAddress === true ? t('successMessage') : undefined}
           disabled={!actionData.blockchain}

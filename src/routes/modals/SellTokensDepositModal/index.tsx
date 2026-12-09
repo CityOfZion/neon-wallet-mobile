@@ -410,6 +410,7 @@ export const SellTokensDepositModal = ({
               aria-label={t('form.address.label')}
               placeholder={t('form.address.placeholder')}
               value={actionData.address}
+              maxLength={200}
               pastable
               disabled={isRecipientDisabled}
               className="whitespace-nowrap"

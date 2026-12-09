@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 
 import { Keyboard, Text, TextInput, View } from 'react-native'
 
+import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 import { LoggerHelper } from '@/helpers/LoggerHelper'
 
 import { useActions } from '@/hooks/useActions'
@@ -59,6 +60,7 @@ export const ImportPasswordRow = ({ account, inputLabel, inputPlaceholder, error
         placeholder={inputPlaceholder}
         secureTextEntry
         value={actionData.password}
+        maxLength={ConstantsHelper.maximumPasswordLength}
         onChangeText={setDataWrapper('password')}
         onBlur={handleAct(handleSubmit)}
         error={actionState.errors.password}

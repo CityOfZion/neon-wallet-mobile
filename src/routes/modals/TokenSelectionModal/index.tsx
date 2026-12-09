@@ -141,6 +141,7 @@ export const TokenSelectionModal = ({ navigation, route }: TRootStackScreenProps
             className: 'mt-4 mx-4.5',
           }}
           value={filter}
+          maxLength={50}
           disabled={isLoading || filteredAndSortedTokens.length === 0}
           onChangeText={setFilter}
           clearable

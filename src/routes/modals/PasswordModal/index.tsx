@@ -6,6 +6,7 @@ import { TwBanner } from '@/components/TwBanner'
 import { TwButton } from '@/components/TwButton'
 import { TwInput } from '@/components/TwInput'
 
+import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 import { AppError } from '@/helpers/ErrorHelper'
 
 import { useActions } from '@/hooks/useActions'
@@ -58,6 +59,7 @@ export const PasswordModal = ({ route, navigation }: TRootStackScreenProps<'Pass
         <TwInput
           secureTextEntry
           value={actionData.password}
+          maxLength={ConstantsHelper.maximumPasswordLength}
           onChangeText={setDataWrapper('password')}
           disabled={actionState.isActing}
           {...inputProps}

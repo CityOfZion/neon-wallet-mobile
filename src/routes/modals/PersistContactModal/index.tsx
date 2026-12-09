@@ -27,6 +27,8 @@ import { contactReducerActions } from '@/store/reducers/contact'
 import type { TRootStackScreenProps } from '@/types/stacks'
 import type { TContactAddress } from '@/types/store'
 
+const NAME_MAX_LENGTH = 20
+
 type TActionsData = {
   name: string
   addresses: TContactAddress[]
@@ -73,7 +75,7 @@ export const PersistContactModal = ({ navigation, route }: TRootStackScreenProps
 
     const trimmedName = name.trim()
 
-    if (trimmedName.length === 0 || trimmedName.length > 20) {
+    if (trimmedName.length === 0 || trimmedName.length > NAME_MAX_LENGTH) {
       setError('name', t('nameInvalid'))
     }
   }
@@ -140,6 +142,7 @@ export const PersistContactModal = ({ navigation, route }: TRootStackScreenProps
             placeholder={t('namePlaceholder')}
             onChangeText={handleChangeName}
             value={actionData.name}
+            maxLength={NAME_MAX_LENGTH}
             error={actionState.errors.name}
           />
 

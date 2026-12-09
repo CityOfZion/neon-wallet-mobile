@@ -537,6 +537,7 @@ export const Neo3NeoXBridgeScreen = ({
               className="w-24 text-base"
               containerClassName="mt-6"
               value={actionData.amountToUse.value || ''}
+              maxLength={20}
               disabled={isAmountsDisabled}
               editable={!isAmountsDisabled}
               error={hasAmountToUseError}
