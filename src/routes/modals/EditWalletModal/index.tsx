@@ -12,6 +12,8 @@ import { ModalLayout } from '@/layouts/ModalLayout'
 import { walletReducerActions } from '@/store/reducers/wallet'
 import type { TRootStackScreenProps } from '@/types/stacks'
 
+const NAME_MAX_LENGTH = 20
+
 type TActionsData = {
   name: string
 }
@@ -32,7 +34,7 @@ export const EditWalletModal = ({ navigation, route }: TRootStackScreenProps<'Ed
 
     const trimmedName = name.trim()
 
-    if (trimmedName.length <= 0 || trimmedName.length > 20) {
+    if (trimmedName.length <= 0 || trimmedName.length > NAME_MAX_LENGTH) {
       setError('name', t('invalidName'))
     }
   }
@@ -67,6 +69,7 @@ export const EditWalletModal = ({ navigation, route }: TRootStackScreenProps<'Ed
           label={t('nameLabel')}
           placeholder={t('namePlaceholder')}
           value={actionData.name}
+          maxLength={NAME_MAX_LENGTH}
           onChangeText={handleChangeName}
           error={actionState.errors.name}
           clearable

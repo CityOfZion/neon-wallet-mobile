@@ -14,6 +14,8 @@ import { ScreenLayout } from '@/layouts/ScreenLayout'
 
 import type { TMoreStackScreenProps } from '@/types/stacks'
 
+const NAME_MAX_LENGTH = 20
+
 type TActionsData = {
   name: string
 }
@@ -32,7 +34,7 @@ export const CreateWalletStep4Screen = ({ navigation, route }: TMoreStackScreenP
   const handleSubmit = () => {
     const trimmedName = StringHelper.removeSpecialCharacters(actionData.name, { trimText: true })
 
-    if (trimmedName.length > 20 || trimmedName.length === 0) {
+    if (trimmedName.length > NAME_MAX_LENGTH || trimmedName.length === 0) {
       setError('name', t('errors.name'))
       return
     }
@@ -65,6 +67,7 @@ export const CreateWalletStep4Screen = ({ navigation, route }: TMoreStackScreenP
           containerProps={{ className: 'mt-6' }}
           inputContainerProps={{ className: 'bg-gray-900' }}
           value={actionData.name}
+          maxLength={NAME_MAX_LENGTH}
           error={actionState.errors.name}
           onChangeText={handleChangeName}
         />

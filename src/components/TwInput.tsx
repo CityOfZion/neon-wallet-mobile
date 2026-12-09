@@ -65,13 +65,16 @@ export const TwInput = ({
 
   const [secureTextEntryInternal, setSecureTextEntryInternal] = useState<boolean | undefined>(secureTextEntry)
 
+  // maxLength only limits typing, so text set by the paste and scan buttons is cut here
+  const limitToMaxLength = (text: string) => (props.maxLength ? text.slice(0, props.maxLength) : text)
+
   const handleClear = () => {
     props.onChangeText?.('')
   }
 
   const handlePaste = async () => {
     const valueFromClipboard = await ClipboardHelper.get()
-    props.onChangeText?.(valueFromClipboard)
+    props.onChangeText?.(limitToMaxLength(valueFromClipboard))
   }
 
   const handleScan = async () => {
@@ -84,7 +87,7 @@ export const TwInput = ({
           return
         }
 
-        props.onChangeText?.(data)
+        props.onChangeText?.(limitToMaxLength(data))
       },
     })
   }

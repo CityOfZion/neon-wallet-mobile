@@ -181,6 +181,7 @@ export const DappConnectionModal = ({ navigation, route }: TRootStackScreenProps
           }}
           label={t('url')}
           value={actionData.uri}
+          maxLength={500}
           placeholder={t('placeholder')}
           pastable
           scannable

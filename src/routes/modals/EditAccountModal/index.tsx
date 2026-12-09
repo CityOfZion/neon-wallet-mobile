@@ -21,6 +21,8 @@ import { accountReducerActions } from '@/store/reducers/account'
 import type { TRootStackScreenProps } from '@/types/stacks'
 import type { TSkin } from '@/types/store'
 
+const NAME_MAX_LENGTH = 20
+
 type TActionsData = {
   name: string
   skin: TSkin
@@ -42,7 +44,7 @@ const EditAccountModal = ({ navigation, route }: TRootStackScreenProps<'EditAcco
 
     const trimmedName = name.trim()
 
-    if (trimmedName.length <= 0 || trimmedName.length > 20) setError('name', t('invalidName'))
+    if (trimmedName.length <= 0 || trimmedName.length > NAME_MAX_LENGTH) setError('name', t('invalidName'))
   }
 
   const handlePressSave = async () => {
@@ -93,6 +95,7 @@ const EditAccountModal = ({ navigation, route }: TRootStackScreenProps<'EditAcco
           label={t('accountInput.title')}
           placeholder={t('accountInput.placeholder')}
           value={actionData.name}
+          maxLength={NAME_MAX_LENGTH}
           onChangeText={handleChangeName}
           error={actionState.errors.name}
           clearable
