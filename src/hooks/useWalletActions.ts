@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 
+import { BSKeychainHelper } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 
 import { AppError } from '@/helpers/ErrorHelper'
@@ -45,6 +46,30 @@ export const useCreateWallet = () => {
   )
 
   return { createWallet }
+}
+
+export const useFindWalletByMnemonic = () => {
+  const { walletsRef } = useWalletsSelector()
+
+  // Returns the standard wallet that was created or imported with the given mnemonic, if there is one
+  const findWalletByMnemonic = useCallback(
+    async (mnemonic: string): Promise<TWallet | undefined> => {
+      const normalizedMnemonic = BSKeychainHelper.normalizeMnemonic(mnemonic)
+
+      for (const wallet of walletsRef.current) {
+        if (wallet.type !== 'standard') continue
+
+        const walletMnemonic = await SecureStoreHelper.getMnemonic(wallet)
+
+        if (walletMnemonic && BSKeychainHelper.normalizeMnemonic(walletMnemonic) === normalizedMnemonic) return wallet
+      }
+
+      return undefined
+    },
+    [walletsRef]
+  )
+
+  return { findWalletByMnemonic }
 }
 
 export const useDeleteWallet = () => {
