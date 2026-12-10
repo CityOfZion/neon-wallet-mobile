@@ -19,7 +19,7 @@ import { useAccountsSelector } from './useAccountSelector'
 import { useContactsSelector } from './useContactSelector'
 import { useFileSystem } from './useFileSystem'
 import { useAppDispatch } from './useRedux'
-import { useCreateWallet, useEditWallet } from './useWalletActions'
+import { useCreateWallet, useEditWallet, useFindWalletByMnemonic } from './useWalletActions'
 import { useWalletsSelector } from './useWalletSelector'
 
 import { contactReducerActions } from '@/store/reducers/contact'
@@ -121,6 +121,7 @@ export const useNeonBackupFile = () => {
   const { t } = useTranslation('hooks', { keyPrefix: 'useNeonBackupFile' })
   const dispatch = useAppDispatch()
   const { createWallet } = useCreateWallet()
+  const { findWalletByMnemonic } = useFindWalletByMnemonic()
   const { doesAccountExist } = useDoesAccountExist()
   const { importAccounts } = useImportAccounts()
 
@@ -208,9 +209,13 @@ export const useNeonBackupFile = () => {
       })
 
       const promises = generatedData.walletsToCreate.map(async ({ walletToCreate, accountsToImport }) => {
-        const newWallet = await createWallet(walletToCreate)
+        let wallet = walletToCreate.mnemonic ? await findWalletByMnemonic(walletToCreate.mnemonic) : null
 
-        await importAccounts({ wallet: newWallet, accountsToImport })
+        if (!wallet) {
+          wallet = await createWallet(walletToCreate)
+        }
+
+        await importAccounts({ wallet, accountsToImport })
       })
 
       await Promise.allSettled(promises)
