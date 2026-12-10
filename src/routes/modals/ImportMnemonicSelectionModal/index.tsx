@@ -17,7 +17,7 @@ import { useImportAccounts } from '@/hooks/useAccountActions'
 import { useMount } from '@/hooks/useMount'
 import { usePressOnce } from '@/hooks/usePressOnce'
 import { useLastIndexesByWallet } from '@/hooks/useUtilitySelector'
-import { useCreateWallet } from '@/hooks/useWalletActions'
+import { useCreateWallet, useFindWalletByMnemonic } from '@/hooks/useWalletActions'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
@@ -31,6 +31,7 @@ export const ImportMnemonicSelectionModal = ({ route }: TRootStackScreenProps<'I
   const { t: tCommon } = useTranslation('common')
   const { lastIndexesByWallet } = useLastIndexesByWallet()
   const { createWallet } = useCreateWallet()
+  const { findWalletByMnemonic } = useFindWalletByMnemonic()
   const { importAccounts } = useImportAccounts()
 
   const [generatedAccounts, setGeneratedAccounts] = useState<TAccountSelectionAccordionAccount[]>([])
@@ -39,12 +40,17 @@ export const ImportMnemonicSelectionModal = ({ route }: TRootStackScreenProps<'I
   const normalizedMnemonic = useMemo(() => BSKeychainHelper.normalizeMnemonic(mnemonic), [mnemonic])
 
   const [isImporting, startImport] = usePressOnce(async () => {
-    const wallet = await createWallet({
-      name: tCommon('wallet.mnemonicWalletName'),
-      type: 'standard',
-      mnemonic: normalizedMnemonic,
-      backupStatus: 'successful',
-    })
+    // If the mnemonic already belongs to a wallet, the accounts are added to it instead of creating another one
+    let wallet = await findWalletByMnemonic(normalizedMnemonic)
+
+    if (!wallet) {
+      wallet = await createWallet({
+        name: tCommon('wallet.mnemonicWalletName'),
+        type: 'standard',
+        mnemonic: normalizedMnemonic,
+        backupStatus: 'successful',
+      })
+    }
 
     const accountsToImport: TUseImportAccountsParams['accountsToImport'] = selectedAccounts.map(account => ({
       address: account.address,
