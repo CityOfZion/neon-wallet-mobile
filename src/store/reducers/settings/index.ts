@@ -74,7 +74,7 @@ export function getSettingsReducer() {
     storage,
     timeout: 0,
     migrate: createMigrate(settingsMigrations),
-    version: 13,
+    version: 14,
   }
 
   const settingsSlice = createSlice({
