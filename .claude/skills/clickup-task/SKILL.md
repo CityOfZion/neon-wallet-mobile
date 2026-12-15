@@ -5,7 +5,7 @@ description: Create, rename or edit ClickUp tasks for the Neon Wallet Mobile pro
 
 # ClickUp Tasks — Neon Wallet Mobile
 
-Rules for creating ClickUp tasks for this project. Default list: `Backlog` (id `TODO_LIST_ID`).
+Rules for creating ClickUp tasks for this project. Default list: `Backlog` (id `240226234`).
 
 ## Name
 
@@ -44,7 +44,7 @@ For bugs, the "How to test" section must include the steps to reproduce the orig
 
 ## Custom fields (both required)
 
-- **Product** (`3d98a7fb-4c0d-472f-94a3-bc9b50e99255`): always `Neon Wallet Mobile` (option id `TODO_PRODUCT_OPTION_ID`).
+- **Product** (`3d98a7fb-4c0d-472f-94a3-bc9b50e99255`): always `Neon Wallet Mobile` (option id `0226df85-7127-45d0-9505-ca4728c4bd43`).
 - **Issue Type** (`d1c8bd2d-34f3-485a-8512-209f27e9f80d`): infer from the request:
   - `Bug` (`45b66f02-f91c-4b78-9195-e6031c3ba70c`) — something broken or behaving incorrectly
   - `Enhancement` (`f4e40c1b-666a-4a2b-b789-323c4c320791`) — new feature, improvement, refactor

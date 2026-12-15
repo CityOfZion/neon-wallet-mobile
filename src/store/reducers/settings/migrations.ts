@@ -1,7 +1,12 @@
+import type { TBSServiceName } from '@cityofzion/bs-multichain'
+
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
 import { LanguageHelper } from '@/helpers/LanguageHelper'
 import { NetworkHelper } from '@/helpers/NetworkHelper'
+
+import type { TNetwork } from '@/types/blockchain'
+import type { TSelectedNetworks } from '@/types/store'
 
 export function getSettingsMigrations() {
   return {
@@ -176,5 +181,37 @@ export function getSettingsMigrations() {
         },
       },
     }),
+    // BS libs 3.1.19 renamed built-in networks (e.g. "Neo X Mainnet" -> "Mainnet"); setNetwork rejects stale names
+    14: (state: any) => {
+      const servicesByName = BlockchainServiceHelper.bsAggregator.blockchainServicesByName
+      const selectedNetworkByBlockchain = { ...(state.data?.selectedNetworkByBlockchain || {}) } as TSelectedNetworks
+
+      const selectedNetworkByBlockchainEntries = Object.entries(selectedNetworkByBlockchain) as [
+        TBSServiceName,
+        TNetwork,
+      ][]
+
+      selectedNetworkByBlockchainEntries.forEach(([blockchain, network]) => {
+        const service = servicesByName[blockchain]
+
+        if (!service || !network) return
+
+        const availableNetwork = service.availableNetworks.find(
+          (item: any) => item.id === network.id && item.type === network.type
+        )
+
+        if (!availableNetwork) return
+
+        selectedNetworkByBlockchain[blockchain] = { ...network, name: availableNetwork.name }
+      })
+
+      return {
+        ...state,
+        data: {
+          ...state.data,
+          selectedNetworkByBlockchain,
+        },
+      }
+    },
   }
 }
