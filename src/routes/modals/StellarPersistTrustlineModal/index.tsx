@@ -145,6 +145,7 @@ export const StellarPersistTrustlineModal = ({
           label={t('limitLabel')}
           placeholder={t('limitPlaceholder')}
           value={actionData.limit}
+          maxLength={20}
           onChangeText={handleLimitChange}
           error={actionState.errors.limit}
           disabled={actionState.isActing || !actionData.token}

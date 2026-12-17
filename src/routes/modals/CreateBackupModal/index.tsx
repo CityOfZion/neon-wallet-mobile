@@ -10,6 +10,7 @@ import { TwInput } from '@/components/TwInput'
 import { TwSeparator } from '@/components/TwSeparator'
 
 import { AnalyticsHelper } from '@/helpers/AnalyticsHelper'
+import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 
 import { useActions } from '@/hooks/useActions'
 import { useNeonCreateBackup } from '@/hooks/useNeonBackupFile'
@@ -89,6 +90,7 @@ export const CreateBackupModal = ({ navigation }: TRootStackScreenProps<'CreateB
           label={t('passwordLabel')}
           placeholder={t('passwordPlaceholder')}
           value={actionData.password}
+          maxLength={ConstantsHelper.maximumPasswordLength}
           onChangeText={handleChangePassword}
           secureTextEntry
           disabled={actionState.isActing}
@@ -99,6 +101,7 @@ export const CreateBackupModal = ({ navigation }: TRootStackScreenProps<'CreateB
           label={t('confirmPasswordLabel')}
           placeholder={t('confirmPasswordPlaceholder')}
           value={actionData.confirmPassword}
+          maxLength={ConstantsHelper.maximumPasswordLength}
           onChangeText={handleChangeConfirmPassword}
           secureTextEntry
           disabled={actionState.isActing}

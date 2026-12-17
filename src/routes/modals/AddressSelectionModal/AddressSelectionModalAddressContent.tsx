@@ -56,6 +56,7 @@ export const AddressSelectionModalAddressContent = ({ onSelect, blockchain }: TP
         aria-label={t('inputLabel')}
         placeholder={t('inputPlaceholder')}
         value={addressInput}
+        maxLength={200}
         clearable
         pastable
         onChangeText={handleChange}

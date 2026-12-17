@@ -78,6 +78,7 @@ export const TransactionMemoActionStep = ({ className, service, memo, disabled, 
         <TwInput
           aria-label={t('title')}
           value={value}
+          maxLength={50}
           placeholder={t('placeholder')}
           pastable
           disabled={disabled}

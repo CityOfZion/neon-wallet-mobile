@@ -178,6 +178,7 @@ export const TwContactList = ({
         className={StyleHelper.mergeStyles('placeholder:text-neon', inputProps?.className)}
         placeholder={t('searchInputPlaceholder')}
         value={filter}
+        maxLength={50}
         clearable
         onChangeText={handleFilterChange}
         disabled={contacts.length === 0}

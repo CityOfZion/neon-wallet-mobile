@@ -58,6 +58,7 @@ export const SwapScreenAmountsCard = ({ swapOrchestrator, state, tokenToUseBalan
               onChangeText={handleChangeAmountToUse}
               placeholder={t('amountPlaceholder')}
               value={state.amountToUse.value || ''}
+              maxLength={20}
               disabled={isDisabled}
               editable
               autoCorrect={false}

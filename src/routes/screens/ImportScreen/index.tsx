@@ -112,6 +112,7 @@ export const ImportScreen = ({ navigation, route }: TMoreStackScreenProps<'Impor
           aria-label={t('label')}
           placeholder={t('placeholder')}
           value={actionData.text}
+          maxLength={1000}
           onChangeText={handleChange}
           autoFocus={isMnemonic}
           className={StyleHelper.mergeStyles({

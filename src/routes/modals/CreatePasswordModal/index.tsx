@@ -10,6 +10,8 @@ import { TwButton } from '@/components/TwButton'
 import { TwInput } from '@/components/TwInput'
 import { TwSeparator } from '@/components/TwSeparator'
 
+import { ConstantsHelper } from '@/helpers/ConstantsHelper'
+
 import { useActions } from '@/hooks/useActions'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
@@ -104,6 +106,7 @@ export const CreatePasswordModal = ({ navigation, route }: TRootStackScreenProps
         <TwInput
           {...passwordInputProps}
           value={actionData.password}
+          maxLength={ConstantsHelper.maximumPasswordLength}
           onChangeText={handleChangePassword}
           secureTextEntry
           disabled={actionState.isActing}
@@ -113,6 +116,7 @@ export const CreatePasswordModal = ({ navigation, route }: TRootStackScreenProps
           {...confirmPasswordInputProps}
           containerProps={{ className: 'mt-6' }}
           value={actionData.confirmPassword}
+          maxLength={ConstantsHelper.maximumPasswordLength}
           onChangeText={handleChangeConfirmPassword}
           secureTextEntry
           disabled={actionState.isActing}

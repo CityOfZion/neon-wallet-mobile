@@ -188,6 +188,7 @@ export const OnboardingImportModal = ({ navigation, route }: TRootStackScreenPro
             placeholder={t('importDetailsPlaceholder')}
             aria-label={t('importDetailsLabel')}
             value={actionData.text}
+            maxLength={1000}
             onChangeText={handleChange}
             autoFocus={isMnemonic}
             className={StyleHelper.mergeStyles({

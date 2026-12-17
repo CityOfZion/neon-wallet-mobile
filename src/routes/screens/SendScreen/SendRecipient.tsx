@@ -196,6 +196,7 @@ export const SendRecipient = ({
           aria-label={t('amountLabel')}
           placeholder="0"
           value={recipient.amount || ''}
+          maxLength={20}
           keyboardType="decimal-pad"
           onChangeText={handleChangeAmount}
           editable={!isAmountDisabled}
