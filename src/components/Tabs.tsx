@@ -71,7 +71,7 @@ const Trigger = forwardRef<TabsPrimitive.TriggerRef, TTriggerProps>(({ className
   )
 })
 
-export const TwTabs = {
+export const Tabs = {
   Root,
   List,
   Content,

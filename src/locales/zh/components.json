@@ -5,6 +5,9 @@
     "balance": "余额",
     "showQrCodeButtonLabel": "显示二维码"
   },
+  "accountList": {
+    "emptyList": "未找到账户"
+  },
   "accountSelectionAccordion": {
     "deselectAllButtonLabel": "取消全选",
     "notFoundLabel": "未找到账户或已存在，请检查输入稍后再试。",
@@ -44,6 +47,22 @@
     "deselectAllButtonLabel": "取消全选",
     "selectAllButtonLabel": "全选",
     "xExisting": "已有{{amount}}个"
+  },
+  "contactList": {
+    "emptyList": "未找到联系人",
+    "searchInputPlaceholder": "输入联系人姓名…"
+  },
+  "dappDetailsCard": {
+    "chainDetailsLabel": "链",
+    "connectionDetailsHeaderLabel": "链",
+    "methodsDetailsLabel": "功能"
+  },
+  "input": {
+    "labels": {
+      "clearButton": "清除输入",
+      "hideButton": "隐藏输入",
+      "showButton": "显示输入"
+    }
   },
   "modalLayout": {
     "labels": {
@@ -122,24 +141,5 @@
     "optionalLabel": "*可选",
     "placeholder": "输入备注…",
     "title": "备注"
-  },
-  "twAccountList": {
-    "emptyList": "未找到账户"
-  },
-  "twContactList": {
-    "emptyList": "未找到联系人",
-    "searchInputPlaceholder": "输入联系人姓名…"
-  },
-  "twDappDetailsCard": {
-    "chainDetailsLabel": "链",
-    "connectionDetailsHeaderLabel": "链",
-    "methodsDetailsLabel": "功能"
-  },
-  "twInput": {
-    "labels": {
-      "clearButton": "清除输入",
-      "hideButton": "隐藏输入",
-      "showButton": "显示输入"
-    }
   }
 }

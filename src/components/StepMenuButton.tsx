@@ -8,10 +8,10 @@ import { StyleHelper } from '@/helpers/StyleHelper'
 
 import MdChevronRight from '@/assets/images/md-chevron-right.svg'
 
-import type { TTwButtonProps } from './TwButton'
-import { TwButton } from './TwButton'
+import type { TButtonProps } from './Button'
+import { Button } from './Button'
 
-export type TStepMenuButtonProps = Omit<TTwButtonProps, 'variant' | 'iconsOnEdge'> & {
+export type TStepMenuButtonProps = Omit<TButtonProps, 'variant' | 'iconsOnEdge'> & {
   value?: ReactNode
   active?: boolean
 }
@@ -30,7 +30,7 @@ export const StepMenuButton = ({
   const isDisabled = disabled || (!active && !value)
 
   return (
-    <TwButton
+    <Button
       variant="text"
       iconsOnEdge
       contentProps={{

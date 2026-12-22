@@ -15,11 +15,11 @@ import MdVisibilityOff from '@/assets/images/md-visibility-off.svg'
 import TbCopy from '@/assets/images/tb-copy.svg'
 import TbQrcode from '@/assets/images/tb-qrcode.svg'
 
+import { IconButton } from './IconButton'
+import { InputLabel } from './InputLabel'
 import { Loader } from './Loader'
-import { TwIconButton } from './TwIconButton'
-import { TwInputLabel } from './TwInputLabel'
 
-export type TTwInputProps = {
+export type TInputProps = {
   label?: string
   labelDescription?: string
   disabled?: boolean
@@ -37,7 +37,7 @@ export type TTwInputProps = {
   rightElement?: ReactNode
 } & TextInputProps
 
-export const TwInput = ({
+export const Input = ({
   value,
   disabled = false,
   containerProps,
@@ -60,8 +60,8 @@ export const TwInput = ({
   leftElement,
   rightElement,
   ...props
-}: TTwInputProps) => {
-  const { t } = useTranslation('components', { keyPrefix: 'twInput' })
+}: TInputProps) => {
+  const { t } = useTranslation('components', { keyPrefix: 'input' })
 
   const [secureTextEntryInternal, setSecureTextEntryInternal] = useState<boolean | undefined>(secureTextEntry)
 
@@ -93,7 +93,7 @@ export const TwInput = ({
 
   return (
     <View {...containerProps}>
-      {label && <TwInputLabel label={label} description={labelDescription} />}
+      {label && <InputLabel label={label} description={labelDescription} />}
 
       <View
         {...inputContainerProps}
@@ -136,7 +136,7 @@ export const TwInput = ({
             className={StyleHelper.mergeStyles('h-full flex-row items-center', actionsContainerProps?.className)}
           >
             {secureTextEntry && (
-              <TwIconButton
+              <IconButton
                 onPress={() => setSecureTextEntryInternal(prev => !prev)}
                 aria-label={secureTextEntryInternal ? t('labels.showButton') : t('labels.hideButton')}
                 icon={
@@ -153,7 +153,7 @@ export const TwInput = ({
             {loading && <Loader className="mx-3" />}
 
             {clearable && (
-              <TwIconButton
+              <IconButton
                 onPress={handleClear}
                 className="mx-0 w-fit px-0"
                 icon={<MdCancel className="text-gray-100/50" aria-hidden />}
@@ -163,7 +163,7 @@ export const TwInput = ({
             )}
 
             {pastable && (
-              <TwIconButton
+              <IconButton
                 onPress={handlePaste}
                 size="sm"
                 icon={<TbCopy className="text-neon" />}
@@ -172,7 +172,7 @@ export const TwInput = ({
             )}
 
             {scannable && (
-              <TwIconButton
+              <IconButton
                 onPress={handleScan}
                 size="sm"
                 icon={<TbQrcode className="text-neon" />}

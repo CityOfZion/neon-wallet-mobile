@@ -2,9 +2,9 @@ import { BSUtilsHelper } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { Button } from '@/components/Button'
 import type { TSendDetailsData } from '@/components/SendDetails'
 import { SendDetails } from '@/components/SendDetails'
-import { TwButton } from '@/components/TwButton'
 
 import { useModalErase } from '@/hooks/useModalErase'
 import { useWalletByIdSelector } from '@/hooks/useWalletSelector'
@@ -109,14 +109,14 @@ export const SendSuccessContent = ({ transactions, selectedAccount, fee, memo, n
       <SendDetails data={data} blockchain={selectedAccount.blockchain} fee={fee} memo={memo} />
 
       <View className="mt-auto flex flex-col items-center justify-between gap-y-4 py-4">
-        <TwButton
+        <Button
           label={t('viewTransactionStatusButtonLabel')}
           variant="text"
           leftElement={<TbEye aria-hidden />}
           onPress={handleNavigateViewTransactionStatus}
         />
 
-        <TwButton
+        <Button
           label={t('helpButtonLabel')}
           variant="contained-light"
           leftElement={<TbExternalLink aria-hidden />}

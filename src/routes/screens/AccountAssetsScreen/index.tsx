@@ -5,10 +5,10 @@ import { Text, View } from 'react-native'
 
 import { AccountSubTitle } from '@/components/AccountSubTitle'
 import { BalanceList } from '@/components/BalanceList'
+import { IconButton } from '@/components/IconButton'
 import { RefreshControl } from '@/components/RefreshControl'
 import { Skeleton } from '@/components/Skeleton'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwTabs } from '@/components/TwTabs'
+import { Tabs } from '@/components/Tabs'
 
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
 import { DateHelper } from '@/helpers/DateHelper'
@@ -55,12 +55,12 @@ const AccountAssetScreen = ({ route, navigation }: TWalletsStackScreenProps<'Acc
         <ScreenLayout.BackButton />
         <ScreenLayout.Title>{t('title')}</ScreenLayout.Title>
         <View className="absolute right-0 flex-row">
-          <TwIconButton
+          <IconButton
             aria-label={t('refreshButtonLabel')}
             icon={<TbRefresh aria-hidden className="text-neon" />}
             onPress={balanceQuery.refetch}
           />
-          <TwIconButton
+          <IconButton
             aria-label={t('actionsButtonLabel')}
             icon={<MdMoreHoriz aria-hidden className="text-white" />}
             onPress={handlePressMore}
@@ -77,16 +77,16 @@ const AccountAssetScreen = ({ route, navigation }: TWalletsStackScreenProps<'Acc
             <View className="mb-5">
               <AccountSubTitle account={account} />
 
-              <TwTabs.Root
+              <Tabs.Root
                 value={tab}
                 onValueChange={value => setTab(value as TUseBalanceOptionShowType)}
                 className="mt-6"
               >
                 <View className="items-center">
-                  <TwTabs.List>
-                    <TwTabs.Trigger label={t('tabs.activeLabel')} value="active" />
-                    <TwTabs.Trigger label={t('tabs.hiddenLabel')} value="hidden" />
-                  </TwTabs.List>
+                  <Tabs.List>
+                    <Tabs.Trigger label={t('tabs.activeLabel')} value="active" />
+                    <Tabs.Trigger label={t('tabs.hiddenLabel')} value="hidden" />
+                  </Tabs.List>
 
                   <Text className="mb-2 mt-8.5 font-sans-semibold text-sm uppercase text-gray-100">
                     {t('balanceLabel')}
@@ -106,7 +106,7 @@ const AccountAssetScreen = ({ route, navigation }: TWalletsStackScreenProps<'Acc
 
                   <Text className="mt-1 font-sans-regular text-xs text-gray-300">{`${t('lastUpdatedLabel')} ${DateHelper.formatLocalized(balanceQuery.dataUpdatedAt, { format: 'p', language })}`}</Text>
                 </View>
-              </TwTabs.Root>
+              </Tabs.Root>
             </View>
           }
         />

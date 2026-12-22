@@ -5,12 +5,12 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 import { match } from 'ts-pattern'
 
+import { AlertErrorBanner } from '@/components/AlertErrorBanner'
+import { BlockchainIcon } from '@/components/BlockchainIcon'
+import { Button } from '@/components/Button'
+import { DashedSeparator } from '@/components/DashedSeparator'
 import { Details } from '@/components/Details'
 import { Skeleton } from '@/components/Skeleton'
-import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
-import { TwButton } from '@/components/TwButton'
-import { TwDashedSeparator } from '@/components/TwDashedSeparator'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
@@ -190,7 +190,7 @@ export const Neo3VoteConfirmationModal = ({
 
           <Text className="font-sans-regular text-lg text-white">{t('systemDescription')}</Text>
 
-          <TwDashedSeparator className="my-4" />
+          <DashedSeparator className="my-4" />
 
           <Neo3VoteConfirmationSummary
             title={t('voteDetailsTitle')}
@@ -221,10 +221,7 @@ export const Neo3VoteConfirmationModal = ({
                 }
               >
                 <View className="flex-row items-center">
-                  <TwBlockchainIcon
-                    blockchain={neo3Account.blockchain}
-                    className="mr-2 mt-0.5 size-3.5 text-gray-300"
-                  />
+                  <BlockchainIcon blockchain={neo3Account.blockchain} className="mr-2 mt-0.5 size-3.5 text-gray-300" />
                   <Text className="font-sans-regular text-base text-white">{service.feeToken.name}</Text>
                 </View>
 
@@ -241,7 +238,7 @@ export const Neo3VoteConfirmationModal = ({
           </Details.Root>
 
           {!!voteErrorMessage && (
-            <TwAlertErrorBanner
+            <AlertErrorBanner
               className="w-full gap-x-3 px-4"
               iconClassName="text-pink"
               messageClassName="text-lg font-sans-regular"
@@ -249,7 +246,7 @@ export const Neo3VoteConfirmationModal = ({
             />
           )}
 
-          <TwButton
+          <Button
             label={t('castVoteButtonLabel')}
             variant="contained-light"
             className="mt-6 w-full"

@@ -3,12 +3,12 @@ import React, { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, TouchableOpacity, View } from 'react-native'
 
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
-import { TwButton } from '@/components/TwButton'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwInput } from '@/components/TwInput'
-import { TwInputLabel } from '@/components/TwInputLabel'
-import { TwSeparator } from '@/components/TwSeparator'
+import { BlockchainIcon } from '@/components/BlockchainIcon'
+import { Button } from '@/components/Button'
+import { IconButton } from '@/components/IconButton'
+import { Input } from '@/components/Input'
+import { InputLabel } from '@/components/InputLabel'
+import { Separator } from '@/components/Separator'
 
 import { AlertHelper } from '@/helpers/AlertHelper'
 import { StyleHelper } from '@/helpers/StyleHelper'
@@ -137,7 +137,7 @@ export const PersistContactModal = ({ navigation, route }: TRootStackScreenProps
       </ModalLayout.Header>
       <ModalLayout.ScrollContent contentContainerClassName="justify-between">
         <View className="gap-6">
-          <TwInput
+          <Input
             label={t('nameLabel')}
             placeholder={t('namePlaceholder')}
             onChangeText={handleChangeName}
@@ -147,7 +147,7 @@ export const PersistContactModal = ({ navigation, route }: TRootStackScreenProps
           />
 
           <View>
-            <TwInputLabel label={t('addressLabel')} />
+            <InputLabel label={t('addressLabel')} />
 
             {actionData.addresses.map((address, index) => (
               <Fragment key={index}>
@@ -155,13 +155,13 @@ export const PersistContactModal = ({ navigation, route }: TRootStackScreenProps
                   className="flex-row items-center gap-3 py-3"
                   onPress={() => handleEditAddress(index, address)}
                 >
-                  <TwBlockchainIcon blockchain={address.blockchain} className="size-5" />
+                  <BlockchainIcon blockchain={address.blockchain} className="size-5" />
 
                   <Text className="flex-1 font-sans-regular text-lg text-neon" numberOfLines={1} ellipsizeMode="middle">
                     {address.address}
                   </Text>
 
-                  <TwIconButton
+                  <IconButton
                     size="sm"
                     aria-label={tCommon('general.delete')}
                     icon={<TbX aria-hidden className="text-white" />}
@@ -169,11 +169,11 @@ export const PersistContactModal = ({ navigation, route }: TRootStackScreenProps
                   />
                 </TouchableOpacity>
 
-                <TwSeparator />
+                <Separator />
               </Fragment>
             ))}
 
-            <TwButton
+            <Button
               label={actionData.addresses.length > 0 ? t('addAnotherAddress') : t('addAddress')}
               variant="outline"
               className={StyleHelper.mergeStyles('border-dashed', {
@@ -187,13 +187,13 @@ export const PersistContactModal = ({ navigation, route }: TRootStackScreenProps
 
         {contact && (
           <View>
-            <TwSeparator className="my-8" />
+            <Separator className="my-8" />
 
             <Text className="font-sans-bold text-sm uppercase text-gray-300">{t('deleteContact')}</Text>
 
             <Text className="mb-8 mt-1.5 font-sans-regular text-white">{t('deleteContactSubtitle')}</Text>
 
-            <TwButton
+            <Button
               label={t('deleteButton')}
               variant="outline"
               leftElement={<TbTrash aria-hidden className="text-neon" />}

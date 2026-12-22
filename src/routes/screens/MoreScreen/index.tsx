@@ -5,9 +5,9 @@ import { useTranslation } from 'react-i18next'
 import type { ScrollView } from 'react-native'
 import { Text, TouchableOpacity, View } from 'react-native'
 
-import { TwAccordionMenuButton } from '@/components/TwAccordionMenuButton'
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { AccordionMenuButton } from '@/components/AccordionMenuButton'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 import { CrispHelper } from '@/helpers/CrispHelper'
@@ -101,7 +101,7 @@ export const MoreScreen = ({ navigation, route }: TMoreStackScreenProps<'MoreScr
       </ScreenLayout.Header>
       <ScreenLayout.ScrollContent ref={scrollRef} contentContainerClassName="justify-between px-0">
         <View>
-          <TwMenuButton
+          <MenuButton
             label={t('contactsButtonLabel')}
             className="px-3.5"
             rightElement={undefined}
@@ -109,9 +109,9 @@ export const MoreScreen = ({ navigation, route }: TMoreStackScreenProps<'MoreScr
             onPress={handlePressContacts}
           />
 
-          <TwSeparator containerClassName="px-2.5" />
+          <Separator containerClassName="px-2.5" />
 
-          <TwMenuButton
+          <MenuButton
             label={t('createWalletButtonLabel')}
             className="px-3.5"
             rightElement={undefined}
@@ -119,9 +119,9 @@ export const MoreScreen = ({ navigation, route }: TMoreStackScreenProps<'MoreScr
             onPress={handlePressCreateWallet}
           />
 
-          <TwSeparator containerClassName="px-2.5" />
+          <Separator containerClassName="px-2.5" />
 
-          <TwMenuButton
+          <MenuButton
             label={t('importButtonLabel')}
             className="px-3.5"
             rightElement={undefined}
@@ -129,9 +129,9 @@ export const MoreScreen = ({ navigation, route }: TMoreStackScreenProps<'MoreScr
             onPress={handlePressImportKey}
           />
 
-          <TwSeparator containerClassName="px-2.5" />
+          <Separator containerClassName="px-2.5" />
 
-          <TwMenuButton
+          <MenuButton
             label={t('settingsButtonLabel')}
             className="px-3.5"
             rightElement={undefined}
@@ -139,9 +139,9 @@ export const MoreScreen = ({ navigation, route }: TMoreStackScreenProps<'MoreScr
             onPress={handlePressSettings}
           />
 
-          <TwSeparator containerClassName="px-2.5" />
+          <Separator containerClassName="px-2.5" />
 
-          <TwMenuButton
+          <MenuButton
             label={t('privatePolicyButtonLabel')}
             className="px-3.5"
             rightElement={undefined}
@@ -149,29 +149,29 @@ export const MoreScreen = ({ navigation, route }: TMoreStackScreenProps<'MoreScr
             onPress={handlePressPrivacyPolicy}
           />
 
-          <TwSeparator containerClassName="px-2.5" />
+          <Separator containerClassName="px-2.5" />
 
-          <TwAccordionMenuButton
+          <AccordionMenuButton
             label={t('helpButtonLabel')}
             className="px-3.5"
             leftElement={<TbHelp aria-hidden className="text-yellow" />}
             open={helpAccordionOpen}
             onOpenChange={setHelpAccordionOpen}
           >
-            <TwMenuButton
+            <MenuButton
               label={t('liveSupportButtonLabel')}
               className="px-3.5"
               leftElement={<MenuButtonHelpBullet />}
               onPress={handlePressLiveSupport}
             />
 
-            <TwMenuButton
+            <MenuButton
               label={t('discordButtonLabel')}
               className="px-3.5"
               leftElement={<MenuButtonHelpBullet />}
               onPress={handlePressDiscord}
             />
-          </TwAccordionMenuButton>
+          </AccordionMenuButton>
         </View>
 
         <TouchableOpacity activeOpacity={0.6} onPress={handlePressVersion} className="mt-3.5 px-3.5">

@@ -11,7 +11,7 @@ type TProps = {
 } & ViewProps
 
 export const DappDetailsCard = ({ chain, methods, children, ...props }: TProps) => {
-  const { t } = useTranslation('components', { keyPrefix: 'twDappDetailsCard' })
+  const { t } = useTranslation('components', { keyPrefix: 'dappDetailsCard' })
 
   return (
     <Details.Root {...props}>

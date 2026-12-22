@@ -4,8 +4,8 @@ import type { TVoteServiceCandidate } from '@cityofzion/bs-neo3'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwDashedSeparator } from '@/components/TwDashedSeparator'
+import { Button } from '@/components/Button'
+import { DashedSeparator } from '@/components/DashedSeparator'
 
 import TbEye from '@/assets/images/tb-eye.svg'
 
@@ -29,7 +29,7 @@ export const Neo3VoteConfirmationSuccessContent = ({ neo3Account, candidate, neo
         {t('successDescription')}
       </Text>
 
-      <TwDashedSeparator className="my-4" />
+      <DashedSeparator className="my-4" />
 
       <Neo3VoteConfirmationSummary
         title={t('successDetailsTitle')}
@@ -38,7 +38,7 @@ export const Neo3VoteConfirmationSuccessContent = ({ neo3Account, candidate, neo
         neoAmount={neoAmount}
       />
 
-      <TwButton
+      <Button
         label={t('viewTransactionButtonLabel')}
         variant="contained-light"
         className="mt-6 w-full"

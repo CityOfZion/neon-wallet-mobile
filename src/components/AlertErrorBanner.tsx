@@ -16,7 +16,7 @@ type TProps = Omit<ViewProps, 'children'> & {
   icon?: JSX.Element
 }
 
-export const TwAlertErrorBanner = ({ message, className, messageClassName, iconClassName, icon, ...props }: TProps) => {
+export const AlertErrorBanner = ({ message, className, messageClassName, iconClassName, icon, ...props }: TProps) => {
   const fixedIcon = icon || <TbAlertTriangle />
 
   return (

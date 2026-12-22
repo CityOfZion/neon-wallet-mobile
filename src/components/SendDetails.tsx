@@ -14,9 +14,9 @@ import { useContactsSelector } from '@/hooks/useContactSelector'
 import TbReceipt from '@/assets/images/tb-receipt.svg'
 import TbUsers from '@/assets/images/tb-users.svg'
 
+import { BlockchainIcon } from './BlockchainIcon'
+import { Button } from './Button'
 import { Details } from './Details'
-import { TwBlockchainIcon } from './TwBlockchainIcon'
-import { TwButton } from './TwButton'
 
 type TSendDetailsDataItem = {
   address: string
@@ -59,7 +59,7 @@ const SendDetailsItem = ({ txId, address, amount, token, blockchain, order }: TS
 
         {txId && !contact && (
           <View>
-            <TwButton
+            <Button
               label={t('saveContactButtonLabel')}
               labelProps={{ className: 'text-sm' }}
               contentProps={{ className: 'gap-2' }}
@@ -136,7 +136,7 @@ export const SendDetails = ({ data, blockchain, fee, memo }: TProps) => {
 
         <Details.Item label={t('totalFeeLabel')} className="p-0">
           <View className="flex-row items-center">
-            <TwBlockchainIcon blockchain={blockchain} className="mr-2 mt-0.5 size-3.5 text-gray-300" />
+            <BlockchainIcon blockchain={blockchain} className="mr-2 mt-0.5 size-3.5 text-gray-300" />
 
             <Text className="font-sans-regular text-base text-white">{service.feeToken.symbol}</Text>
           </View>

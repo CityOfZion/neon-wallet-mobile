@@ -1,9 +1,9 @@
 import { BSBigHumanAmount, BSUtilsHelper, type TBSToken } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 
-import { TwInput } from '@/components/TwInput'
-import { TwSelectButton } from '@/components/TwSelectButton'
-import { TwTokenIcon } from '@/components/TwTokenIcon'
+import { Input } from '@/components/Input'
+import { SelectButton } from '@/components/SelectButton'
+import { TokenIcon } from '@/components/TokenIcon'
 
 import { useActions } from '@/hooks/useActions'
 import { useDebounceFunction } from '@/hooks/useDebounceFunction'
@@ -128,20 +128,20 @@ export const StellarPersistTrustlineModal = ({
       </ModalLayout.Header>
 
       <ModalLayout.ScrollContent contentContainerClassName="items-center gap-6">
-        <TwSelectButton
+        <SelectButton
           label={t('tokenLabel')}
           value={actionData.token ? actionData.token.symbol : t('tokenPlaceholder')}
           className="bg-asphalt"
           disabled={isEditing || actionState.isActing}
           leftElement={
             actionData.token ? (
-              <TwTokenIcon {...actionData.token} blockchain="stellar" width={20} height={20} />
+              <TokenIcon {...actionData.token} blockchain="stellar" width={20} height={20} />
             ) : undefined
           }
           onPress={handleSelectToken}
         />
 
-        <TwInput
+        <Input
           label={t('limitLabel')}
           placeholder={t('limitPlaceholder')}
           value={actionData.limit}

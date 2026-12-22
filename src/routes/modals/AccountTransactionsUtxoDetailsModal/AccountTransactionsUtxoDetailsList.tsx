@@ -2,7 +2,7 @@ import type { TTransactionUtxoInputOutput } from '@cityofzion/blockchain-service
 import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { FlatList, type ListRenderItem, Text, View } from 'react-native'
 
-import { TwSeparator } from '@/components/TwSeparator'
+import { Separator } from '@/components/Separator'
 
 import { AccountTransactionsUtxoDetailsListItem } from './AccountTransactionsUtxoDetailsListItem'
 
@@ -32,7 +32,7 @@ export const AccountTransactionsUtxoDetailsList = ({ title, blockchain, inputsOu
         data={data}
         scrollEnabled={false}
         renderItem={renderItem}
-        ItemSeparatorComponent={() => <TwSeparator containerClassName="py-3" />}
+        ItemSeparatorComponent={() => <Separator containerClassName="py-3" />}
       />
     </View>
   )

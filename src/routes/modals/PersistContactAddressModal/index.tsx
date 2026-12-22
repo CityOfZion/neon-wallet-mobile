@@ -3,10 +3,10 @@ import React from 'react'
 import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
-import { TwSelectButton } from '@/components/TwSelectButton'
+import { BlockchainIcon } from '@/components/BlockchainIcon'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
+import { SelectButton } from '@/components/SelectButton'
 
 import { StringHelper } from '@/helpers/StringHelper'
 
@@ -79,16 +79,16 @@ export const PersistContactAddressModal = ({
       </ModalLayout.Header>
 
       <ModalLayout.KeyboardAvoidingContent>
-        <TwSelectButton
+        <SelectButton
           className="mb-6"
           value={actionData.blockchain ? tCommon(`blockchain.${actionData.blockchain}`) : undefined}
-          leftElement={actionData.blockchain ? <TwBlockchainIcon blockchain={actionData.blockchain} /> : undefined}
+          leftElement={actionData.blockchain ? <BlockchainIcon blockchain={actionData.blockchain} /> : undefined}
           label={t('chainLabel')}
           placeholder={t('chainPlaceholder')}
           onPress={handleSelectBlockchain}
         />
 
-        <TwInput
+        <Input
           label={t('addressLabel')}
           labelDescription={isNameService ? validatedAddress : undefined}
           placeholder={t('addressPlaceholder')}
@@ -107,7 +107,7 @@ export const PersistContactAddressModal = ({
         />
 
         <ModalLayout.KeyboardAvoidingArea>
-          <TwButton
+          <Button
             variant="contained-light"
             label={address ? tCommon('general.save') : tCommon('general.add')}
             onPress={handleAdd}

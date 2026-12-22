@@ -14,9 +14,9 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import type { PendingRequestTypes, ProposalTypes, SessionTypes } from '@walletconnect/types'
 import type { Dispatch, ReactNode } from 'react'
 
-import type { TTwBannerProps } from '@/components/TwBanner'
-import type { TTwButtonProps } from '@/components/TwButton'
-import type { TTwInputProps } from '@/components/TwInput'
+import type { TBannerProps } from '@/components/Banner'
+import type { TButtonProps } from '@/components/Button'
+import type { TInputProps } from '@/components/Input'
 
 import type { TDepositActionsData } from '@/routes/screens/BuyAndSellTokensScreen'
 
@@ -66,7 +66,7 @@ export type TBlockchainSelectionModalParams = {
   title?: string
   description?: string
   isMulti?: boolean
-  buttonProps?: TTwButtonProps
+  buttonProps?: TButtonProps
   onSelect: (blockchain: TBSServiceName[]) => void
 }
 
@@ -214,9 +214,9 @@ export type TSwapDetailsLogModalParams = {
 export type TPasswordModalParams = {
   title: string
   description?: string
-  buttonProps?: TTwButtonProps
-  inputProps?: TTwInputProps
-  bannerProps?: TTwBannerProps
+  buttonProps?: TButtonProps
+  inputProps?: TInputProps
+  bannerProps?: TBannerProps
   onConfirm: (password: string) => Promise<void> | void
   onSuccess: () => Promise<void> | void
   onError?: (error: Error) => Promise<void> | void
@@ -314,10 +314,10 @@ export type TCreatePasswordModalParams = {
   title: string
   description?: string
   formDescription?: string
-  passwordInputProps?: TTwInputProps
-  confirmPasswordInputProps?: TTwInputProps
-  buttonProps?: TTwButtonProps
-  bannerProps?: TTwBannerProps
+  passwordInputProps?: TInputProps
+  confirmPasswordInputProps?: TInputProps
+  buttonProps?: TButtonProps
+  bannerProps?: TBannerProps
   onCreate: (password: string) => Promise<void> | void
   onSuccess: () => Promise<void> | void
   onError?: (error: Error) => Promise<void> | void

@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 import { match, P } from 'ts-pattern'
 
-import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwInput } from '@/components/TwInput'
-import { TwSeparator } from '@/components/TwSeparator'
+import { AlertErrorBanner } from '@/components/AlertErrorBanner'
+import { IconButton } from '@/components/IconButton'
+import { Input } from '@/components/Input'
+import { Separator } from '@/components/Separator'
 
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 
@@ -144,7 +144,7 @@ export const Neo3VoteScreen = ({ navigation, route }: TWalletsStackScreenProps<'
         <ScreenLayout.BackButton />
         <View className="-mt-2 flex max-w-[50%] flex-1 flex-row items-center justify-center">
           <Text className="line-clamp-1 font-sans-medium text-xl text-white">{t('title')}</Text>
-          <TwIconButton
+          <IconButton
             aria-label={t('howItWorksButtonLabel')}
             size="md"
             className="mt-3"
@@ -155,7 +155,7 @@ export const Neo3VoteScreen = ({ navigation, route }: TWalletsStackScreenProps<'
       </ScreenLayout.Header>
       <ScreenLayout.ViewContent className="w-full gap-y-6">
         {!isLoading && !!voteErrorMessage && (
-          <TwAlertErrorBanner
+          <AlertErrorBanner
             className="w-full gap-x-2 px-3"
             iconClassName="size-5"
             messageClassName="text-base"
@@ -169,9 +169,9 @@ export const Neo3VoteScreen = ({ navigation, route }: TWalletsStackScreenProps<'
           onSelect={handleSelectNeo3Account}
         />
 
-        <TwSeparator />
+        <Separator />
 
-        <TwInput
+        <Input
           className="h-11 w-full text-sm placeholder:text-neon"
           aria-label={t('searchLabel')}
           placeholder={t('searchPlaceholder')}

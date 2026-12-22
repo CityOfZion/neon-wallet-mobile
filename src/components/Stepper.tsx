@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 
 import { Text, View } from 'react-native'
 
-import { TwDashedLine } from '@/components/TwDashedLine'
+import { DashedLine } from '@/components/DashedLine'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
@@ -15,7 +15,7 @@ type TProps = {
   currentStep?: number
 }
 
-export const TwStepper = ({
+export const Stepper = ({
   steps,
   className,
   textClassName,
@@ -76,7 +76,7 @@ export const TwStepper = ({
           </View>
 
           {fixedIndex < steps.length && (
-            <TwDashedLine
+            <DashedLine
               width={`${100 / steps.length}%`}
               className={StyleHelper.mergeStyles({
                 'text-blue': isPastStep && isDefaultTheme,

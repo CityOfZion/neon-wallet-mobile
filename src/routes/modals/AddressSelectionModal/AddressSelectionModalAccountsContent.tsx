@@ -3,8 +3,8 @@ import { useState } from 'react'
 import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 
-import { TwAccountList } from '@/components/TwAccountList'
-import { TwButton } from '@/components/TwButton'
+import { AccountList } from '@/components/AccountList'
+import { Button } from '@/components/Button'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
@@ -27,13 +27,13 @@ export const AddressSelectionModalAccountsContent = ({ onSelect, blockchain }: T
 
   return (
     <ModalLayout.ViewContent className="justify-between">
-      <TwAccountList
+      <AccountList
         onPress={setSelectedAccount}
         selectedAccount={selectedAccount}
         blockchains={blockchain ? [blockchain] : undefined}
       />
 
-      <TwButton
+      <Button
         className="mt-8"
         variant="contained-light"
         label={t('buttonLabel')}

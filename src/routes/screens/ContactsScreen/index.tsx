@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
-import { TwContactList } from '@/components/TwContactList'
-import { TwIconButton } from '@/components/TwIconButton'
+import { ContactList } from '@/components/ContactList'
+import { IconButton } from '@/components/IconButton'
 
 import { ScreenLayout } from '@/layouts/ScreenLayout'
 
@@ -38,7 +38,7 @@ export const ContactsScreen = ({ navigation }: TMoreStackScreenProps<'ContactsSc
         />
         <ScreenLayout.Title>{t('title')}</ScreenLayout.Title>
         <ScreenLayout.ButtonContent position="right">
-          <TwIconButton
+          <IconButton
             aria-label={t('addContactButtonLabel')}
             icon={<TbPlus aria-hidden className="text-white" />}
             onPress={handlePressAdd}
@@ -46,7 +46,7 @@ export const ContactsScreen = ({ navigation }: TMoreStackScreenProps<'ContactsSc
         </ScreenLayout.ButtonContent>
       </ScreenLayout.Header>
       <ScreenLayout.ViewContent>
-        <TwContactList
+        <ContactList
           containerProps={{ className: 'w-full' }}
           inputProps={{ inputContainerProps: { className: 'bg-gray-300/15' } }}
           onPress={handleContactPress}

@@ -4,8 +4,8 @@ import { BSUtilsHelper } from '@cityofzion/blockchain-service'
 import { BlurView } from 'expo-blur'
 import { type GestureResponderEvent, Modal, Platform, Text, View } from 'react-native'
 
-import { TwButton } from './TwButton'
-import { TwSeparator } from './TwSeparator'
+import { Button } from './Button'
+import { Separator } from './Separator'
 
 import type { TAlertShowButtonOption, TAlertShowOptions, TAlertThis } from '@/types/components'
 
@@ -79,19 +79,19 @@ const Alert = () => {
             )}
           </View>
 
-          <TwSeparator withoutContainer />
+          <Separator withoutContainer />
 
           <View className="flex-row justify-between">
             {showOptions.current?.buttons?.map((button, index, array) => (
               <Fragment key={index}>
-                <TwButton
+                <Button
                   onPress={() => handlePressButton(button)}
                   variant="text"
                   className="flex-1"
                   label={button.label}
                 />
 
-                {index !== array.length - 1 && <TwSeparator withoutContainer variant="vert" />}
+                {index !== array.length - 1 && <Separator withoutContainer variant="vert" />}
               </Fragment>
             ))}
           </View>

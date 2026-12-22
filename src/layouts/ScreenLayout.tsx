@@ -7,8 +7,8 @@ import { ScrollView, Text, View } from 'react-native'
 import { KeyboardAvoidingView, type KeyboardAvoidingViewProps } from 'react-native-keyboard-controller'
 import { match, P } from 'ts-pattern'
 
-import { type TTwButtonProps, TwButton } from '@/components/TwButton'
-import { type TTwIconButtonProps, TwIconButton } from '@/components/TwIconButton'
+import { Button, type TButtonProps } from '@/components/Button'
+import { IconButton, type TIconButtonProps } from '@/components/IconButton'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
@@ -212,11 +212,11 @@ const ButtonContent = ({ className, children, position, ...props }: TButtonConte
   )
 }
 
-type TButtonProps = TTwButtonProps & { position: TButtonPosition }
+type TLayoutButtonProps = TButtonProps & { position: TButtonPosition }
 
-const Button = ({ contentProps, labelProps, position, className, ...props }: TButtonProps) => {
+const LayoutButton = ({ contentProps, labelProps, position, className, ...props }: TLayoutButtonProps) => {
   return (
-    <TwButton
+    <Button
       className={StyleHelper.mergeStyles(
         'absolute',
         {
@@ -234,7 +234,7 @@ const Button = ({ contentProps, labelProps, position, className, ...props }: TBu
   )
 }
 
-const BackButton = ({ className, onPress, ...props }: Omit<TTwIconButtonProps, 'icon'>) => {
+const BackButton = ({ className, onPress, ...props }: Omit<TIconButtonProps, 'icon'>) => {
   const navigation = useNavigation()
   const { t } = useTranslation('components', { keyPrefix: 'screenLayout' })
 
@@ -248,7 +248,7 @@ const BackButton = ({ className, onPress, ...props }: Omit<TTwIconButtonProps, '
   })
 
   return (
-    <TwIconButton
+    <IconButton
       accessibilityRole="button"
       aria-label={t('backButtonLabel')}
       onPress={startGoBack}
@@ -269,7 +269,7 @@ export const ScreenLayout = {
   ViewContent,
   KeyboardAvoidingContent,
   KeyboardAvoidingArea,
-  Button,
+  Button: LayoutButton,
   BackButton,
   ButtonContent,
 }

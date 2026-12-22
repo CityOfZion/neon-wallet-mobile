@@ -4,11 +4,11 @@ import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { BlockchainIcon } from '@/components/BlockchainIcon'
+import { Button } from '@/components/Button'
 import { Radio } from '@/components/Radio'
 import { SelectAccordion } from '@/components/SelectAccordion'
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
-import { TwButton } from '@/components/TwButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Separator } from '@/components/Separator'
 
 import { selectAccountsByWalletId } from '@/hooks/useAccountSelector'
 import { useActions } from '@/hooks/useActions'
@@ -107,7 +107,7 @@ export const AccountSelectionModal = ({ navigation, route }: TRootStackScreenPro
                 <Fragment key={wallet.id}>
                   <Radio.Item value={wallet} id={wallet.id} label={wallet.name} />
 
-                  {index !== wallets.length - 1 && <TwSeparator />}
+                  {index !== wallets.length - 1 && <Separator />}
                 </Fragment>
               ))}
             </Radio.Root>
@@ -149,12 +149,12 @@ export const AccountSelectionModal = ({ navigation, route }: TRootStackScreenPro
                     }
                     leftElement={
                       <View className="h-full pt-1.5">
-                        <TwBlockchainIcon blockchain={account.blockchain} className="size-4 text-gray-300" />
+                        <BlockchainIcon blockchain={account.blockchain} className="size-4 text-gray-300" />
                       </View>
                     }
                   />
 
-                  {index !== accounts.length - 1 && <TwSeparator />}
+                  {index !== accounts.length - 1 && <Separator />}
                 </Fragment>
               ))}
             </Radio.Root>
@@ -162,7 +162,7 @@ export const AccountSelectionModal = ({ navigation, route }: TRootStackScreenPro
         </SelectAccordion.Root>
 
         <View className="mt-auto flex-row gap-3 pt-8">
-          <TwButton
+          <Button
             variant="outline"
             colorSchema="pink"
             label={tCommon('general.clear')}
@@ -170,7 +170,7 @@ export const AccountSelectionModal = ({ navigation, route }: TRootStackScreenPro
             onPress={reset}
           />
 
-          <TwButton
+          <Button
             variant="contained-light"
             className="flex-1"
             label={tCommon('general.save')}

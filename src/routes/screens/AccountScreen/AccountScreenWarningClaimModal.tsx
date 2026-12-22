@@ -3,8 +3,8 @@ import { BlurView } from 'expo-blur'
 import { useTranslation } from 'react-i18next'
 import { type GestureResponderEvent, Modal, Platform, Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Button } from '@/components/Button'
+import { Separator } from '@/components/Separator'
 
 import TbAlertTriangle from '@/assets/images/tb-alert-triangle.svg'
 
@@ -92,12 +92,12 @@ export const AccountScreenWarningClaimModal = ({
             <Text className="mt-2 font-sans-medium text-base text-white">{t('highClaimFee.question')}</Text>
           </View>
 
-          <TwSeparator withoutContainer />
+          <Separator withoutContainer />
 
           <View className="flex-row justify-between">
-            <TwButton variant="text" className="flex-1" label={t('buttons.no')} onPress={onReject} />
-            <TwSeparator withoutContainer variant="vert" />
-            <TwButton variant="text" className="flex-1" label={t('buttons.yes')} onPress={onConfirm} />
+            <Button variant="text" className="flex-1" label={t('buttons.no')} onPress={onReject} />
+            <Separator withoutContainer variant="vert" />
+            <Button variant="text" className="flex-1" label={t('buttons.yes')} onPress={onConfirm} />
           </View>
         </View>
       </BlurView>

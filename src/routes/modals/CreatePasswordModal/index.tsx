@@ -4,11 +4,11 @@ import { BSUtilsHelper } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 import { Keyboard, Text, View } from 'react-native'
 
-import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
-import { TwBanner } from '@/components/TwBanner'
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
-import { TwSeparator } from '@/components/TwSeparator'
+import { AlertErrorBanner } from '@/components/AlertErrorBanner'
+import { Banner } from '@/components/Banner'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
+import { Separator } from '@/components/Separator'
 
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 
@@ -97,13 +97,13 @@ export const CreatePasswordModal = ({ navigation, route }: TRootStackScreenProps
           <Fragment>
             <Text className="font-sans-regular text-lg text-white">{description}</Text>
 
-            <TwSeparator className="my-7" />
+            <Separator className="my-7" />
           </Fragment>
         )}
 
         {formDescription && <Text className="mb-7 font-sans-regular text-lg text-white">{formDescription}</Text>}
 
-        <TwInput
+        <Input
           {...passwordInputProps}
           value={actionData.password}
           maxLength={ConstantsHelper.maximumPasswordLength}
@@ -112,7 +112,7 @@ export const CreatePasswordModal = ({ navigation, route }: TRootStackScreenProps
           disabled={actionState.isActing}
         />
 
-        <TwInput
+        <Input
           {...confirmPasswordInputProps}
           containerProps={{ className: 'mt-6' }}
           value={actionData.confirmPassword}
@@ -123,13 +123,13 @@ export const CreatePasswordModal = ({ navigation, route }: TRootStackScreenProps
         />
 
         {actionState.errors.confirmPassword && (
-          <TwAlertErrorBanner className="mt-2.5" message={actionState.errors.confirmPassword} />
+          <AlertErrorBanner className="mt-2.5" message={actionState.errors.confirmPassword} />
         )}
 
-        <View className="mt-auto pt-7">{bannerProps && <TwBanner {...bannerProps} />}</View>
+        <View className="mt-auto pt-7">{bannerProps && <Banner {...bannerProps} />}</View>
 
         <ModalLayout.KeyboardAvoidingArea className="pt-7">
-          <TwButton
+          <Button
             {...buttonProps}
             variant="contained-light"
             onPress={handleAct(handleSubmit)}

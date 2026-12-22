@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import type { ListRenderItem } from 'react-native'
 import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
-import { TwSeparator } from '@/components/TwSeparator'
+import { BlockchainIcon } from '@/components/BlockchainIcon'
+import { Separator } from '@/components/Separator'
 
 import { ClipboardHelper } from '@/helpers/ClipboardHelper'
 
@@ -25,7 +25,7 @@ type TItem = TContactAddress & {
 const renderItem: ListRenderItem<TItem> = ({ item }) => {
   return (
     <TouchableOpacity className="flex-row items-center gap-3" onPress={() => ClipboardHelper.write(item.address)}>
-      <TwBlockchainIcon blockchain={item.blockchain} className="size-5" />
+      <BlockchainIcon blockchain={item.blockchain} className="size-5" />
 
       <View className="flex-1">
         <Text className="font-sans-regular text-sm text-gray-300">{item.blockchainLabel}</Text>
@@ -39,7 +39,7 @@ const renderItem: ListRenderItem<TItem> = ({ item }) => {
   )
 }
 
-const Separator = () => <TwSeparator containerClassName="my-2" />
+const ListSeparator = () => <Separator containerClassName="my-2" />
 
 export const ContactScreen = ({ navigation, route }: TMoreStackScreenProps<'ContactScreen'>) => {
   const { contact } = route.params
@@ -90,7 +90,7 @@ export const ContactScreen = ({ navigation, route }: TMoreStackScreenProps<'Cont
               </Fragment>
             }
             renderItem={renderItem}
-            ItemSeparatorComponent={Separator}
+            ItemSeparatorComponent={ListSeparator}
             keyExtractor={item => `${item.address}-${item.blockchain}`}
           />
         )}

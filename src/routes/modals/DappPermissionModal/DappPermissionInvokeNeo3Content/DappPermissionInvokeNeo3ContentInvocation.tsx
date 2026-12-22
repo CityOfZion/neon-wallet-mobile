@@ -7,9 +7,9 @@ import { Text, View } from 'react-native'
 import { match, P } from 'ts-pattern'
 
 import { Details } from '@/components/Details'
+import { IconButton } from '@/components/IconButton'
 import { Loader } from '@/components/Loader'
 import { PressableScale } from '@/components/PressableScale'
-import { TwIconButton } from '@/components/TwIconButton'
 
 import { LinkHelper } from '@/helpers/LinkHelper'
 
@@ -89,7 +89,7 @@ export const DappPermissionInvokeNeo3ContentInvocation = ({ invocation, sessionD
             {invocation.scriptHash}
           </Text>
 
-          <TwIconButton
+          <IconButton
             aria-label={t('externalButtonLabel')}
             className="p-0"
             icon={<TbExternalLink aria-hidden className="text-neon" />}

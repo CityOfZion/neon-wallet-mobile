@@ -6,9 +6,9 @@ import { StyleHelper } from '@/helpers/StyleHelper'
 
 import TbChevronDown from '@/assets/images/tb-chevron-down.svg'
 
-import type { TTwButtonProps } from './TwButton'
-import { TwButton } from './TwButton'
-import { TwInputLabel } from './TwInputLabel'
+import type { TButtonProps } from './Button'
+import { Button } from './Button'
+import { InputLabel } from './InputLabel'
 
 type TProps = {
   label?: string
@@ -16,9 +16,9 @@ type TProps = {
   placeholder?: string
   value?: ReactNode
   containerProps?: ViewProps
-} & Omit<TTwButtonProps, 'variant'>
+} & Omit<TButtonProps, 'variant'>
 
-export const TwSelectButton = ({
+export const SelectButton = ({
   label,
   labelDescription,
   placeholder,
@@ -30,9 +30,9 @@ export const TwSelectButton = ({
 }: TProps) => {
   return (
     <View {...containerProps}>
-      {label && <TwInputLabel label={label} description={labelDescription} />}
+      {label && <InputLabel label={label} description={labelDescription} />}
 
-      <TwButton
+      <Button
         label={value || placeholder}
         variant="contained-darker"
         style={{ boxShadow: undefined }}

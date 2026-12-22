@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 
@@ -97,7 +97,7 @@ export const AccountScreenClaimButton = ({ account }: TProps) => {
 
   return (
     <Fragment>
-      <TwButton
+      <Button
         label={<Text className="font-sans-medium text-sm text-white">{text}</Text>}
         disabled={disabled}
         variant="outline"

@@ -4,7 +4,7 @@ import type { TBSToken } from '@cityofzion/blockchain-service'
 import type { TBSStellarName, TTrustlineServiceStellarGetTrustlinesResponse } from '@cityofzion/bs-stellar'
 import { View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
@@ -45,7 +45,7 @@ export const StellarTrustlineRecommendedButtons = ({ stellarAccount, trustlines,
   return (
     <View className="mt-4 w-full flex-row gap-x-2">
       {missingTokens.map(token => (
-        <TwButton
+        <Button
           key={`recommended-trustline-${token.hash}`}
           label={token.symbol}
           variant="outline"

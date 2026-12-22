@@ -5,9 +5,9 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwBanner } from '@/components/TwBanner'
-import { TwButton } from '@/components/TwButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Banner } from '@/components/Banner'
+import { Button } from '@/components/Button'
+import { Separator } from '@/components/Separator'
 
 import { AppError } from '@/helpers/ErrorHelper'
 import { LoggerHelper } from '@/helpers/LoggerHelper'
@@ -92,11 +92,11 @@ export const ImportBackupModal = () => {
         <View>
           <Text className="font-sans-regular text-lg text-white">{t('description1')}</Text>
 
-          <TwSeparator className="my-7" />
+          <Separator className="my-7" />
 
           <Text className="font-sans-regular text-lg text-white">{t('description2')}</Text>
 
-          <TwButton
+          <Button
             className="mt-6"
             label={t('locateButtonLabel')}
             variant="outline"
@@ -107,11 +107,11 @@ export const ImportBackupModal = () => {
         </View>
 
         <View className="mb-4 mt-7 gap-7">
-          {importFile && <TwBanner type="success">{t(`${importFile.type}FileDetected`)}</TwBanner>}
+          {importFile && <Banner type="success">{t(`${importFile.type}FileDetected`)}</Banner>}
 
-          <TwSeparator />
+          <Separator />
 
-          <TwButton
+          <Button
             label={tCommon('general.next')}
             variant="contained-light"
             rightElement={<MdArrowForward aria-hidden />}

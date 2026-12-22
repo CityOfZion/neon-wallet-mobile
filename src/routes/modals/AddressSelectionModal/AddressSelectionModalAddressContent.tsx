@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react'
 import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
 
 import { StringHelper } from '@/helpers/StringHelper'
 
@@ -52,7 +52,7 @@ export const AddressSelectionModalAddressContent = ({ onSelect, blockchain }: TP
 
   return (
     <ModalLayout.KeyboardAvoidingContent keyboardVerticalOffset={240}>
-      <TwInput
+      <Input
         aria-label={t('inputLabel')}
         placeholder={t('inputPlaceholder')}
         value={addressInput}
@@ -65,12 +65,7 @@ export const AddressSelectionModalAddressContent = ({ onSelect, blockchain }: TP
       />
 
       <ModalLayout.KeyboardAvoidingArea>
-        <TwButton
-          variant="contained-light"
-          label={t('buttonLabel')}
-          disabled={isButtonDisabled}
-          onPress={handleSelect}
-        />
+        <Button variant="contained-light" label={t('buttonLabel')} disabled={isButtonDisabled} onPress={handleSelect} />
       </ModalLayout.KeyboardAvoidingArea>
     </ModalLayout.KeyboardAvoidingContent>
   )

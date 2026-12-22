@@ -3,8 +3,8 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
+import { IconButton } from '@/components/IconButton'
 import { Skeleton } from '@/components/Skeleton'
-import { TwIconButton } from '@/components/TwIconButton'
 
 import { AlertHelper } from '@/helpers/AlertHelper'
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
@@ -49,7 +49,7 @@ export const WalletsScreenWalletInfo = ({ selectedWalletAccounts }: Props) => {
         </Text>
 
         {showBalanceAlert && (
-          <TwIconButton
+          <IconButton
             aria-label={t('showIncompleteBalanceWarningButtonLabel')}
             icon={<TbAlertTriangle aria-hidden className="size-5 text-neon" />}
             onPress={handlePress}

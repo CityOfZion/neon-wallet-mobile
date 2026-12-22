@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { Button } from '@/components/Button'
 import type { TSendDetailsData } from '@/components/SendDetails'
 import { SendDetails } from '@/components/SendDetails'
-import { TwButton } from '@/components/TwButton'
 
 import { usePressOnce } from '@/hooks/usePressOnce'
 
@@ -53,7 +53,7 @@ export const SendConfirmModal = ({ navigation, route }: TRootStackScreenProps<'S
         <SendDetails data={data} blockchain={service.name} fee={fee} memo={memo} />
 
         <View className="mt-auto">
-          <TwButton
+          <Button
             label={t('confirmButtonLabel')}
             className="my-4"
             variant="contained-light"

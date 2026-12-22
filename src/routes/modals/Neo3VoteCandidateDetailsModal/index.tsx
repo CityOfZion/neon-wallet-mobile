@@ -6,10 +6,10 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 import { match, P } from 'ts-pattern'
 
+import { AlertErrorBanner } from '@/components/AlertErrorBanner'
+import { Button } from '@/components/Button'
 import { Details } from '@/components/Details'
-import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
-import { TwButton } from '@/components/TwButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Separator } from '@/components/Separator'
 
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 import { NumberHelper } from '@/helpers/NumberHelper'
@@ -106,7 +106,7 @@ export const Neo3VoteCandidateDetailsModal = ({
           </Details.Root>
 
           <View className="mx-auto flex w-[92%] flex-col gap-y-4">
-            <TwButton
+            <Button
               variant="contained-light"
               className="w-full"
               contentProps={{ className: 'px-4' }}
@@ -118,7 +118,7 @@ export const Neo3VoteCandidateDetailsModal = ({
             />
 
             {!isLoading && !isCurrentVote && !!errorMessage && (
-              <TwAlertErrorBanner
+              <AlertErrorBanner
                 className="w-full gap-x-3 px-4"
                 iconClassName="text-pink"
                 messageClassName="text-sm font-sans-regular"
@@ -129,7 +129,7 @@ export const Neo3VoteCandidateDetailsModal = ({
 
           {!!description && (
             <Fragment>
-              <TwSeparator />
+              <Separator />
 
               <View className="flex flex-col gap-y-2">
                 <Text className="w-full font-sans-semibold text-sm uppercase text-gray-100">

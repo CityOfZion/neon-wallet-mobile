@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 import { match } from 'ts-pattern'
 
+import { Button } from '@/components/Button'
 import { Loader } from '@/components/Loader'
-import { TwButton } from '@/components/TwButton'
 
 import { AbortError, AppError } from '@/helpers/ErrorHelper'
 import { HardwareWalletHelper } from '@/helpers/HardwareWalletHelper'
@@ -101,12 +101,7 @@ export const ConnectHardwareUsbModal = ({ navigation }: TRootStackScreenProps<'C
                 <TbX aria-hidden className="text-pink" />
               </View>
 
-              <TwButton
-                label={t('searchAgainButtonLabel')}
-                onPress={handleConnect}
-                variant="text"
-                className="mt-auto"
-              />
+              <Button label={t('searchAgainButtonLabel')} onPress={handleConnect} variant="text" className="mt-auto" />
 
               <Text className="mt-7 text-center font-sans-regular text-lg text-gray-100">
                 {t('noDevicesFoundDescription')}

@@ -8,7 +8,7 @@ type TProps = {
   description?: string
 } & ViewProps
 
-export const TwInputLabel = ({ label, description, className, ...props }: TProps) => {
+export const InputLabel = ({ label, description, className, ...props }: TProps) => {
   return (
     <View className={StyleHelper.mergeStyles('mb-3 flex-row gap-2', className)} {...props}>
       <Text className="font-sans-semibold text-sm uppercase text-gray-100">{label}</Text>

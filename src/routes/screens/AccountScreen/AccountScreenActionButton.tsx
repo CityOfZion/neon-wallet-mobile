@@ -2,7 +2,7 @@ import React from 'react'
 
 import type { ReactElement } from 'react'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
@@ -16,7 +16,7 @@ type TProps = {
 }
 
 export const AccountScreenActionButton = ({ label, icon, className, labelClassName, disabled, onPress }: TProps) => (
-  <TwButton
+  <Button
     label={label}
     variant="contained-light"
     className={StyleHelper.mergeStyles('h-11 flex-shrink flex-grow', className)}

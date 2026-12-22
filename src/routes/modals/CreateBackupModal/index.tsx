@@ -3,11 +3,11 @@ import { useEffect } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
-import { TwBanner } from '@/components/TwBanner'
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
-import { TwSeparator } from '@/components/TwSeparator'
+import { AlertErrorBanner } from '@/components/AlertErrorBanner'
+import { Banner } from '@/components/Banner'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
+import { Separator } from '@/components/Separator'
 
 import { AnalyticsHelper } from '@/helpers/AnalyticsHelper'
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
@@ -81,11 +81,11 @@ export const CreateBackupModal = ({ navigation }: TRootStackScreenProps<'CreateB
       <ModalLayout.KeyboardAvoidingContent>
         <Text className="font-sans-regular text-lg text-white">{t('description')}</Text>
 
-        <TwSeparator className="my-7" />
+        <Separator className="my-7" />
 
         <Text className="font-sans-regular text-lg text-white">{t('passwordDescription')}</Text>
 
-        <TwInput
+        <Input
           containerProps={{ className: 'mt-7' }}
           label={t('passwordLabel')}
           placeholder={t('passwordPlaceholder')}
@@ -96,7 +96,7 @@ export const CreateBackupModal = ({ navigation }: TRootStackScreenProps<'CreateB
           disabled={actionState.isActing}
         />
 
-        <TwInput
+        <Input
           containerProps={{ className: 'mt-6' }}
           label={t('confirmPasswordLabel')}
           placeholder={t('confirmPasswordPlaceholder')}
@@ -108,22 +108,22 @@ export const CreateBackupModal = ({ navigation }: TRootStackScreenProps<'CreateB
         />
 
         {actionState.errors.confirmPassword && (
-          <TwAlertErrorBanner className="mt-2.5" message={actionState.errors.confirmPassword} />
+          <AlertErrorBanner className="mt-2.5" message={actionState.errors.confirmPassword} />
         )}
 
         <View className="mt-auto pt-7">
-          <TwBanner type="warningOrange">
+          <Banner type="warningOrange">
             <Text className="flex-shrink px-5 py-3.5 font-sans-regular text-lg text-white">
               <Trans t={t} i18nKey="keepSafeAlertMessage">
                 start
                 <Text className="text-orange">middle</Text>
               </Trans>
             </Text>
-          </TwBanner>
+          </Banner>
         </View>
 
         <ModalLayout.KeyboardAvoidingArea className="pt-7">
-          <TwButton
+          <Button
             label={t('submitButtonLabel')}
             variant="contained-light"
             rightElement={<TbDeviceFloppy aria-hidden />}

@@ -6,8 +6,8 @@ import type { ListRenderItem } from 'react-native'
 import { Text, TouchableOpacity, View } from 'react-native'
 import Animated, { LinearTransition } from 'react-native-reanimated'
 
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { IconButton } from '@/components/IconButton'
+import { Separator } from '@/components/Separator'
 
 import { AccountHelper } from '@/helpers/AccountHelper'
 import { DateHelper } from '@/helpers/DateHelper'
@@ -125,7 +125,7 @@ const renderItem: ListRenderItem<TItem> = ({ item }) => {
         )}
       </View>
 
-      <TwIconButton
+      <IconButton
         aria-label={t('screens:notifications.actionsButtonLabel')}
         icon={<MdMoreVert className="text-gray-100" aria-hidden />}
         onPress={item.onMorePress.bind(null, item.notification)}
@@ -218,7 +218,7 @@ export const NotificationsScreen = ({ navigation }: TMoreStackScreenProps<'Notif
             itemLayoutAnimation={LinearTransition}
             className="w-full"
             data={items}
-            ItemSeparatorComponent={TwSeparator}
+            ItemSeparatorComponent={Separator}
             keyExtractor={item => item.notification.id}
             renderItem={renderItem}
           />

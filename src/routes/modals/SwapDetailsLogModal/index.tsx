@@ -3,8 +3,8 @@ import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ScrollView, Text } from 'react-native'
 
+import { Button } from '@/components/Button'
 import { Skeleton } from '@/components/Skeleton'
-import { TwButton } from '@/components/TwButton'
 
 import { ClipboardHelper } from '@/helpers/ClipboardHelper'
 
@@ -62,7 +62,7 @@ export const SwapDetailsLogModal = ({ route }: TRootStackScreenProps<'SwapDetail
           </Skeleton.Content>
         </Skeleton.Root>
 
-        <TwButton
+        <Button
           variant="contained-light"
           className="mt-6"
           label={t('copySwapLog')}

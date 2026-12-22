@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
 import { BlockchainList } from '@/components/BlockchainList'
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { AnalyticsHelper } from '@/helpers/AnalyticsHelper'
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
@@ -107,7 +107,7 @@ export const ImportEncryptedKeySelectionModal = ({
           isMulti={false}
         />
 
-        <TwButton
+        <Button
           className="mb-4 mt-auto"
           variant="contained-light"
           label={tCommon('general.next')}

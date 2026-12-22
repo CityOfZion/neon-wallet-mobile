@@ -3,8 +3,8 @@ import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Button } from '@/components/Button'
+import { Separator } from '@/components/Separator'
 
 import { CrispHelper } from '@/helpers/CrispHelper'
 
@@ -39,7 +39,7 @@ export const ExportFullTransactionsSuccessModalContent = ({ account, formattedDa
           <Text className="font-sans-regular text-lg text-gray-100">{t('detailsSubtitle')}</Text>
         </View>
 
-        <TwSeparator />
+        <Separator />
 
         <View className="py-6">
           <Text className="mb-2.5 font-sans-regular text-sm uppercase text-gray-100">
@@ -55,7 +55,7 @@ export const ExportFullTransactionsSuccessModalContent = ({ account, formattedDa
           <Text className="font-sans-regular text-lg text-gray-100">{tCommon(`blockchain.${account.blockchain}`)}</Text>
         </View>
 
-        <TwSeparator />
+        <Separator />
 
         <View className="py-6">
           <Text className="mb-2.5 font-sans-regular text-sm uppercase text-gray-100">
@@ -67,7 +67,7 @@ export const ExportFullTransactionsSuccessModalContent = ({ account, formattedDa
           </Text>
         </View>
 
-        <TwSeparator />
+        <Separator />
 
         <View className="pt-6">
           <Text className="mb-2.5 font-sans-regular text-sm uppercase text-gray-100">
@@ -85,7 +85,7 @@ export const ExportFullTransactionsSuccessModalContent = ({ account, formattedDa
       </View>
 
       <View className="mt-auto w-full pt-8">
-        <TwButton
+        <Button
           label={t('needHelpButtonLabel')}
           variant="contained-light"
           leftElement={<TbMessage aria-hidden />}

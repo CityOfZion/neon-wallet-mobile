@@ -5,6 +5,9 @@
     "balance": "Saldo",
     "showQrCodeButtonLabel": "Mostrar QR code"
   },
+  "accountList": {
+    "emptyList": "Nenhuma conta encontrada"
+  },
   "accountSelectionAccordion": {
     "deselectAllButtonLabel": "Desmarcar todas",
     "notFoundLabel": "Nenhuma conta encontrada ou conta(s) já existente.",
@@ -44,6 +47,22 @@
     "deselectAllButtonLabel": "Desmarcar todas",
     "selectAllButtonLabel": "Selecionar todas",
     "xExisting": "{{amount}} existente(s)"
+  },
+  "contactList": {
+    "emptyList": "Nenhum contato encontrado",
+    "searchInputPlaceholder": "Digite o nome do contato…"
+  },
+  "dappDetailsCard": {
+    "chainDetailsLabel": "Corrente",
+    "connectionDetailsHeaderLabel": "Detalhes da conexão",
+    "methodsDetailsLabel": "Métodos"
+  },
+  "input": {
+    "labels": {
+      "clearButton": "Limpar entrada",
+      "hideButton": "Ocultar entrada",
+      "showButton": "Mostrar entrada"
+    }
   },
   "modalLayout": {
     "labels": {
@@ -122,24 +141,5 @@
     "optionalLabel": "*Opcional",
     "placeholder": "Insira um memo…",
     "title": "Memo"
-  },
-  "twAccountList": {
-    "emptyList": "Nenhuma conta encontrada"
-  },
-  "twContactList": {
-    "emptyList": "Nenhum contato encontrado",
-    "searchInputPlaceholder": "Digite o nome do contato…"
-  },
-  "twDappDetailsCard": {
-    "chainDetailsLabel": "Corrente",
-    "connectionDetailsHeaderLabel": "Detalhes da conexão",
-    "methodsDetailsLabel": "Métodos"
-  },
-  "twInput": {
-    "labels": {
-      "clearButton": "Limpar entrada",
-      "hideButton": "Ocultar entrada",
-      "showButton": "Mostrar entrada"
-    }
   }
 }

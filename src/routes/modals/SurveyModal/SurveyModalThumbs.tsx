@@ -3,7 +3,7 @@ import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
@@ -26,7 +26,7 @@ export const SurveyModalThumbs = ({ onPressThumbsUp, onPressThumbsDown, rating }
       <Text className="mb-8 text-center font-sans-regular text-base text-white">{t('requestReview')}</Text>
 
       <View className="mb-8 w-full flex-row justify-center">
-        <TwButton
+        <Button
           aria-label={t('likeButtonLabel')}
           variant="text"
           leftElement={
@@ -45,7 +45,7 @@ export const SurveyModalThumbs = ({ onPressThumbsUp, onPressThumbsDown, rating }
           onPress={onPressThumbsUp}
         />
 
-        <TwButton
+        <Button
           aria-label={t('dislikeButtonLabel')}
           variant="text"
           leftElement={

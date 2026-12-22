@@ -5,8 +5,8 @@ import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import type { ListRenderItem } from 'react-native'
 import { FlatList } from 'react-native'
 
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { I18nextHelper } from '@/helpers/I18nextHelper'
@@ -41,7 +41,7 @@ const renderItem: ListRenderItem<TItem> = ({ item }) => {
   const isSelected = item.network.id === item.selectedNetwork.id
 
   return (
-    <TwMenuButton
+    <MenuButton
       label={item.network.name}
       labelProps={{ className: 'capitalize' }}
       subtitle={item.isDefault ? t('screens:settingsProtocolEdit.default') : undefined}
@@ -135,11 +135,11 @@ export const SettingsProtocolEditScreen = ({
         <ScreenLayout.Title>{t(`common:blockchain.${blockchain}`)}</ScreenLayout.Title>
       </ScreenLayout.Header>
       <ScreenLayout.ViewContent>
-        <FlatList data={data} renderItem={renderItem} ItemSeparatorComponent={TwSeparator} />
+        <FlatList data={data} renderItem={renderItem} ItemSeparatorComponent={Separator} />
 
-        <TwSeparator />
+        <Separator />
 
-        <TwMenuButton
+        <MenuButton
           label={t('screens:settingsProtocolEdit.selectNetworkUrlButtonLabel')}
           description={selectedNetwork.url}
           disabled={service.networkUrls.length <= 1}
@@ -149,9 +149,9 @@ export const SettingsProtocolEditScreen = ({
 
         {service.isCustomNetworkSupported && (
           <Fragment>
-            <TwSeparator />
+            <Separator />
 
-            <TwMenuButton
+            <MenuButton
               label={
                 isSelectedNetworkEditable
                   ? t('screens:settingsProtocolEdit.editCustomNetworkButtonLabel')

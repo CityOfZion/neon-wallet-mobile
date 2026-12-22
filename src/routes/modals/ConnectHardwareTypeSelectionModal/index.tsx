@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Platform, Text, View } from 'react-native'
 
-import { TwMenuButton } from '@/components/TwMenuButton'
+import { MenuButton } from '@/components/MenuButton'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
@@ -28,14 +28,14 @@ export const ConnectHardwareTypeSelectionModal = ({
         <TbHelp aria-hidden className="my-9 size-28 stroke-1 text-blue" />
 
         <View className="gap-2.5">
-          <TwMenuButton
+          <MenuButton
             variant="contained"
             label={t('bluetoothLabel')}
             leftElement={<TbBluetooth aria-hidden />}
             onPress={() => navigation.navigate('ConnectHardwareBluetoothModal')}
           />
 
-          <TwMenuButton
+          <MenuButton
             disabled={Platform.OS === 'ios'}
             variant="contained"
             label={t('usbLabel')}

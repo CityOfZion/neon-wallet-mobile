@@ -5,8 +5,8 @@ import { Text, View } from 'react-native'
 
 import type { TAccountSelectionAccordionAccount } from '@/components/AccountSelectionAccordion'
 import { AccountSelectionAccordion } from '@/components/AccountSelectionAccordion'
+import { Button } from '@/components/Button'
 import { ScreenLoader } from '@/components/ScreenLoader'
-import { TwButton } from '@/components/TwButton'
 
 import { AccountHelper } from '@/helpers/AccountHelper'
 import { AnalyticsHelper } from '@/helpers/AnalyticsHelper'
@@ -107,7 +107,7 @@ export const ImportAddressSelectionModal = ({ route }: TRootStackScreenProps<'Im
               />
             </View>
 
-            <TwButton
+            <Button
               variant="contained-light"
               className="mb-4 mt-8"
               label={t('buttonLabel')}

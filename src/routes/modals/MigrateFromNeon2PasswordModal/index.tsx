@@ -3,11 +3,11 @@ import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { Button } from '@/components/Button'
+import { Checkbox } from '@/components/Checkbox'
 import { ImportPasswordRow } from '@/components/ImportPasswordRow'
 import { ImportSharedPassword } from '@/components/ImportSharedPassword'
-import { TwButton } from '@/components/TwButton'
-import { TwCheckbox } from '@/components/TwCheckbox'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Separator } from '@/components/Separator'
 
 import { AnalyticsHelper } from '@/helpers/AnalyticsHelper'
 import { AppError } from '@/helpers/ErrorHelper'
@@ -112,7 +112,7 @@ export const MigrateFromNeon2PasswordModal = ({
           <Text className="font-sans-regular text-lg text-white">{t('description', { count: accounts.length })}</Text>
 
           {hasMultipleAccounts && (
-            <TwCheckbox
+            <Checkbox
               className="mt-6 self-start"
               checked={samePassword}
               onCheckedChange={handleToggleSamePassword}
@@ -139,7 +139,7 @@ export const MigrateFromNeon2PasswordModal = ({
                     onSubmit={handlePasswordSubmit}
                   />
 
-                  {index < accounts.length - 1 && <TwSeparator className="my-4" />}
+                  {index < accounts.length - 1 && <Separator className="my-4" />}
                 </Fragment>
               ))
             )}
@@ -147,7 +147,7 @@ export const MigrateFromNeon2PasswordModal = ({
         </View>
 
         <ModalLayout.KeyboardAvoidingArea className="pt-8">
-          <TwButton
+          <Button
             variant="contained-light"
             label={t('buttonLabel')}
             leftElement={<TbFileImport aria-hidden />}

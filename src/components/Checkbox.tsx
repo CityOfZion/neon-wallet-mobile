@@ -13,7 +13,7 @@ type TProps = {
   onCheckedChange(checked: boolean): void
 } & ViewProps
 
-export const TwCheckbox = ({ checked, onCheckedChange, label, className, labelClassName, ...props }: TProps) => {
+export const Checkbox = ({ checked, onCheckedChange, label, className, labelClassName, ...props }: TProps) => {
   return (
     <View className={StyleHelper.mergeStyles('flex-row items-center gap-2.5', className)} {...props}>
       <Text className={StyleHelper.mergeStyles('font-sans-medium text-sm text-white', labelClassName)}>{label}</Text>

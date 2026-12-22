@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 import { match, P } from 'ts-pattern'
 
+import { Checkbox } from '@/components/Checkbox'
+import { IconButton } from '@/components/IconButton'
 import { Loader } from '@/components/Loader'
 import { Radio } from '@/components/Radio'
-import { TwCheckbox } from '@/components/TwCheckbox'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Separator } from '@/components/Separator'
 
 import { NetworkHelper } from '@/helpers/NetworkHelper'
 import { StyleHelper } from '@/helpers/StyleHelper'
@@ -64,13 +64,13 @@ export const NetworkUrlSelectionModal = ({ route }: TRootStackScreenProps<'Netwo
               <Text className="font-sans-semibold text-sm uppercase text-gray-100">{t('listLabel')}</Text>
 
               <View className="flex-row items-center">
-                <TwCheckbox
+                <Checkbox
                   label={t('selectAutomaticallyCheckboxLabel')}
                   checked={!!selectedNetwork.isAutomatic}
                   onCheckedChange={handleIsAutomaticChange}
                 />
 
-                <TwIconButton
+                <IconButton
                   aria-label={t('refreshButtonLabel')}
                   onPress={() => pingNetworksQuery.refetch()}
                   disabled={pingNetworksQuery.isRefetching || pingNetworksQuery.isLoading}
@@ -144,7 +144,7 @@ export const NetworkUrlSelectionModal = ({ route }: TRootStackScreenProps<'Netwo
                       }
                     />
 
-                    {array.length - 1 !== index && <TwSeparator />}
+                    {array.length - 1 !== index && <Separator />}
                   </Fragment>
                 )
               })}

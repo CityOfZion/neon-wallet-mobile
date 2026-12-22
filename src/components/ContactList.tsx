@@ -9,10 +9,10 @@ import { StyleHelper } from '@/helpers/StyleHelper'
 
 import { useContactsSelector } from '@/hooks/useContactSelector'
 
-import { TwBlockchainIcon } from './TwBlockchainIcon'
-import type { TTwInputProps } from './TwInput'
-import { TwInput } from './TwInput'
-import { TwSeparator } from './TwSeparator'
+import { BlockchainIcon } from './BlockchainIcon'
+import type { TInputProps } from './Input'
+import { Input } from './Input'
+import { Separator } from './Separator'
 
 import type { TContact, TContactAddress } from '@/types/store'
 
@@ -27,7 +27,7 @@ type TProps = {
   selectedContactAddress?: TContactAddress
   onPress?: (contact?: TContact, address?: TContactAddress) => void
   containerProps?: ViewProps
-  inputProps?: TTwInputProps
+  inputProps?: TInputProps
   blockchains?: TBSServiceName[]
 } & Omit<SectionListProps<TItem>, 'sections' | 'renderItem' | 'renderSectionHeader'>
 
@@ -46,7 +46,7 @@ const renderItem: ListRenderItem<TItem> = ({ item }) => {
             )}
           >
             <View className="flex-shrink flex-grow flex-row items-center gap-3">
-              <TwBlockchainIcon blockchain={contactAddress.blockchain} className="mt-0.5 size-3.5 text-gray-300" />
+              <BlockchainIcon blockchain={contactAddress.blockchain} className="mt-0.5 size-3.5 text-gray-300" />
 
               <Text className="flex-shrink font-sans-medium text-lg text-white" numberOfLines={1}>
                 {item.name}
@@ -62,7 +62,7 @@ const renderItem: ListRenderItem<TItem> = ({ item }) => {
             </Text>
           </Pressable>
 
-          {index + 1 !== item.addresses.length && <TwSeparator className="bg-gray-300/15" />}
+          {index + 1 !== item.addresses.length && <Separator className="bg-gray-300/15" />}
         </Fragment>
       ))}
     </Fragment>
@@ -76,10 +76,10 @@ const renderSectionHeader = ({ section }: { section: SectionListData<TItem> }) =
 const renderSeparator = (props: any) => {
   if (props.leadingItem) return null
 
-  return <TwSeparator className="bg-gray-100/50" />
+  return <Separator className="bg-gray-100/50" />
 }
 
-export const TwContactList = ({
+export const ContactList = ({
   selectedContact,
   selectedContactAddress,
   onPress,
@@ -91,7 +91,7 @@ export const TwContactList = ({
   ...props
 }: TProps) => {
   const { contacts } = useContactsSelector()
-  const { t } = useTranslation('components', { keyPrefix: 'twContactList' })
+  const { t } = useTranslation('components', { keyPrefix: 'contactList' })
 
   const [filter, setFilter] = useState('')
 
@@ -173,7 +173,7 @@ export const TwContactList = ({
 
   return (
     <View {...containerProps} className={StyleHelper.mergeStyles('flex-shrink', containerProps?.className)}>
-      <TwInput
+      <Input
         {...inputProps}
         className={StyleHelper.mergeStyles('placeholder:text-neon', inputProps?.className)}
         placeholder={t('searchInputPlaceholder')}

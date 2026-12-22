@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
 import AccountSubTitle from '@/components/AccountSubTitle'
+import { Button } from '@/components/Button'
 import NeonQRCode from '@/components/NeonQRCode'
 import { ScreenLoader } from '@/components/ScreenLoader'
-import { TwButton } from '@/components/TwButton'
 
 import { ClipboardHelper } from '@/helpers/ClipboardHelper'
 import { AppError } from '@/helpers/ErrorHelper'
@@ -74,7 +74,7 @@ export const ExportKeyModal = ({ navigation, route }: TRootStackScreenProps<'Exp
             <Text className="font-sans-semibold text-sm uppercase text-gray-300">{t('details')}</Text>
             <Text className="mt-2 font-sans-regular text-base text-white">{key}</Text>
 
-            <TwButton
+            <Button
               leftElement={<TbCopy aria-hidden />}
               className="mt-auto"
               variant="contained-light"

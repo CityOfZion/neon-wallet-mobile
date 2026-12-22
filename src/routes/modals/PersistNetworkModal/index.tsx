@@ -2,8 +2,8 @@ import React, { useEffect } from 'react'
 
 import { useTranslation } from 'react-i18next'
 
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { AppError } from '@/helpers/ErrorHelper'
@@ -132,7 +132,7 @@ export const PersistNetworkModal = ({ navigation, route }: TRootStackScreenProps
       </ModalLayout.Header>
 
       <ModalLayout.KeyboardAvoidingContent>
-        <TwInput
+        <Input
           label={t('inputLabels.name')}
           labelDescription={t('inputLabels.nameDescription')}
           placeholder={t('inputPlaceholder.name')}
@@ -142,7 +142,7 @@ export const PersistNetworkModal = ({ navigation, route }: TRootStackScreenProps
           onChangeText={handleChangeName}
         />
 
-        <TwInput
+        <Input
           label={t('inputLabels.url')}
           placeholder={t('inputPlaceholder.url')}
           value={actionData.url}
@@ -156,7 +156,7 @@ export const PersistNetworkModal = ({ navigation, route }: TRootStackScreenProps
 
         <ModalLayout.KeyboardAvoidingArea className="gap-4 pt-8">
           {network && (
-            <TwButton
+            <Button
               label={t('deleteNetworkButtonLabel')}
               variant="outline"
               leftElement={<TbTrash aria-hidden />}
@@ -164,7 +164,7 @@ export const PersistNetworkModal = ({ navigation, route }: TRootStackScreenProps
             />
           )}
 
-          <TwButton
+          <Button
             label={tCommonGeneral('save')}
             variant="contained-light"
             disabled={!actionData.isValid || actionData.isValidating}

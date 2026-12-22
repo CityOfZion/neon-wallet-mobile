@@ -4,9 +4,9 @@ import type { NavigationAction } from '@react-navigation/native'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwTabs } from '@/components/TwTabs'
+import { Button } from '@/components/Button'
+import { IconButton } from '@/components/IconButton'
+import { Tabs } from '@/components/Tabs'
 
 import { AlertHelper } from '@/helpers/AlertHelper'
 import { UtilsHelper } from '@/helpers/UtilsHelper'
@@ -108,7 +108,7 @@ export const BuyAndSellTokensScreen = ({ navigation, route }: TWalletsStackScree
     <ScreenLayout.Root>
       <ScreenLayout.Header className="h-[56px]">
         {EBuyAndSellTokensScreenTabValue.SELL_TOKENS === tabValue && (
-          <TwButton
+          <Button
             className="absolute left-0 ml-2"
             label={t('buttons.deposit')}
             variant="text-slim"
@@ -118,7 +118,7 @@ export const BuyAndSellTokensScreen = ({ navigation, route }: TWalletsStackScree
         )}
         <View className="-mt-1 flex max-w-[50%] flex-1 flex-row items-center justify-center">
           <Text className="line-clamp-1 font-sans-medium text-xl text-white">{t('title')}</Text>
-          <TwIconButton
+          <IconButton
             aria-label={t('buttons.info')}
             size="sm"
             className="mt-1"
@@ -126,7 +126,7 @@ export const BuyAndSellTokensScreen = ({ navigation, route }: TWalletsStackScree
             onPress={handleInfo}
           />
         </View>
-        <TwButton
+        <Button
           className="absolute right-0 mr-2"
           label={t('buttons.accounts')}
           variant="text-slim"
@@ -137,19 +137,19 @@ export const BuyAndSellTokensScreen = ({ navigation, route }: TWalletsStackScree
       <ScreenLayout.ScrollContent>
         <Fragment>
           <View className="w-full">
-            <TwTabs.Root
+            <Tabs.Root
               value={tabValue}
               onValueChange={handleChangeTabValue}
               className="-mt-2 mb-4 flex-shrink-0 flex-grow-0"
             >
-              <TwTabs.List>
-                <TwTabs.Trigger value={EBuyAndSellTokensScreenTabValue.BUY_TOKENS} label={t('tabs.buyTokens')} />
-                <TwTabs.Trigger value={EBuyAndSellTokensScreenTabValue.SELL_TOKENS} label={t('tabs.sellTokens')} />
-              </TwTabs.List>
-            </TwTabs.Root>
+              <Tabs.List>
+                <Tabs.Trigger value={EBuyAndSellTokensScreenTabValue.BUY_TOKENS} label={t('tabs.buyTokens')} />
+                <Tabs.Trigger value={EBuyAndSellTokensScreenTabValue.SELL_TOKENS} label={t('tabs.sellTokens')} />
+              </Tabs.List>
+            </Tabs.Root>
           </View>
 
-          {/* We aren't using the <TwTabs.Content /> because we need to load the two <WebView /> in the same screen */}
+          {/* We aren't using the <Tabs.Content /> because we need to load the two <WebView /> in the same screen */}
           <BuyAndSellTokensIframeContent
             type="buy"
             hidden={EBuyAndSellTokensScreenTabValue.BUY_TOKENS !== tabValue}

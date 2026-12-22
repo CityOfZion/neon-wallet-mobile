@@ -12,29 +12,29 @@ import { StyleHelper } from '@/helpers/StyleHelper'
 import { Loader } from './Loader'
 import { PressableScale } from './PressableScale'
 
-type TTwButtonVariant = 'text' | 'text-slim' | 'contained' | 'outline' | 'contained-light' | 'contained-darker' | 'card'
+type TButtonVariant = 'text' | 'text-slim' | 'contained' | 'outline' | 'contained-light' | 'contained-darker' | 'card'
 
-type TTwButtonColorSchema = 'neon' | 'pink' | 'white' | 'gray'
+type TButtonColorSchema = 'neon' | 'pink' | 'white' | 'gray'
 
-type TTwButtonAnimation = 'opacity' | 'scale'
+type TButtonAnimation = 'opacity' | 'scale'
 
-export type TTwButtonProps = Omit<TouchableOpacityProps, 'style' | 'children' | 'onPress'> & {
+export type TButtonProps = Omit<TouchableOpacityProps, 'style' | 'children' | 'onPress'> & {
   leftElement?: JSX.Element
   rightElement?: JSX.Element
   label?: ReactNode
   onPress?: ((event: GestureResponderEvent) => void) | ((event: GestureResponderEvent) => Promise<void>)
-  variant?: TTwButtonVariant
+  variant?: TButtonVariant
   disabled?: boolean
   iconsOnEdge?: boolean
   isLoading?: boolean
   contentProps?: ViewProps
   labelProps?: TextProps
   style?: ViewStyle
-  colorSchema?: TTwButtonColorSchema
-  animation?: TTwButtonAnimation
+  colorSchema?: TButtonColorSchema
+  animation?: TButtonAnimation
 }
 
-type TBaseProps = TTwButtonProps & {
+type TBaseProps = TButtonProps & {
   children?: JSX.Element
 }
 
@@ -47,7 +47,7 @@ export const ContainedButton = ({
   rightElement,
   colorSchema,
   ...props
-}: TTwButtonProps) => {
+}: TButtonProps) => {
   return (
     <BaseButton
       className={StyleHelper.mergeStyles(
@@ -81,7 +81,7 @@ export const ContainedButton = ({
   )
 }
 
-export const OutlineButton = ({ className, style, colorSchema, ...props }: TTwButtonProps) => {
+export const OutlineButton = ({ className, style, colorSchema, ...props }: TButtonProps) => {
   return (
     <BaseButton
       className={StyleHelper.mergeStyles(
@@ -101,7 +101,7 @@ export const OutlineButton = ({ className, style, colorSchema, ...props }: TTwBu
   )
 }
 
-export const TextButton = ({ className, style, ...props }: TTwButtonProps) => {
+export const TextButton = ({ className, style, ...props }: TButtonProps) => {
   return (
     <BaseButton
       className={StyleHelper.mergeStyles('bg-transparent', className)}
@@ -111,7 +111,7 @@ export const TextButton = ({ className, style, ...props }: TTwButtonProps) => {
   )
 }
 
-const TextSlim = ({ className, contentProps, style, ...props }: TTwButtonProps) => {
+const TextSlim = ({ className, contentProps, style, ...props }: TButtonProps) => {
   return (
     <BaseButton
       className={StyleHelper.mergeStyles('h-auto bg-transparent', className)}
@@ -122,7 +122,7 @@ const TextSlim = ({ className, contentProps, style, ...props }: TTwButtonProps) 
   )
 }
 
-export const ContainedLight = (props: TTwButtonProps) => {
+export const ContainedLight = (props: TButtonProps) => {
   return (
     <BaseButton {...props}>
       <LinearGradient
@@ -134,11 +134,11 @@ export const ContainedLight = (props: TTwButtonProps) => {
   )
 }
 
-export const ContainerDarker = ({ className, ...props }: TTwButtonProps) => {
+export const ContainerDarker = ({ className, ...props }: TButtonProps) => {
   return <BaseButton className={StyleHelper.mergeStyles('bg-asphalt', className)} {...props} />
 }
 
-const Card = ({ className, style, ...props }: TTwButtonProps) => {
+const Card = ({ className, style, ...props }: TButtonProps) => {
   return (
     <BaseButton
       className={StyleHelper.mergeStyles('bg-gray-300/15', className)}
@@ -272,10 +272,10 @@ const BaseButton = ({
   )
 }
 
-export const TwButton = (props: TTwButtonProps) => {
+export const Button = (props: TButtonProps) => {
   const { colorSchema = 'neon', variant = 'contained', animation = 'scale', ...rest } = props
 
-  const fixedProps: TTwButtonProps = {
+  const fixedProps: TButtonProps = {
     ...rest,
     colorSchema,
     variant,

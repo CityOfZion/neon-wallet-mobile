@@ -16,7 +16,7 @@ type TProps = {
   title?: ReactNode
 } & ViewProps
 
-export const TwDappHeader = ({ uri, title, className, ...props }: TProps) => {
+export const DappHeader = ({ uri, title, className, ...props }: TProps) => {
   const { handleError, imageSource } = useImageError({
     source: { uri },
     defaultSource: { uri: `${ConstantsHelper.neonIconsUrl}/dapps/default-dapp.png` },

@@ -19,20 +19,20 @@ type TContextValue = {
   disabled?: boolean
 }
 
-export type TTwAccordionRootProps = Omit<TContextValue, 'nativeID'> & ViewProps
+export type TAccordionRootProps = Omit<TContextValue, 'nativeID'> & ViewProps
 
-const TwAccordionContext = createContext<TContextValue | null>(null)
+const AccordionContext = createContext<TContextValue | null>(null)
 
 const useTwAccordion = () => {
-  const context = useContext(TwAccordionContext)
+  const context = useContext(AccordionContext)
 
   if (!context) {
-    throw new Error('TwAccordion compound components cannot be rendered outside the TwAccordion.Root component')
+    throw new Error('Accordion compound components cannot be rendered outside the Accordion.Root component')
   }
   return context
 }
 
-const Root = forwardRef<View, TTwAccordionRootProps>(
+const Root = forwardRef<View, TAccordionRootProps>(
   ({ value, onValueChange, defaultValue, className, disabled, ...props }, ref) => {
     const nativeID = useId()
 
@@ -41,7 +41,7 @@ const Root = forwardRef<View, TTwAccordionRootProps>(
     const isControlled = value !== undefined
 
     return (
-      <TwAccordionContext.Provider
+      <AccordionContext.Provider
         value={{
           value: isControlled ? value : internalValue,
           onValueChange: isControlled ? onValueChange : setInternalValue,
@@ -51,18 +51,18 @@ const Root = forwardRef<View, TTwAccordionRootProps>(
         }}
       >
         <View className={StyleHelper.mergeStyles('rounded-md', className)} ref={ref} {...props} />
-      </TwAccordionContext.Provider>
+      </AccordionContext.Provider>
     )
   }
 )
 
-export type TTwAccordionTriggerProps = {
+export type TAccordionTriggerProps = {
   label: ReactNode
   leftElement?: JSX.Element
   iconClassName?: string
 } & TouchableOpacityProps
 
-const Trigger = forwardRef<View, TTwAccordionTriggerProps>(
+const Trigger = forwardRef<View, TAccordionTriggerProps>(
   ({ disabled, className, label, onPress, leftElement, iconClassName, ...props }, ref) => {
     const context = useTwAccordion()
 
@@ -109,9 +109,9 @@ const Trigger = forwardRef<View, TTwAccordionTriggerProps>(
   }
 )
 
-export type TTwAccordionContentProps = ViewProps
+export type TAccordionContentProps = ViewProps
 
-const Content = forwardRef<View, TTwAccordionContentProps>(({ children, className, ...props }, ref) => {
+const Content = forwardRef<View, TAccordionContentProps>(({ children, className, ...props }, ref) => {
   const context = useTwAccordion()
 
   const contentRef = useAnimatedRef<View>()
@@ -149,4 +149,4 @@ const Content = forwardRef<View, TTwAccordionContentProps>(({ children, classNam
   )
 })
 
-export const TwAccordion = { Root, Trigger, Content }
+export const Accordion = { Root, Trigger, Content }

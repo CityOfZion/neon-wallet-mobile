@@ -4,10 +4,10 @@ import { BSUtilsHelper } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwBanner } from '@/components/TwBanner'
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Banner } from '@/components/Banner'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
+import { Separator } from '@/components/Separator'
 
 import { AnalyticsHelper } from '@/helpers/AnalyticsHelper'
 import { AppError } from '@/helpers/ErrorHelper'
@@ -184,7 +184,7 @@ export const OnboardingImportModal = ({ navigation, route }: TRootStackScreenPro
         <View className="mb-8">
           <Text className="my-6 text-center font-sans-regular text-lg text-white">{t('importDescription')}</Text>
 
-          <TwInput
+          <Input
             placeholder={t('importDetailsPlaceholder')}
             aria-label={t('importDetailsLabel')}
             value={actionData.text}
@@ -231,7 +231,7 @@ export const OnboardingImportModal = ({ navigation, route }: TRootStackScreenPro
             </View>
           )}
 
-          <TwButton
+          <Button
             label={t('scanButtonLabel')}
             variant="card"
             leftElement={<TbQrcode aria-hidden />}
@@ -240,11 +240,11 @@ export const OnboardingImportModal = ({ navigation, route }: TRootStackScreenPro
           />
         </View>
 
-        <TwSeparator />
+        <Separator />
 
         <View className="mt-8 gap-y-3">
           <Text className="text-center font-sans-regular text-lg text-gray-100">{t('backupImportDescription')}</Text>
-          <TwButton
+          <Button
             label={t('locateButtonLabel')}
             variant="card"
             className="mt-3"
@@ -253,11 +253,11 @@ export const OnboardingImportModal = ({ navigation, route }: TRootStackScreenPro
             isLoading={isBrowsing}
           />
 
-          {importFile && <TwBanner type="success">{t(`${importFile.type}FileDetected`)}</TwBanner>}
+          {importFile && <Banner type="success">{t(`${importFile.type}FileDetected`)}</Banner>}
         </View>
 
         <ModalLayout.KeyboardAvoidingArea>
-          <TwButton
+          <Button
             className="mt-8"
             variant="contained-light"
             label={tCommon('general.next')}

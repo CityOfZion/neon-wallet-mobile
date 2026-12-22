@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import type { TTwButtonProps } from '@/components/TwButton'
-import { TwButton } from '@/components/TwButton'
+import type { TButtonProps } from '@/components/Button'
+import { Button } from '@/components/Button'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
@@ -10,7 +10,7 @@ import { TokenSelectionTokenIcon } from './TokenSelectionTokenIcon'
 
 import type { TTokenSelectionModalToken } from '@/types/modals'
 
-type TProps = Omit<TTwButtonProps, 'leftElement'> & {
+type TProps = Omit<TButtonProps, 'leftElement'> & {
   label: string
   token?: TTokenSelectionModalToken | null
   tokenClassName?: string
@@ -31,7 +31,7 @@ export const ActionTokenButton = ({
   const blockchainName = token?.blockchain ? tCommonBlockchain(token.blockchain) : network
 
   return (
-    <TwButton
+    <Button
       variant="contained-darker"
       className={StyleHelper.mergeStyles('h-11 w-32', { 'bg-gray-300/15': token }, className)}
       isLoading={isLoading}

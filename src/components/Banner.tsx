@@ -16,7 +16,7 @@ import TbAlertHexagonFilled from '@/assets/images/tb-filled-alert-hexagon.svg'
 
 type TType = 'info' | 'error' | 'success' | 'warning' | 'warningOrange' | 'alert'
 
-export type TTwBannerProps = ViewProps & {
+export type TBannerProps = ViewProps & {
   type: TType
   text?: ReactNode
   textClassName?: string
@@ -38,7 +38,7 @@ const iconsByType: Record<TType, JSX.Element> = {
   alert: <PiWarningDiamondFill className="size-6 text-pink" />,
 }
 
-export const TwBanner = ({
+export const Banner = ({
   type,
   className,
   textClassName,
@@ -47,7 +47,7 @@ export const TwBanner = ({
   children,
   text,
   ...props
-}: TTwBannerProps) => {
+}: TBannerProps) => {
   const icon = iconsByType[type]
   const childrenContent = children || text
 

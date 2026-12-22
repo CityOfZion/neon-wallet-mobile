@@ -4,8 +4,8 @@ import type { ProposalTypes, SignClientTypes } from '@walletconnect/types'
 import { useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { AppError } from '@/helpers/ErrorHelper'
@@ -175,7 +175,7 @@ export const DappConnectionModal = ({ navigation, route }: TRootStackScreenProps
       <ModalLayout.KeyboardAvoidingContent>
         <Text className="text-center font-sans-regular text-lg text-white">{t('subtitle')}</Text>
 
-        <TwInput
+        <Input
           containerProps={{
             className: 'mt-16',
           }}
@@ -191,7 +191,7 @@ export const DappConnectionModal = ({ navigation, route }: TRootStackScreenProps
         />
 
         <ModalLayout.KeyboardAvoidingArea>
-          <TwButton
+          <Button
             variant="contained-light"
             label={t('connectLabel')}
             disabled={!actionState.isValid || isNotConnected}

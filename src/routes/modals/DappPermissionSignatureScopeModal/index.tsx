@@ -3,8 +3,8 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
+import { DappHeader } from '@/components/DappHeader'
 import { Details } from '@/components/Details'
-import { TwDappHeader } from '@/components/TwDappHeader'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
@@ -26,7 +26,7 @@ export const DappPermissionSignatureScopeModal = ({
         <ModalLayout.CloseButton />
       </ModalLayout.Header>
       <ModalLayout.ScrollContent>
-        <TwDappHeader title={session.peer.metadata.name} uri={session.peer.metadata.icons[0]} />
+        <DappHeader title={session.peer.metadata.name} uri={session.peer.metadata.icons[0]} />
 
         <Details.Root className="mt-5">
           <Details.Header

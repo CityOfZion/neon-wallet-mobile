@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
 import { BlockchainIconWithLabel } from '@/components/BlockchainIconWithLabel'
+import { Button } from '@/components/Button'
 import { Details } from '@/components/Details'
-import { TwButton } from '@/components/TwButton'
 
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
 
@@ -127,7 +127,7 @@ export const Neo3NeoXBridgeConfirmationModal = ({
         </Details.Root>
 
         <View className="mt-auto py-4">
-          <TwButton
+          <Button
             label={t('submitButtonLabel')}
             variant="contained-light"
             isLoading={isSubmitting}

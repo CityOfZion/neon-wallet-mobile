@@ -10,8 +10,8 @@ import { StyleHelper } from '@/helpers/StyleHelper'
 
 import TbCopy from '@/assets/images/tb-copy.svg'
 
-import { TwIconButton } from './TwIconButton'
-import { TwSeparator } from './TwSeparator'
+import { IconButton } from './IconButton'
+import { Separator } from './Separator'
 
 type THeaderProps = {
   rightElement?: JSX.Element
@@ -73,8 +73,8 @@ const Header = ({ leftElement, rightElement, children, className, labelClassName
   )
 }
 
-const HeaderSeparator = (props: ComponentProps<typeof TwSeparator>) => {
-  return <TwSeparator {...props} />
+const HeaderSeparator = (props: ComponentProps<typeof Separator>) => {
+  return <Separator {...props} />
 }
 
 const Body = ({ children, className, ...props }: ViewProps) => {
@@ -152,7 +152,7 @@ const Item = ({
         )}
 
         {textToCopy && (
-          <TwIconButton
+          <IconButton
             aria-label={tCommon('general.copyToClipboard')}
             className="p-0"
             icon={<TbCopy aria-hidden className="text-neon" />}
@@ -164,8 +164,8 @@ const Item = ({
   )
 }
 
-const ItemSeparator = (props: ComponentProps<typeof TwSeparator>) => {
-  return <TwSeparator {...props} />
+const ItemSeparator = (props: ComponentProps<typeof Separator>) => {
+  return <Separator {...props} />
 }
 
 export const Details = {

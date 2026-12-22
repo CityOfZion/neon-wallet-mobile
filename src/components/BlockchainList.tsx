@@ -5,9 +5,9 @@ import { Text, View, type ViewProps } from 'react-native'
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { StyleHelper } from '@/helpers/StyleHelper'
 
+import { BlockchainIcon } from './BlockchainIcon'
+import { Button } from './Button'
 import { PressableScale } from './PressableScale'
-import { TwBlockchainIcon } from './TwBlockchainIcon'
-import { TwButton } from './TwButton'
 
 import type { TAccount } from '@/types/store'
 
@@ -56,7 +56,7 @@ export const BlockchainList = ({
     <View className={StyleHelper.mergeStyles('gap-2', className)} {...props}>
       {isMulti && (
         <View className="flex-row justify-end">
-          <TwButton
+          <Button
             variant="text-slim"
             label={areAllBlockchainsSelected ? t('deselectAllButtonLabel') : t('selectAllButtonLabel')}
             onPress={handleToggleAll}
@@ -78,7 +78,7 @@ export const BlockchainList = ({
               }
             )}
           >
-            <TwBlockchainIcon blockchain={blockchain} className="size-4" />
+            <BlockchainIcon blockchain={blockchain} className="size-4" />
 
             <Text className="flex-1 font-sans-bold text-base text-white">{tCommonBlockchain(blockchain)}</Text>
 

@@ -5,12 +5,12 @@ import { useTranslation } from 'react-i18next'
 import { FlatList, type ListRenderItem, Text, View } from 'react-native'
 
 import AccountSubTitle from '@/components/AccountSubTitle'
+import { Button } from '@/components/Button'
 import { PressableScale } from '@/components/PressableScale'
 import { RefreshControl } from '@/components/RefreshControl'
+import { Separator } from '@/components/Separator'
 import { Skeleton } from '@/components/Skeleton'
-import { TwButton } from '@/components/TwButton'
-import { TwSeparator } from '@/components/TwSeparator'
-import { TwTokenIcon } from '@/components/TwTokenIcon'
+import { TokenIcon } from '@/components/TokenIcon'
 
 import { useStellarTrustlinesQuery } from '@/hooks/useStellarTruslines'
 
@@ -36,7 +36,7 @@ const renderItem: ListRenderItem<TItem> = ({ item }) => {
       opacity={1}
     >
       <View className="flex-1 flex-row items-center gap-4">
-        <TwTokenIcon {...item.trustline.token} blockchain="stellar" width={20} height={20} />
+        <TokenIcon {...item.trustline.token} blockchain="stellar" width={20} height={20} />
 
         <Text className="font-sans-regular text-lg uppercase text-white" numberOfLines={1}>
           {item.trustline.token.symbol}
@@ -100,7 +100,7 @@ export const StellarTrustlineScreen = ({ navigation, route }: TWalletsStackScree
                   <Text className="my-8 text-center font-sans-regular text-lg text-white">{t('emptyList')}</Text>
                 ) : undefined
               }
-              ItemSeparatorComponent={() => <TwSeparator withoutContainer />}
+              ItemSeparatorComponent={() => <Separator withoutContainer />}
               data={data}
               renderItem={renderItem}
             />
@@ -113,7 +113,7 @@ export const StellarTrustlineScreen = ({ navigation, route }: TWalletsStackScree
               }}
             />
 
-            <TwButton
+            <Button
               className="my-4"
               label={t('addTrustlineButtonLabel')}
               variant="contained-light"

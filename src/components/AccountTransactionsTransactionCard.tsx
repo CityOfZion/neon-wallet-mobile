@@ -15,7 +15,7 @@ import Animated, {
 } from 'react-native-reanimated'
 
 import { AccountTransactionsTransactionBadge } from '@/components/AccountTransactionsTransactionBadge'
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { AccountHelper } from '@/helpers/AccountHelper'
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
@@ -233,7 +233,7 @@ export const AccountTransactionsTransactionCard = ({ transaction, className, chi
       {(swapOrder || bridgeData) && (
         <View className="mt-4 flex-row items-center gap-3">
           {swapOrder && (
-            <TwButton
+            <Button
               label={t('swapButtonLabel')}
               variant="text-slim"
               labelProps={{ className: 'text-blue text-base' }}
@@ -244,7 +244,7 @@ export const AccountTransactionsTransactionCard = ({ transaction, className, chi
           )}
 
           {bridgeData && (
-            <TwButton
+            <Button
               label={t('bridgeNeo3NeoXButtonLabel')}
               variant="text-slim"
               labelProps={{ className: 'text-base' }}

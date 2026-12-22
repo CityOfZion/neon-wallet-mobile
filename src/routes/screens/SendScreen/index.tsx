@@ -9,10 +9,10 @@ import { ActionAddressButton } from '@/components/ActionAddressButton'
 import { ActionCard } from '@/components/ActionCard'
 import { ActionFeeStep } from '@/components/ActionFeeStep'
 import { ActionStep } from '@/components/ActionStep'
+import { AlertErrorBanner } from '@/components/AlertErrorBanner'
+import { Button } from '@/components/Button'
+import { StepSeparator } from '@/components/StepSeparator'
 import { TransactionMemoActionStep, type TTransactionMemo } from '@/components/TransactionMemoStep'
-import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
-import { TwButton } from '@/components/TwButton'
-import { TwStepSeparator } from '@/components/TwStepSeparator'
 
 import { AnalyticsHelper } from '@/helpers/AnalyticsHelper'
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
@@ -591,7 +591,7 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
       <ScreenLayout.Header className="mb-8 h-12">
         <ScreenLayout.BackButton />
         <ScreenLayout.Title>{t('title')}</ScreenLayout.Title>
-        <TwButton
+        <Button
           className="absolute right-0 mr-4"
           label={t('restartButtonLabel')}
           variant="text-slim"
@@ -622,7 +622,7 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
           </ActionStep>
         </ActionCard>
 
-        <TwStepSeparator />
+        <StepSeparator />
 
         <View className="mb-2 flex flex-col gap-4">
           {actionData.recipients.map((recipient, index) => (
@@ -643,10 +643,10 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
         </View>
 
         {(actionState.errors.fee || actionState.errors.selectedAccount) && (
-          <TwAlertErrorBanner className="my-2" message={actionState.errors.fee || actionState.errors.selectedAccount} />
+          <AlertErrorBanner className="my-2" message={actionState.errors.fee || actionState.errors.selectedAccount} />
         )}
 
-        <TwButton
+        <Button
           label={t('form.addRecipientButtonLabel')}
           variant="text"
           iconsOnEdge={false}
@@ -693,7 +693,7 @@ export const SendScreen = ({ navigation, route }: TWalletsStackScreenProps<'Send
           />
         )}
 
-        <TwButton
+        <Button
           label={t('form.sendTokensButtonLabel')}
           className="mb-8 mt-auto"
           variant="card"

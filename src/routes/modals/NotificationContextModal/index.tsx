@@ -2,8 +2,8 @@ import React from 'react'
 
 import { useTranslation } from 'react-i18next'
 
-import { TwButton } from '@/components/TwButton'
-import { TwMenuButton } from '@/components/TwMenuButton'
+import { Button } from '@/components/Button'
+import { MenuButton } from '@/components/MenuButton'
 
 import { useAppDispatch } from '@/hooks/useRedux'
 
@@ -36,13 +36,13 @@ export const NotificationContextModal = ({ navigation, route }: TRootStackScreen
       <ModalLayout.Header />
 
       <ModalLayout.ViewContent>
-        <TwMenuButton
+        <MenuButton
           label={!notification.read ? t('markAsReadButtonLabel') : t('markAsUnreadButtonLabel')}
           leftElement={<TbCheckbox aria-hidden className="text-neon" />}
           onPress={handleToggleRead}
         />
 
-        <TwButton variant="text" label={tCommon('general.cancel')} className="mt-7" onPress={navigation.goBack} />
+        <Button variant="text" label={tCommon('general.cancel')} className="mt-7" onPress={navigation.goBack} />
       </ModalLayout.ViewContent>
     </ModalLayout.Root>
   )

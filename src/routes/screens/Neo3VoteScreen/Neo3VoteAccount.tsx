@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import type { StyleProp, ViewStyle } from 'react-native'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
@@ -58,7 +58,7 @@ export const Neo3VoteAccount = ({ neo3Account, isDisabled, onSelect }: TProps) =
             {neo3Account?.address || t('noAccountSelectedLabel')}
           </Text>
 
-          <TwButton
+          <Button
             label={neo3Account ? t('changeLabel') : t('selectLabel')}
             variant="text-slim"
             disabled={isDisabled}

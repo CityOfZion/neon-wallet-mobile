@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
 import { BlockchainList } from '@/components/BlockchainList'
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { useActions } from '@/hooks/useActions'
 
@@ -46,7 +46,7 @@ export const BlockchainSelectionModal = ({ route }: TRootStackScreenProps<'Block
         <BlockchainList onSelect={handleSelect} selectedBlockchains={actionData.blockchains} isMulti={isMulti} />
 
         <View className="mt-auto pb-4 pt-6">
-          <TwButton
+          <Button
             variant="contained-light"
             label={tCommon('general.continue')}
             disabled={!actionData.blockchains.length}

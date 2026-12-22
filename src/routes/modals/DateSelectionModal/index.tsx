@@ -2,9 +2,9 @@ import * as dateFns from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { Button } from '@/components/Button'
 import { Calendar } from '@/components/Calendar'
 import { SelectAccordion } from '@/components/SelectAccordion'
-import { TwButton } from '@/components/TwButton'
 
 import { DateHelper } from '@/helpers/DateHelper'
 
@@ -122,7 +122,7 @@ export const DateSelectionModal = ({ route, navigation }: TRootStackScreenProps<
         </SelectAccordion.Root>
 
         <View className="mt-auto flex-row gap-3 pt-12">
-          <TwButton
+          <Button
             label={tCommonGeneral('reset')}
             variant="outline"
             colorSchema="pink"
@@ -130,7 +130,7 @@ export const DateSelectionModal = ({ route, navigation }: TRootStackScreenProps<
             onPress={reset}
           />
 
-          <TwButton
+          <Button
             label={tCommonGeneral('continue')}
             variant="contained-light"
             className="flex-1"

@@ -5,6 +5,9 @@
     "balance": "餘額",
     "showQrCodeButtonLabel": "顯示 QR 碼"
   },
+  "accountList": {
+    "emptyList": "找不到帳戶"
+  },
   "accountSelectionAccordion": {
     "deselectAllButtonLabel": "取消全選",
     "notFoundLabel": "找不到帳戶或已存在，請檢查您的輸入並稍後再試。",
@@ -44,6 +47,22 @@
     "deselectAllButtonLabel": "取消全選",
     "selectAllButtonLabel": "全選",
     "xExisting": "已有 {{amount}} 個"
+  },
+  "contactList": {
+    "emptyList": "找不到聯絡人",
+    "searchInputPlaceholder": "輸入聯絡人姓名…"
+  },
+  "dappDetailsCard": {
+    "chainDetailsLabel": "鏈",
+    "connectionDetailsHeaderLabel": "鏈",
+    "methodsDetailsLabel": "功能"
+  },
+  "input": {
+    "labels": {
+      "clearButton": "清除輸入",
+      "hideButton": "隱藏輸入",
+      "showButton": "顯示輸入"
+    }
   },
   "modalLayout": {
     "labels": {
@@ -122,24 +141,5 @@
     "optionalLabel": "*可選",
     "placeholder": "輸入備註…",
     "title": "備註"
-  },
-  "twAccountList": {
-    "emptyList": "找不到帳戶"
-  },
-  "twContactList": {
-    "emptyList": "找不到聯絡人",
-    "searchInputPlaceholder": "輸入聯絡人姓名…"
-  },
-  "twDappDetailsCard": {
-    "chainDetailsLabel": "鏈",
-    "connectionDetailsHeaderLabel": "鏈",
-    "methodsDetailsLabel": "功能"
-  },
-  "twInput": {
-    "labels": {
-      "clearButton": "清除輸入",
-      "hideButton": "隱藏輸入",
-      "showButton": "顯示輸入"
-    }
   }
 }

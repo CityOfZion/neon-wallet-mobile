@@ -4,8 +4,8 @@ import { useNavigation } from '@react-navigation/native'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwIconButton } from '@/components/TwIconButton'
+import { Button } from '@/components/Button'
+import { IconButton } from '@/components/IconButton'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
@@ -53,7 +53,7 @@ export const WalletsScreenHeader = ({ selectedWallet }: Props) => {
           })}
         >
           {selectedWallet?.backupStatus === 'unsuccessful' ? (
-            <TwButton
+            <Button
               className="h-9"
               variant="text-slim"
               label={t('walletBackupButtonLabel')}
@@ -71,7 +71,7 @@ export const WalletsScreenHeader = ({ selectedWallet }: Props) => {
         </View>
       )}
 
-      <TwIconButton
+      <IconButton
         aria-label={t('actionsButtonLabel')}
         icon={<MdMoreHoriz aria-hidden className="text-white" />}
         onPress={handlePressMore}

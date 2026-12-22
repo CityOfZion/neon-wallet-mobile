@@ -2,7 +2,7 @@ import { Image } from 'expo-image'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { ScreenLayout } from '@/layouts/ScreenLayout'
 
@@ -34,7 +34,7 @@ export const CreateWalletStep6Screen = ({ navigation, route }: TMoreStackScreenP
         <Text className="mt-3 text-center font-sans-regular text-base text-white">{t('body2')}</Text>
 
         <View className="mt-auto py-3">
-          <TwButton variant="contained-light" label={t('viewWallet')} onPress={handlePressContinue} />
+          <Button variant="contained-light" label={t('viewWallet')} onPress={handlePressContinue} />
         </View>
       </ScreenLayout.ScrollContent>
     </ScreenLayout.Root>

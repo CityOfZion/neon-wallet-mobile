@@ -6,9 +6,9 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
 import { ActionStep } from '@/components/ActionStep'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwInput } from '@/components/TwInput'
-import { TwSeparator } from '@/components/TwSeparator'
+import { IconButton } from '@/components/IconButton'
+import { Input } from '@/components/Input'
+import { Separator } from '@/components/Separator'
 
 import TbHelp from '@/assets/images/tb-help.svg'
 import TbMessage from '@/assets/images/tb-message.svg'
@@ -40,7 +40,7 @@ export const SwapScreenExtraIdCard = ({ swapOrchestrator, state, disabled }: TPr
               {t('extraIdToReceiveLabel')}
             </Text>
 
-            <TwIconButton
+            <IconButton
               className="ml-1.5 p-0"
               aria-label={t('openAboutExtraIdToReceive')}
               size="md"
@@ -51,10 +51,10 @@ export const SwapScreenExtraIdCard = ({ swapOrchestrator, state, disabled }: TPr
         }
       />
 
-      <TwSeparator />
+      <Separator />
 
       <View className="px-2 py-3">
-        <TwInput
+        <Input
           aria-label={t('extraIdToReceiveLabel')}
           placeholder={t('extraIdToReceivePlaceholder')}
           pastable

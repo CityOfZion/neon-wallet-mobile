@@ -5,9 +5,9 @@ import { useTranslation } from 'react-i18next'
 import type { ListRenderItem } from 'react-native'
 import { FlatList } from 'react-native'
 
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { BlockchainIcon } from '@/components/BlockchainIcon'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 
@@ -25,8 +25,8 @@ type TItem = {
 }
 
 const renderItem: ListRenderItem<TItem> = ({ item }) => (
-  <TwMenuButton
-    leftElement={<TwBlockchainIcon blockchain={item.blockchain} className="size-6 text-[none]" />}
+  <MenuButton
+    leftElement={<BlockchainIcon blockchain={item.blockchain} className="size-6 text-[none]" />}
     label={item.label}
     subtitle={item.subtitle}
     onPress={item.onPress}
@@ -56,7 +56,7 @@ export const SettingsProtocolsScreen = ({ navigation }: TMoreStackScreenProps<'S
         <ScreenLayout.Title>{t('title')}</ScreenLayout.Title>
       </ScreenLayout.Header>
       <ScreenLayout.ViewContent>
-        <FlatList data={data} renderItem={renderItem} ItemSeparatorComponent={TwSeparator} />
+        <FlatList data={data} renderItem={renderItem} ItemSeparatorComponent={Separator} />
       </ScreenLayout.ViewContent>
     </ScreenLayout.Root>
   )

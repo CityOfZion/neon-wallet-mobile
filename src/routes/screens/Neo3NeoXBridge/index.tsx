@@ -19,11 +19,11 @@ import { ActionFeeStep } from '@/components/ActionFeeStep'
 import { ActionInput } from '@/components/ActionInput'
 import { ActionStep } from '@/components/ActionStep'
 import { ActionTokenButton } from '@/components/ActionTokenButton'
-import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
-import { TwButton } from '@/components/TwButton'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwSeparator } from '@/components/TwSeparator'
-import { TwStepSeparator } from '@/components/TwStepSeparator'
+import { AlertErrorBanner } from '@/components/AlertErrorBanner'
+import { Button } from '@/components/Button'
+import { IconButton } from '@/components/IconButton'
+import { Separator } from '@/components/Separator'
+import { StepSeparator } from '@/components/StepSeparator'
 
 import { AccountHelper } from '@/helpers/AccountHelper'
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
@@ -365,7 +365,7 @@ export const Neo3NeoXBridgeScreen = ({
         <ScreenLayout.BackButton />
         <View className="-mt-1 flex max-w-[50%] flex-1 flex-row items-center justify-center">
           <Text className="line-clamp-1 font-sans-medium text-xl text-white">{t('title')}</Text>
-          <TwIconButton
+          <IconButton
             aria-label={t('aboutButtonLabel')}
             size="sm"
             className="mt-1"
@@ -373,7 +373,7 @@ export const Neo3NeoXBridgeScreen = ({
             onPress={handleGoToNeo3NeoXBridgeAboutModal}
           />
         </View>
-        <TwButton
+        <Button
           className="absolute right-0 mr-4"
           label={t('restartButtonLabel')}
           variant="text-slim"
@@ -392,7 +392,7 @@ export const Neo3NeoXBridgeScreen = ({
             leftElement={<TbDiamond aria-hidden className="text-blue" />}
           />
 
-          <TwSeparator />
+          <Separator />
 
           <ActionStep
             title={t('form.tokenToUseLabel')}
@@ -412,10 +412,10 @@ export const Neo3NeoXBridgeScreen = ({
           </ActionStep>
 
           <View className="relative w-full">
-            <TwSeparator containerClassName="py-1" />
+            <Separator containerClassName="py-1" />
 
             <View className="absolute left-1/2 top-1/2 mx-auto flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gray-800 p-2">
-              <TwIconButton
+              <IconButton
                 aria-label={t('form.switchTokensButtonLabel')}
                 size="md"
                 className="size-8 rounded-full bg-neon"
@@ -443,7 +443,7 @@ export const Neo3NeoXBridgeScreen = ({
           </ActionStep>
         </ActionCard>
 
-        <TwStepSeparator iconContainerClassName="bg-gray-700" />
+        <StepSeparator iconContainerClassName="bg-gray-700" />
 
         <ActionCard>
           <ActionStep
@@ -453,7 +453,7 @@ export const Neo3NeoXBridgeScreen = ({
             leftElement={<TbWallet aria-hidden className="text-blue" />}
           />
 
-          <TwSeparator />
+          <Separator />
 
           <ActionStep
             title={t('form.accountToUseLabel')}
@@ -480,7 +480,7 @@ export const Neo3NeoXBridgeScreen = ({
             />
           </ActionStep>
 
-          <TwSeparator />
+          <Separator />
 
           <ActionStep
             title={t('form.addressToReceiveLabel')}
@@ -508,7 +508,7 @@ export const Neo3NeoXBridgeScreen = ({
           </ActionStep>
         </ActionCard>
 
-        <TwStepSeparator iconContainerClassName="bg-gray-700" />
+        <StepSeparator iconContainerClassName="bg-gray-700" />
 
         <ActionCard>
           <ActionStep
@@ -518,7 +518,7 @@ export const Neo3NeoXBridgeScreen = ({
             leftElement={<TbCoin aria-hidden className="text-blue" />}
           />
 
-          <TwSeparator />
+          <Separator />
 
           <ActionStep
             title={t('form.amountToUseLabel')}
@@ -558,7 +558,7 @@ export const Neo3NeoXBridgeScreen = ({
             </Text>
           </View>
 
-          <TwSeparator />
+          <Separator />
 
           <ActionStep
             title={t('form.amountToReceiveLabel')}
@@ -584,9 +584,9 @@ export const Neo3NeoXBridgeScreen = ({
           />
         )}
 
-        {errorMessage && <TwAlertErrorBanner message={errorMessage} className="mt-3" />}
+        {errorMessage && <AlertErrorBanner message={errorMessage} className="mt-3" />}
 
-        <TwButton
+        <Button
           label={t('form.submitButtonLabel')}
           variant="contained-light"
           className="mx-4 mb-10 mt-6"

@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next'
 import { Dimensions, Platform, View } from 'react-native'
 
 import { AccountCard } from '@/components/AccountCard'
+import { IconButton } from '@/components/IconButton'
 import { RefreshControl } from '@/components/RefreshControl'
-import { TwIconButton } from '@/components/TwIconButton'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { StyleHelper } from '@/helpers/StyleHelper'
@@ -160,7 +160,7 @@ export const AccountScreen = ({ navigation, route }: TWalletsStackScreenProps<'A
         <AccountScreenTitle account={account} />
 
         <ScreenLayout.ButtonContent position="right">
-          <TwIconButton
+          <IconButton
             aria-label={t('moreButtonLabel')}
             icon={<MdMoreHoriz aria-hidden className="text-white" />}
             size="md"

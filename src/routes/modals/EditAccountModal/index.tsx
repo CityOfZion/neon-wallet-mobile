@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
 
 import { AccountCard } from '@/components/AccountCard'
-import { TwInput } from '@/components/TwInput'
-import { TwInputLabel } from '@/components/TwInputLabel'
+import { Input } from '@/components/Input'
+import { InputLabel } from '@/components/InputLabel'
 
 import { ToastHelper } from '@/helpers/ToastHelper'
 
@@ -90,7 +90,7 @@ const EditAccountModal = ({ navigation, route }: TRootStackScreenProps<'EditAcco
           hideBalance={false}
         />
 
-        <TwInput
+        <Input
           containerProps={{ className: 'w-full mt-8' }}
           label={t('accountInput.title')}
           placeholder={t('accountInput.placeholder')}
@@ -102,7 +102,7 @@ const EditAccountModal = ({ navigation, route }: TRootStackScreenProps<'EditAcco
         />
 
         <View className="mt-8 w-full">
-          <TwInputLabel label={t('customizeYourCard')} />
+          <InputLabel label={t('customizeYourCard')} />
 
           <ColorSkinSelector onPress={setDataWrapper('skin')} selectedSkin={actionData.skin} />
 

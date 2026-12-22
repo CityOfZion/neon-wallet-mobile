@@ -15,9 +15,9 @@ import { useBalances } from '@/hooks/useBalances'
 import { useCurrencySelector } from '@/hooks/useSettingsSelector'
 
 import { PressableScale } from './PressableScale'
+import { Separator } from './Separator'
 import { Skeleton } from './Skeleton'
-import { TwSeparator } from './TwSeparator'
-import { TwTokenIcon } from './TwTokenIcon'
+import { TokenIcon } from './TokenIcon'
 
 import type { TTokenBalance, TUseBalanceOptionShowType } from '@/types/query'
 import type { TAccount } from '@/types/store'
@@ -49,7 +49,7 @@ const renderItem: ListRenderItem<TItem> = ({ item }) => {
       opacity={1}
     >
       <View className="flex-1 flex-row gap-4">
-        <TwTokenIcon
+        <TokenIcon
           {...item.token}
           blockchain={item.token?.blockchain || item.blockchain}
           width={20}
@@ -139,7 +139,7 @@ export const BalanceList = ({ onItemPress, onItemLongPress, accounts, className,
       keyExtractor={item => TokenHelper.getKey(item.token.hash, item.blockchain)}
       className={StyleHelper.mergeStyles('w-full', className)}
       renderItem={renderItem}
-      ItemSeparatorComponent={() => <TwSeparator withoutContainer />}
+      ItemSeparatorComponent={() => <Separator withoutContainer />}
       showsVerticalScrollIndicator={false}
       ListEmptyComponent={
         !balances.isLoading ? (

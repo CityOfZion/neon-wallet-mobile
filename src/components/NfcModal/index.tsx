@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 import Animated, { FadeIn, FadeOut, SlideInDown, SlideOutDown } from 'react-native-reanimated'
 
-import { TwButton } from '../TwButton'
+import { Button } from '../Button'
 import { NfcModalAnimatedCheck } from './NfcModalAnimatedCheck'
 import { NfcModalAnimatedPhone } from './NfcModalAnimatedPhone'
 
@@ -92,7 +92,7 @@ const NfcModal = () => {
             {status === 'success' ? <NfcModalAnimatedCheck aria-hidden /> : <NfcModalAnimatedPhone aria-hidden />}
           </View>
 
-          <TwButton
+          <Button
             onPress={handleCancel}
             label={tCommon('general.cancel')}
             variant="card"

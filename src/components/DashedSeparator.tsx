@@ -6,6 +6,6 @@ type TProps = {
   className?: string
 }
 
-export const TwDashedSeparator = ({ className }: TProps) => (
+export const DashedSeparator = ({ className }: TProps) => (
   <View className={StyleHelper.mergeStyles('h-auto w-full border border-dashed border-gray-300', className)} />
 )

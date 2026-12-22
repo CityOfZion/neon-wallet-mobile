@@ -2,8 +2,8 @@ import { BSUtilsHelper } from '@cityofzion/blockchain-service'
 import { Trans, useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwBanner } from '@/components/TwBanner'
-import { TwButton } from '@/components/TwButton'
+import { Banner } from '@/components/Banner'
+import { Button } from '@/components/Button'
 
 import { AppError } from '@/helpers/ErrorHelper'
 import { SecureStoreHelper } from '@/helpers/SecureStoreHelper'
@@ -67,11 +67,11 @@ export const OnboardingBackupMnemonicModal = ({
         </View>
 
         <View className="mb-4 mt-auto flex-col gap-7">
-          <TwBanner type="warning" textClassName="text-base">
+          <Banner type="warning" textClassName="text-base">
             {t('warningLabel')}
-          </TwBanner>
+          </Banner>
 
-          <TwButton
+          <Button
             variant="contained-light"
             label={t('backupAndContinueButtonLabel')}
             onPress={startSubmitting}

@@ -6,11 +6,11 @@ import { useTranslation } from 'react-i18next'
 import type { ListRenderItem } from 'react-native'
 import { FlatList } from 'react-native'
 
+import { Button } from '@/components/Button'
 import { DappConnectionItem } from '@/components/DappConnectionItem'
 import { FlatListEmpty } from '@/components/FlatListEmpty'
-import { TwButton } from '@/components/TwButton'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { IconButton } from '@/components/IconButton'
+import { Separator } from '@/components/Separator'
 
 import { useIsConnectedSelector } from '@/hooks/useUtilitySelector'
 import { useWalletConnectSessions } from '@/hooks/useWalletConnectSessions'
@@ -65,7 +65,7 @@ export const DappConnectionsScreen = ({
       <ScreenLayout.Header>
         <ScreenLayout.Title>{t('title')}</ScreenLayout.Title>
         <ScreenLayout.ButtonContent position="right">
-          <TwIconButton
+          <IconButton
             onPress={handlePressAdd}
             disabled={isNotConnected}
             aria-label={t('connectDappLabel')}
@@ -81,10 +81,10 @@ export const DappConnectionsScreen = ({
           data={sessions}
           renderItem={renderItem}
           keyExtractor={item => item.topic}
-          ItemSeparatorComponent={TwSeparator}
+          ItemSeparatorComponent={Separator}
           ListEmptyComponent={
             <FlatListEmpty label={t('noDappsConnected')} className="w-full">
-              <TwButton
+              <Button
                 className="border-dashed"
                 colorSchema="white"
                 leftElement={<TbPlus aria-hidden />}
@@ -98,7 +98,7 @@ export const DappConnectionsScreen = ({
         />
 
         {sessions.length > 0 && (
-          <TwButton
+          <Button
             variant="outline"
             leftElement={<TbPlus aria-hidden />}
             label={t('connectNewDappLabel')}

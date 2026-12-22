@@ -3,9 +3,9 @@ import * as dateFns from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
+import { Button } from '@/components/Button'
+import { Separator } from '@/components/Separator'
 import { StepMenuButton } from '@/components/StepMenuButton'
-import { TwButton } from '@/components/TwButton'
-import { TwSeparator } from '@/components/TwSeparator'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { DateHelper } from '@/helpers/DateHelper'
@@ -131,7 +131,7 @@ export const ExportFullTransactionsModal = ({
       <ModalLayout.ScrollContent>
         <Text className="text-center font-sans-regular text-lg text-white">{t('description')}</Text>
 
-        <TwSeparator className="mt-6" />
+        <Separator className="mt-6" />
 
         <Text className="mt-9 font-sans-regular text-sm uppercase text-gray-100">{t('formLabel')}</Text>
 
@@ -143,7 +143,7 @@ export const ExportFullTransactionsModal = ({
           onPress={handleAccountSelectionPress}
         />
 
-        <TwSeparator />
+        <Separator />
 
         <StepMenuButton
           value={
@@ -157,7 +157,7 @@ export const ExportFullTransactionsModal = ({
           onPress={handleTimePeriodSelectionPress}
         />
 
-        <TwButton
+        <Button
           label={t('exportButtonLabel')}
           variant="contained-light"
           className="mt-auto"

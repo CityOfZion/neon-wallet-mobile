@@ -5,8 +5,8 @@ import { Text, View } from 'react-native'
 import { match } from 'ts-pattern'
 
 import { ImageFallback } from '@/components/ImageFallback'
+import { InputLabel } from '@/components/InputLabel'
 import { Skeleton } from '@/components/Skeleton'
-import { TwInputLabel } from '@/components/TwInputLabel'
 
 import { SkinHelper } from '@/helpers/SkinHelper'
 
@@ -41,7 +41,7 @@ export const PremiumSkinSelector = ({ selectedSkin, onPress, account }: TProps) 
 
   return (
     <View className="mt-6">
-      <TwInputLabel label={t('selectPremiumThemesTitle')} />
+      <InputLabel label={t('selectPremiumThemesTitle')} />
 
       <Skeleton.Root loading={isLoading} style={{ width: SKIN_CONTAINER_WINDOW_SIZE }}>
         <Skeleton.Group className="flex-row" style={{ gap: SKIN_CONTAINER_GAP }}>

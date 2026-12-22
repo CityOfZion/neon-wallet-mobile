@@ -3,9 +3,9 @@ import { useEffect } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { Button } from '@/components/Button'
+import { DappHeader } from '@/components/DappHeader'
 import { Details } from '@/components/Details'
-import { TwButton } from '@/components/TwButton'
-import { TwDappHeader } from '@/components/TwDappHeader'
 
 import type { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { ToastHelper } from '@/helpers/ToastHelper'
@@ -36,7 +36,7 @@ export const DappPermissionInvokeNeo3Content = (props: TDappPermissionProps) => 
 
   return (
     <View className="flex-1">
-      <TwDappHeader
+      <DappHeader
         uri={session.peer.metadata.icons[0]}
         title={
           <Trans t={t} i18nKey="description" values={{ dAppName: session.peer.metadata.name }}>
@@ -73,7 +73,7 @@ export const DappPermissionInvokeNeo3Content = (props: TDappPermissionProps) => 
       <DappPermissionGenericContentFee {...props} />
 
       <View className="mt-auto gap-4 pt-8">
-        <TwButton
+        <Button
           variant="contained-light"
           label={tCommon('general.accept')}
           onPress={() => onAccept()}
@@ -81,7 +81,7 @@ export const DappPermissionInvokeNeo3Content = (props: TDappPermissionProps) => 
           disabled={isRejecting}
         />
 
-        <TwButton
+        <Button
           variant="outline"
           label={tCommon('general.decline')}
           onPress={() => onReject()}

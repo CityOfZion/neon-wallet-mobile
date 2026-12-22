@@ -6,10 +6,10 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
 import { BlockchainIconWithLabel } from '@/components/BlockchainIconWithLabel'
+import { Button } from '@/components/Button'
 import { Details } from '@/components/Details'
 import { Loader } from '@/components/Loader'
-import { TwButton } from '@/components/TwButton'
-import { TwStepper } from '@/components/TwStepper'
+import { Stepper } from '@/components/Stepper'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { CrispHelper } from '@/helpers/CrispHelper'
@@ -107,7 +107,7 @@ export const Neo3NeoXBridgeDetailsModal = ({
 
           <Details.Body>
             <Details.Panel label={t('statusLabel')}>
-              <TwStepper
+              <Stepper
                 className="mb-2 mt-7"
                 theme="neon"
                 currentState={status === 'error' ? 'error' : 'success'}
@@ -153,7 +153,7 @@ export const Neo3NeoXBridgeDetailsModal = ({
         </Details.Root>
 
         <View className="mt-auto py-4">
-          <TwButton
+          <Button
             label={t('helpButtonLabel')}
             variant="contained-light"
             leftElement={<TbMessage aria-hidden className="text-neon" />}

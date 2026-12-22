@@ -5,8 +5,8 @@ import { Image } from 'expo-image'
 import { Trans, useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwCheckbox } from '@/components/TwCheckbox'
+import { Button } from '@/components/Button'
+import { Checkbox } from '@/components/Checkbox'
 
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 import { LinkHelper } from '@/helpers/LinkHelper'
@@ -98,21 +98,21 @@ export const Neo3VoteSupportUsModal = ({
         <Text className="font-sans-regular text-lg text-white">{t('cozTeamLabel')}</Text>
 
         <View className="my-2 flex flex-grow flex-col justify-end gap-y-6">
-          <TwButton
+          <Button
             variant="contained-light"
             label={t('voteForCozButtonLabel')}
             leftElement={<TbCheckbox aria-hidden />}
             onPress={handleGoToNeo3VoteConfirmationModalForCoz}
           />
 
-          <TwButton
+          <Button
             label={t('skipButtonLabel')}
             variant="card"
             labelProps={{ className: 'text-gray-200' }}
             onPress={handleClose}
           />
 
-          <TwCheckbox
+          <Checkbox
             label={t('dontShowAgainLabel')}
             checked={dontShowAgain}
             className="mt-2 flex-row-reverse justify-center"

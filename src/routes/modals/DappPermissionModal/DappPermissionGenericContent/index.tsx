@@ -6,10 +6,10 @@ import mapValues from 'lodash/mapValues'
 import { Trans, useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { Button } from '@/components/Button'
+import { DappHeader } from '@/components/DappHeader'
 import { Details } from '@/components/Details'
-import { TwButton } from '@/components/TwButton'
-import { TwDappHeader } from '@/components/TwDappHeader'
-import { TwIconButton } from '@/components/TwIconButton'
+import { IconButton } from '@/components/IconButton'
 
 import { ClipboardHelper } from '@/helpers/ClipboardHelper'
 import { UtilsHelper } from '@/helpers/UtilsHelper'
@@ -44,7 +44,7 @@ export const DappPermissionGenericContent = (props: TDappPermissionProps) => {
 
   return (
     <View className="flex-1">
-      <TwDappHeader
+      <DappHeader
         uri={session.peer.metadata.icons[0]}
         title={
           <Trans t={t} i18nKey="description" values={{ dAppName: session.peer.metadata.name }}>
@@ -73,7 +73,7 @@ export const DappPermissionGenericContent = (props: TDappPermissionProps) => {
           <Details.Root className="mt-3" key={key}>
             <Details.Header
               rightElement={
-                <TwIconButton
+                <IconButton
                   aria-label={tCommon('general.copy')}
                   icon={<TbCopy aria-hidden className="text-neon" />}
                   size="sm"
@@ -98,7 +98,7 @@ export const DappPermissionGenericContent = (props: TDappPermissionProps) => {
       {isCalculableMethod && <DappPermissionGenericContentFee {...props} />}
 
       <View className="mt-auto gap-4 pt-8">
-        <TwButton
+        <Button
           variant="contained-light"
           label={tCommon('general.accept')}
           onPress={() => onAccept()}
@@ -106,7 +106,7 @@ export const DappPermissionGenericContent = (props: TDappPermissionProps) => {
           disabled={isRejecting}
         />
 
-        <TwButton
+        <Button
           variant="outline"
           label={tCommon('general.decline')}
           onPress={() => onReject()}

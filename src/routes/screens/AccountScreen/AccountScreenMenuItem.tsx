@@ -2,7 +2,7 @@ import React from 'react'
 
 import type { ReactElement } from 'react'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import MdChevronRight from '@/assets/images/md-chevron-right.svg'
 
@@ -14,7 +14,7 @@ type TProps = {
 }
 
 export const AccountScreenMenuItem = ({ label, disabled, icon, onPress }: TProps) => (
-  <TwButton
+  <Button
     label={label}
     variant="contained-darker"
     className="h-20"

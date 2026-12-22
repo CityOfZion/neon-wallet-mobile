@@ -3,7 +3,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { ScreenLayout } from '@/layouts/ScreenLayout'
 
@@ -33,7 +33,7 @@ export const CreateWalletStep1Screen = ({ navigation }: TMoreStackScreenProps<'C
         </View>
 
         <View className="mt-auto py-3">
-          <TwButton variant="contained-light" label={t('createWallet')} onPress={handlePressContinue} />
+          <Button variant="contained-light" label={t('createWallet')} onPress={handlePressContinue} />
         </View>
       </ScreenLayout.ScrollContent>
     </ScreenLayout.Root>

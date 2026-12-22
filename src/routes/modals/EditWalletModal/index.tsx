@@ -2,7 +2,7 @@ import React from 'react'
 
 import { useTranslation } from 'react-i18next'
 
-import { TwInput } from '@/components/TwInput'
+import { Input } from '@/components/Input'
 
 import { useActions } from '@/hooks/useActions'
 import { useAppDispatch } from '@/hooks/useRedux'
@@ -64,7 +64,7 @@ export const EditWalletModal = ({ navigation, route }: TRootStackScreenProps<'Ed
         />
       </ModalLayout.Header>
       <ModalLayout.ScrollContent>
-        <TwInput
+        <Input
           containerProps={{ className: 'w-full mt-8' }}
           label={t('nameLabel')}
           placeholder={t('namePlaceholder')}

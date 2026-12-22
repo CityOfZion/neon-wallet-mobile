@@ -11,7 +11,7 @@ import { useDebounceFunction } from '@/hooks/useDebounceFunction'
 import TbMessage from '@/assets/images/tb-message.svg'
 
 import { ActionStep } from './ActionStep'
-import { TwInput } from './TwInput'
+import { Input } from './Input'
 
 export type TTransactionMemo = {
   isReady: boolean
@@ -75,7 +75,7 @@ export const TransactionMemoActionStep = ({ className, service, memo, disabled, 
       </ActionStep>
 
       <View className="px-2 pb-2">
-        <TwInput
+        <Input
           aria-label={t('title')}
           value={value}
           maxLength={50}

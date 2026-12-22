@@ -7,9 +7,9 @@ import type { DimensionValue, ListRenderItem } from 'react-native'
 import { FlatList, Text, TouchableWithoutFeedback, View } from 'react-native'
 import { match } from 'ts-pattern'
 
+import { Button } from '@/components/Button'
+import { DashedSeparator } from '@/components/DashedSeparator'
 import { Skeleton } from '@/components/Skeleton'
-import { TwButton } from '@/components/TwButton'
-import { TwDashedSeparator } from '@/components/TwDashedSeparator'
 
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 import { I18nextHelper } from '@/helpers/I18nextHelper'
@@ -162,7 +162,7 @@ const renderItem: ListRenderItem<TItem> = ({
             aria-labelledby="column-vote"
             className="flex w-20 min-w-20 max-w-20 flex-row items-center pl-1"
           >
-            <TwButton
+            <Button
               label={isCurrentVote ? t(`${tPrefix}.votedButtonLabel`) : t(`${tPrefix}.castVoteButtonLabel`)}
               variant={isCurrentVote ? 'card' : 'text'}
               disabled={isVoteDisabled}
@@ -180,7 +180,7 @@ const renderItem: ListRenderItem<TItem> = ({
         </View>
       </TouchableWithoutFeedback>
 
-      {index === 0 && candidatesLength > 1 && <TwDashedSeparator className="my-4" />}
+      {index === 0 && candidatesLength > 1 && <DashedSeparator className="my-4" />}
     </View>
   )
 }
@@ -285,7 +285,7 @@ export const Neo3VoteList = ({ neo3Account, search, voteErrorMessage, canVote, c
         <Skeleton.Item className="h-7 w-full" />
         <Skeleton.Item className="h-10 w-full" />
 
-        <TwDashedSeparator className="my-2" />
+        <DashedSeparator className="my-2" />
 
         {Array.from({ length: 16 }).map((_, index) => (
           <Skeleton.Item key={`neo3-vote-list-skeleton-${index}`} className="h-10 w-full" />
