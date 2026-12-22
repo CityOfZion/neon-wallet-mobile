@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import type { ListRenderItem } from 'react-native'
 import { FlatList, Text, View } from 'react-native'
 
-import { TwSeparator } from '@/components/TwSeparator'
+import { Separator } from '@/components/Separator'
 
 import { DateHelper } from '@/helpers/DateHelper'
 
@@ -26,7 +26,7 @@ const renderItem: ListRenderItem<TNote> = ({ item }) => {
       </View>
 
       <View className="relative top-1 flex h-fit flex-row">
-        <TwSeparator variant="vert" withoutContainer className="mx-2.5" />
+        <Separator variant="vert" withoutContainer className="mx-2.5" />
 
         <View className="absolute size-5 rounded-full bg-neon" />
       </View>

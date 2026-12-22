@@ -3,10 +3,10 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwBanner } from '@/components/TwBanner'
-import { TwButton } from '@/components/TwButton'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Banner } from '@/components/Banner'
+import { Button } from '@/components/Button'
+import { IconButton } from '@/components/IconButton'
+import { Separator } from '@/components/Separator'
 
 import { BuyAndSellTokensHelper } from '@/helpers/BuyAndSellTokensHelper'
 import { LinkHelper } from '@/helpers/LinkHelper'
@@ -37,7 +37,7 @@ export const BuyAndSellTokensAboutDataModal = ({
     <ModalLayout.Root>
       <ModalLayout.Header>
         <ModalLayout.ButtonContent position="left">
-          <TwIconButton
+          <IconButton
             aria-label={t('labels.back')}
             icon={<TbArrowLeft className="text-white" aria-hidden />}
             onPress={handleBack}
@@ -54,7 +54,7 @@ export const BuyAndSellTokensAboutDataModal = ({
           <SumsubLogo aria-hidden className="h-full" />
         </View>
 
-        <TwButton
+        <Button
           label={t('sumsub.link')}
           variant="text-slim"
           className="mx-auto flex-shrink-0 flex-grow-0"
@@ -64,7 +64,7 @@ export const BuyAndSellTokensAboutDataModal = ({
           onPress={LinkHelper.open.bind(null, BuyAndSellTokensHelper.sumsubTermsAndConditionsUrl)}
         />
 
-        <TwSeparator containerClassName="my-5" />
+        <Separator containerClassName="my-5" />
 
         <Text className="font-sans-regular text-white">{t('mercuryo.description')}</Text>
 
@@ -72,7 +72,7 @@ export const BuyAndSellTokensAboutDataModal = ({
           <MercuryoLogo aria-hidden className="relative top-1 h-full w-40" />
         </View>
 
-        <TwButton
+        <Button
           label={t('mercuryo.link')}
           variant="text-slim"
           className="mx-auto flex-shrink-0 flex-grow-0"
@@ -82,18 +82,18 @@ export const BuyAndSellTokensAboutDataModal = ({
           onPress={LinkHelper.open.bind(null, BuyAndSellTokensHelper.mercuryoTermsUrl)}
         />
 
-        <TwSeparator containerClassName="my-5" />
+        <Separator containerClassName="my-5" />
 
         <Text className="mb-6 font-sans-regular text-white">{t('description')}</Text>
 
-        <TwBanner
+        <Banner
           type="warning"
           iconClassName="stroke-pink size-5"
           className="w-full bg-pink-700"
           iconContainerClassName="py-0 px-3 bg-pink-700"
         >
           <Text className="flex-shrink py-3 pr-3 font-sans-regular text-white">{t('info')}</Text>
-        </TwBanner>
+        </Banner>
       </ModalLayout.ScrollContent>
     </ModalLayout.Root>
   )

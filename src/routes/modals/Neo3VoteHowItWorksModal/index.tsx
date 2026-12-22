@@ -3,7 +3,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwBanner } from '@/components/TwBanner'
+import { Banner } from '@/components/Banner'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
@@ -31,9 +31,9 @@ export const Neo3VoteHowItWorksModal = () => {
           <Text className="font-sans-regular text-lg text-gray-100">{t('noteDescription')}</Text>
         </View>
 
-        <TwBanner type="alert" textClassName="text-lg">
+        <Banner type="alert" textClassName="text-lg">
           {t('alertLabel')}
-        </TwBanner>
+        </Banner>
       </ModalLayout.ScrollContent>
     </ModalLayout.Root>
   )

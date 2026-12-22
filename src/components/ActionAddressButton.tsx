@@ -1,12 +1,12 @@
 import type { TBSServiceName } from '@cityofzion/bs-multichain'
 
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
-import type { TTwButtonProps } from '@/components/TwButton'
-import { TwButton } from '@/components/TwButton'
+import { BlockchainIcon } from '@/components/BlockchainIcon'
+import type { TButtonProps } from '@/components/Button'
+import { Button } from '@/components/Button'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
-type TProps = Omit<TTwButtonProps, 'leftElement'> & {
+type TProps = Omit<TButtonProps, 'leftElement'> & {
   label: string
   address?: string | null
   blockchain?: TBSServiceName | null
@@ -14,7 +14,7 @@ type TProps = Omit<TTwButtonProps, 'leftElement'> & {
 }
 
 export const ActionAddressButton = ({ label, className, address, blockchain, error, ...props }: TProps) => (
-  <TwButton
+  <Button
     label={address || label}
     variant="contained-darker"
     className={StyleHelper.mergeStyles('h-11 w-32', { 'bg-gray-300/15': !!address }, className)}
@@ -26,7 +26,7 @@ export const ActionAddressButton = ({ label, className, address, blockchain, err
         : undefined
     }
     leftElement={
-      blockchain ? <TwBlockchainIcon blockchain={blockchain} className="ml-2 size-3.5 text-gray-300" /> : undefined
+      blockchain ? <BlockchainIcon blockchain={blockchain} className="ml-2 size-3.5 text-gray-300" /> : undefined
     }
     {...props}
   />

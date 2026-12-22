@@ -1,9 +1,9 @@
 import { hasFullTransactions } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 
-import { TwButton } from '@/components/TwButton'
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Button } from '@/components/Button'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 
@@ -48,23 +48,23 @@ export const AccountTransactionsContextModal = ({
       <ModalLayout.Header />
 
       <ModalLayout.ScrollContent>
-        <TwMenuButton
+        <MenuButton
           label={t('filtersButtonLabel')}
           disabled={!hasServiceFullTransactions}
           leftElement={<TbAdjustments aria-hidden className="text-neon" />}
           onPress={handleFilters}
         />
 
-        <TwSeparator />
+        <Separator />
 
-        <TwMenuButton
+        <MenuButton
           label={t('exportButtonLabel')}
           disabled={!hasServiceFullTransactions}
           leftElement={<TbFileExport aria-hidden className="text-neon" />}
           onPress={handleExport}
         />
 
-        <TwButton variant="text" label={tCommonGeneral('cancel')} className="mt-6" onPress={navigation.goBack} />
+        <Button variant="text" label={tCommonGeneral('cancel')} className="mt-6" onPress={navigation.goBack} />
       </ModalLayout.ScrollContent>
     </ModalLayout.Root>
   )

@@ -4,8 +4,8 @@ import type { TBSToken } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
+import { BlockchainIcon } from '@/components/BlockchainIcon'
 import { Details } from '@/components/Details'
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
 
 import { AccountHelper } from '@/helpers/AccountHelper'
 
@@ -95,7 +95,7 @@ export const SellTokensDepositSuccessModal = ({ route }: TRootStackScreenProps<'
               className="flex-col gap-y-2 py-1"
               contentClassName="justify-start w-full"
             >
-              <TwBlockchainIcon blockchain={transaction.blockchain} className="size-3 text-gray-300" />
+              <BlockchainIcon blockchain={transaction.blockchain} className="size-3 text-gray-300" />
 
               <Text
                 className="flex-shrink flex-grow font-sans-regular text-sm text-white"

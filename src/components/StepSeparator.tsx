@@ -9,7 +9,7 @@ type TProps = {
   iconContainerClassName?: string
 }
 
-export const TwStepSeparator = ({ contentClassName, iconContainerClassName }: TProps) => (
+export const StepSeparator = ({ contentClassName, iconContainerClassName }: TProps) => (
   <View className="relative z-10 h-3 items-center justify-center">
     <View className={StyleHelper.mergeStyles('absolute rounded-full bg-asphalt p-2', contentClassName)}>
       <View className={StyleHelper.mergeStyles('rounded-full bg-gray-600 p-2', iconContainerClassName)}>

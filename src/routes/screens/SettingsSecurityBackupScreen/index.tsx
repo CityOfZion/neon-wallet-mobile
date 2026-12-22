@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next'
 import type { ListRenderItem } from 'react-native'
 import { FlatList, Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Button } from '@/components/Button'
+import { Separator } from '@/components/Separator'
 import { WalletCardIcon } from '@/components/WalletCardIcon'
 
 import { AppError } from '@/helpers/ErrorHelper'
@@ -33,7 +33,7 @@ type TItem = {
 
 const renderItem: ListRenderItem<TItem> = ({ item }) => {
   return (
-    <TwButton
+    <Button
       onPress={item.success ? undefined : item.onPress}
       disabled={item.success}
       variant="card"
@@ -106,7 +106,7 @@ export const SettingsSecurityBackupScreen = ({ navigation }: TMoreStackScreenPro
                   <Text className="px-8 text-center font-sans-bold text-lg text-neon">
                     {t('withoutAccountsToBackup.description')}
                   </Text>
-                  <TwSeparator className="mt-16" />
+                  <Separator className="mt-16" />
                 </Fragment>
               ) : (
                 <Fragment>
@@ -133,7 +133,7 @@ export const SettingsSecurityBackupScreen = ({ navigation }: TMoreStackScreenPro
           }
           ListFooterComponent={
             success ? (
-              <TwButton
+              <Button
                 onPress={handleSuccessContinue}
                 className="mt-8"
                 label={t('withoutAccountsToBackup.button_label')}

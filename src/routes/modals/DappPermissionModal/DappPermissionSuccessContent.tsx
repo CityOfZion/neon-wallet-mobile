@@ -3,7 +3,7 @@ import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwIconButton } from '@/components/TwIconButton'
+import { IconButton } from '@/components/IconButton'
 
 import { ClipboardHelper } from '@/helpers/ClipboardHelper'
 
@@ -28,7 +28,7 @@ export const DappPermissionSuccessContent = ({ response }: TProps) => {
           <View className="mt-4 w-full flex-row items-center justify-between">
             <Text className="font-sans-bold uppercase text-gray-300">{t('resultBoxLabel')}</Text>
 
-            <TwIconButton
+            <IconButton
               aria-label={tCommon('general.copy')}
               icon={<TbCopy className="text-neon" aria-hidden />}
               onPress={() => ClipboardHelper.write(stringifiedResponse)}

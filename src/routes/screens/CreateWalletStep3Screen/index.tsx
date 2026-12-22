@@ -4,8 +4,8 @@ import shuffle from 'lodash/shuffle'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { Button } from '@/components/Button'
 import { PressableScale } from '@/components/PressableScale'
-import { TwButton } from '@/components/TwButton'
 
 import { AlertHelper } from '@/helpers/AlertHelper'
 import { StyleHelper } from '@/helpers/StyleHelper'
@@ -118,7 +118,7 @@ export const CreateWalletStep3Screen = ({ navigation, route }: TMoreStackScreenP
         </View>
 
         <View className="mt-auto py-3">
-          <TwButton
+          <Button
             variant="contained-light"
             label={tCommonGeneral('continue')}
             disabled={pressedWordsIndex.length !== words.length}

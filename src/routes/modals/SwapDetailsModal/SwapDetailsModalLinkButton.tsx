@@ -1,4 +1,4 @@
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 type TLinkButtonProps = {
   label: string
@@ -7,7 +7,7 @@ type TLinkButtonProps = {
 
 export const SwapDetailsModalLinkButton = ({ label, onPress }: TLinkButtonProps) => {
   return (
-    <TwButton
+    <Button
       label={label}
       variant="text-slim"
       className="h-auto max-w-[80%] items-start justify-start"

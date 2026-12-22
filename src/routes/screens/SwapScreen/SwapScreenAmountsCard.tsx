@@ -8,8 +8,8 @@ import { Text, View } from 'react-native'
 import { ActionInput } from '@/components/ActionInput'
 import { ActionStep } from '@/components/ActionStep'
 import { Loader } from '@/components/Loader'
+import { Separator } from '@/components/Separator'
 import { Tooltip } from '@/components/Tooltip'
-import { TwSeparator } from '@/components/TwSeparator'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
@@ -44,7 +44,7 @@ export const SwapScreenAmountsCard = ({ swapOrchestrator, state, tokenToUseBalan
         leftElement={<TbCoin aria-hidden className="text-blue" />}
       />
 
-      <TwSeparator />
+      <Separator />
 
       <ActionStep
         title={t('amountToUseTitle')}
@@ -81,7 +81,7 @@ export const SwapScreenAmountsCard = ({ swapOrchestrator, state, tokenToUseBalan
         <Text className="font-sans-regular text-sm italic text-gray-300">{tokenToUseBalance?.amount || '0.00'}</Text>
       </View>
 
-      <TwSeparator />
+      <Separator />
 
       <ActionStep
         title={t('amountToReceiveTitle')}

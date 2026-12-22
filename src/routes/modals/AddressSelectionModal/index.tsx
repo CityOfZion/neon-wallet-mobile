@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import { useTranslation } from 'react-i18next'
 
-import { TwTabs } from '@/components/TwTabs'
+import { Tabs } from '@/components/Tabs'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
@@ -31,25 +31,25 @@ export const AddressSelectionModal = ({ navigation, route }: TRootStackScreenPro
         <ModalLayout.CloseButton />
       </ModalLayout.Header>
 
-      <TwTabs.Root value={value} onValueChange={setValue} className="mt-5 flex-grow">
-        <TwTabs.List className="px-5">
-          <TwTabs.Trigger value="address" label={t('addressTabLabel')} />
-          <TwTabs.Trigger value="accounts" label={t('accountsTabLabel')} disabled={!blockchain} />
-          <TwTabs.Trigger value="contacts" label={t('contactsTabLabel')} disabled={!blockchain} />
-        </TwTabs.List>
+      <Tabs.Root value={value} onValueChange={setValue} className="mt-5 flex-grow">
+        <Tabs.List className="px-5">
+          <Tabs.Trigger value="address" label={t('addressTabLabel')} />
+          <Tabs.Trigger value="accounts" label={t('accountsTabLabel')} disabled={!blockchain} />
+          <Tabs.Trigger value="contacts" label={t('contactsTabLabel')} disabled={!blockchain} />
+        </Tabs.List>
 
-        <TwTabs.Content value="address">
+        <Tabs.Content value="address">
           <AddressSelectionModalAddressContent onSelect={handleSelect} blockchain={blockchain} />
-        </TwTabs.Content>
+        </Tabs.Content>
 
-        <TwTabs.Content value="accounts">
+        <Tabs.Content value="accounts">
           <AddressSelectionModalAccountsContent onSelect={handleSelect} blockchain={blockchain} />
-        </TwTabs.Content>
+        </Tabs.Content>
 
-        <TwTabs.Content value="contacts">
+        <Tabs.Content value="contacts">
           <AddressSelectionModalContactsContent onSelect={handleSelect} blockchain={blockchain} />
-        </TwTabs.Content>
-      </TwTabs.Root>
+        </Tabs.Content>
+      </Tabs.Root>
     </ModalLayout.Root>
   )
 }

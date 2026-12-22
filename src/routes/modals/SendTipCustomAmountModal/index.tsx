@@ -2,8 +2,8 @@ import { BSBigHumanAmount } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
 
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 
@@ -84,7 +84,7 @@ export const SendTipCustomAmountModal = ({ navigation, route }: TRootStackScreen
           {t('description', { percentage: tipPercentage })}
         </Text>
 
-        <TwInput
+        <Input
           label={t('amountInputLabel')}
           placeholder={t('amountInputPlaceholder')}
           keyboardType="decimal-pad"
@@ -98,7 +98,7 @@ export const SendTipCustomAmountModal = ({ navigation, route }: TRootStackScreen
         />
 
         <ModalLayout.KeyboardAvoidingArea className="gap-4 pt-7">
-          <TwButton
+          <Button
             variant="text"
             label={t('resetButtonLabel', {
               percentage: tipPercentage,
@@ -106,7 +106,7 @@ export const SendTipCustomAmountModal = ({ navigation, route }: TRootStackScreen
             onPress={handleReset}
           />
 
-          <TwButton
+          <Button
             variant="contained-light"
             label={tCommon('general.save')}
             onPress={handleSave}

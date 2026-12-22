@@ -18,7 +18,7 @@ type Props = {
 
 const defaultSource = { uri: `${ConstantsHelper.neonIconsUrl}/tokens/default-token.png` }
 
-export const TwTokenIcon = React.memo(
+export const TokenIcon = React.memo(
   ({
     blockchain,
     className,

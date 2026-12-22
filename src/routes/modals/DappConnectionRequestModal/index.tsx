@@ -5,10 +5,10 @@ import type { ErrorResponse } from '@walletconnect/jsonrpc-utils'
 import { Trans, useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { Button } from '@/components/Button'
 import { DappDetailsCard } from '@/components/DappDetailsCard'
+import { DappHeader } from '@/components/DappHeader'
 import { ScreenLoader } from '@/components/ScreenLoader'
-import { TwButton } from '@/components/TwButton'
-import { TwDappHeader } from '@/components/TwDappHeader'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { WalletConnectError } from '@/helpers/ErrorHelper'
@@ -98,7 +98,7 @@ export const DappConnectionRequestModal = ({
         ) : (
           <Fragment>
             <View className="gap-5">
-              <TwDappHeader
+              <DappHeader
                 title={
                   <Trans t={t} i18nKey="subtitle" values={{ dAppName: proposal.proposer.metadata.name }}>
                     <Text className="font-sans-bold">start</Text>
@@ -115,14 +115,14 @@ export const DappConnectionRequestModal = ({
             </View>
 
             <View className="mt-8 gap-4">
-              <TwButton
+              <Button
                 variant="contained-light"
                 label={tCommon('general.accept')}
                 onPress={() => startApprove()}
                 isLoading={isApproving}
               />
 
-              <TwButton
+              <Button
                 variant="outline"
                 label={tCommon('general.decline')}
                 onPress={() => startReject()}

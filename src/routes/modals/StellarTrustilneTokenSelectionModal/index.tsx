@@ -5,11 +5,11 @@ import debounce from 'lodash/debounce'
 import { useTranslation } from 'react-i18next'
 import { FlatList, Keyboard, type ListRenderItem, Text } from 'react-native'
 
+import { Input } from '@/components/Input'
 import { PressableScale } from '@/components/PressableScale'
+import { Separator } from '@/components/Separator'
 import { Skeleton } from '@/components/Skeleton'
-import { TwInput } from '@/components/TwInput'
-import { TwSeparator } from '@/components/TwSeparator'
-import { TwTokenIcon } from '@/components/TwTokenIcon'
+import { TokenIcon } from '@/components/TokenIcon'
 
 import { LoggerHelper } from '@/helpers/LoggerHelper'
 
@@ -39,7 +39,7 @@ const renderItem: ListRenderItem<TItem> = ({ item }) => {
       disabled={!item.onPress}
       opacity={1}
     >
-      <TwTokenIcon {...item.token} blockchain="stellar" width={24} height={24} />
+      <TokenIcon {...item.token} blockchain="stellar" width={24} height={24} />
 
       <Text className="font-sans-regular text-lg uppercase text-white" numberOfLines={1}>
         {item.token.symbol}
@@ -114,7 +114,7 @@ export const StellarTrustilneTokenSelectionModal = ({
       </ModalLayout.Header>
 
       <ModalLayout.ViewContent>
-        <TwInput
+        <Input
           aria-label={t('searchInputLabel')}
           className="placeholder:text-neon"
           placeholder={t('searchInputPlaceholder')}
@@ -140,7 +140,7 @@ export const StellarTrustilneTokenSelectionModal = ({
                   {actionState.changed.filter ? t('noTokensFound') : t('placeholderMessage')}
                 </Text>
               }
-              ItemSeparatorComponent={() => <TwSeparator withoutContainer />}
+              ItemSeparatorComponent={() => <Separator withoutContainer />}
               data={data}
               renderItem={renderItem}
             />

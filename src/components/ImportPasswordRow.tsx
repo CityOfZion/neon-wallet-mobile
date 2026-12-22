@@ -9,7 +9,7 @@ import { useActions } from '@/hooks/useActions'
 
 import TbCheck from '@/assets/images/tb-check.svg'
 
-import { TwInput } from './TwInput'
+import { Input } from './Input'
 
 import type { TUseImportNep6Account } from '@/types/hooks'
 
@@ -55,7 +55,7 @@ export const ImportPasswordRow = ({ account, inputLabel, inputPlaceholder, error
         {account.address}
       </Text>
 
-      <TwInput
+      <Input
         label={inputLabel}
         placeholder={inputPlaceholder}
         secureTextEntry

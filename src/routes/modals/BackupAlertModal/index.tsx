@@ -2,7 +2,7 @@ import { Image } from 'expo-image'
 import { useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
@@ -37,7 +37,7 @@ export const BackupAlertModal = ({ navigation, route }: TRootStackScreenProps<'B
 
         <Text className="mt-6 text-center font-sans-bold text-lg text-white">{t('description2')}</Text>
 
-        <TwButton label={t('buttonLabel')} variant="text" className="mt-8" onPress={handlePress} />
+        <Button label={t('buttonLabel')} variant="text" className="mt-8" onPress={handlePress} />
 
         <Image
           source={require('@/assets/images/backup-info-explanation.png')}

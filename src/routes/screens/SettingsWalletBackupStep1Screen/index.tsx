@@ -3,9 +3,9 @@ import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { Button } from '@/components/Button'
+import { IconButton } from '@/components/IconButton'
 import { ScreenLoader } from '@/components/ScreenLoader'
-import { TwButton } from '@/components/TwButton'
-import { TwIconButton } from '@/components/TwIconButton'
 
 import { AlertHelper } from '@/helpers/AlertHelper'
 import { ClipboardHelper } from '@/helpers/ClipboardHelper'
@@ -107,12 +107,12 @@ export const SettingsWalletBackupStep1Screen = ({
             </View>
 
             <View className="flex-row items-center justify-end">
-              <TwIconButton
+              <IconButton
                 aria-label={t('copyButtonLabel')}
                 icon={<TbCopy className="text-neon" aria-hidden />}
                 onPress={handlePressCopy}
               />
-              <TwIconButton
+              <IconButton
                 aria-label={tCommonGeneral('download')}
                 icon={<TbDownload className="text-neon" aria-hidden />}
                 onPress={handlePressDownload}
@@ -124,7 +124,7 @@ export const SettingsWalletBackupStep1Screen = ({
             <Text className="mt-5 font-sans-regular text-base text-white">{t('body3')}</Text>
 
             <View className="mt-auto py-3">
-              <TwButton onPress={handlePressContinue} label={tCommonGeneral('continue')} variant="contained-light" />
+              <Button onPress={handlePressContinue} label={tCommonGeneral('continue')} variant="contained-light" />
             </View>
           </Fragment>
         )}

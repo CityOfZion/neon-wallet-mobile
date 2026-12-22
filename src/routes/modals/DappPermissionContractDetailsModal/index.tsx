@@ -4,10 +4,10 @@ import { hasExplorerService } from '@cityofzion/blockchain-service'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { DappHeader } from '@/components/DappHeader'
 import { Details } from '@/components/Details'
 import { PressableScale } from '@/components/PressableScale'
 import { ScreenLoader } from '@/components/ScreenLoader'
-import { TwDappHeader } from '@/components/TwDappHeader'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { ClipboardHelper } from '@/helpers/ClipboardHelper'
@@ -134,7 +134,7 @@ export const DappPermissionContractDetailsModal = ({
           <ScreenLoader />
         ) : (
           <View>
-            <TwDappHeader uri={session.peer.metadata.icons[0]} title={session.peer.metadata.name} />
+            <DappHeader uri={session.peer.metadata.icons[0]} title={session.peer.metadata.name} />
 
             <PressableScale onPress={handleOpenContractHashUrl} className="mt-5">
               <Details.Root>

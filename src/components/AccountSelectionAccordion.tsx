@@ -16,8 +16,8 @@ import TbCheck from '@/assets/images/tb-check.svg'
 import TbMinus from '@/assets/images/tb-minus.svg'
 import TbPlus from '@/assets/images/tb-plus.svg'
 
-import { TwBlockchainIcon } from './TwBlockchainIcon'
-import { TwButton } from './TwButton'
+import { BlockchainIcon } from './BlockchainIcon'
+import { Button } from './Button'
 
 export type TAccountSelectionAccordionAccount = {
   blockchain: TBSServiceName
@@ -59,7 +59,7 @@ const AccountSelectionAccordionHeader = ({
   return (
     <View className="flex-row justify-between gap-4 border-b border-gray-300/30 px-2 py-2.5">
       <View className="h-10 flex-shrink flex-grow flex-row items-center gap-2.5">
-        <TwBlockchainIcon blockchain={blockchain} className="size-6" />
+        <BlockchainIcon blockchain={blockchain} className="size-6" />
 
         <Text
           className="flex-shrink flex-grow font-sans-bold text-lg text-white"
@@ -181,7 +181,7 @@ export const AccountSelectionAccordion = ({ accounts, onPressAccount, onToggleAl
   return (
     <View className="flex w-full flex-col">
       <View className="mb-2 flex-row justify-end">
-        <TwButton
+        <Button
           variant="text-slim"
           label={areAllAccountsSelected ? t('deselectAllButtonLabel') : t('selectAllButtonLabel')}
           labelProps={{ className: 'text-sm' }}

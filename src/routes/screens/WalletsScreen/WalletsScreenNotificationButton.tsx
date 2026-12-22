@@ -2,7 +2,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
 
-import { TwIconButton } from '@/components/TwIconButton'
+import { IconButton } from '@/components/IconButton'
 
 import { useHasNewNotificationsSelector } from '@/hooks/useNotificationSelector'
 
@@ -23,7 +23,7 @@ export const WalletsScreenNotificationButton = () => {
     })
   }
   return (
-    <TwIconButton
+    <IconButton
       aria-label={t('goToNotificationsButtonLabel')}
       onPress={handlePress}
       icon={

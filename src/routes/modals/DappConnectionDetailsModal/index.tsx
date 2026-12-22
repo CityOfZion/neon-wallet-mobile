@@ -3,10 +3,10 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { Button } from '@/components/Button'
 import { DappDetailsCard } from '@/components/DappDetailsCard'
+import { DappHeader } from '@/components/DappHeader'
 import { Details } from '@/components/Details'
-import { TwButton } from '@/components/TwButton'
-import { TwDappHeader } from '@/components/TwDappHeader'
 
 import { AccountHelper } from '@/helpers/AccountHelper'
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
@@ -59,7 +59,7 @@ export const DappConnectionDetailsModal = ({
         <ModalLayout.CloseButton />
       </ModalLayout.Header>
       <ModalLayout.ScrollContent contentContainerClassName="space-between">
-        <TwDappHeader
+        <DappHeader
           title={<Text className="font-sans-bold text-lg text-white">{session.peer.metadata.name}</Text>}
           uri={session.peer.metadata.icons[0]}
         />
@@ -97,7 +97,7 @@ export const DappConnectionDetailsModal = ({
           )}
         </DappDetailsCard>
 
-        <TwButton
+        <Button
           className="mt-auto"
           variant="outline"
           colorSchema="pink"

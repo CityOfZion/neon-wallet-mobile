@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 import { match, P } from 'ts-pattern'
 
+import { Button } from '@/components/Button'
 import { Loader } from '@/components/Loader'
-import { TwButton } from '@/components/TwButton'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { ToastHelper } from '@/helpers/ToastHelper'
@@ -95,7 +95,7 @@ export const HideFraudulentTokenModal = ({
             ))}
         </View>
 
-        <TwButton
+        <Button
           label={t('hideTokenButtonLabel')}
           className="mt-8 w-full"
           variant="contained-light"

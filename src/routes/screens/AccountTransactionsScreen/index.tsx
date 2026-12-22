@@ -7,11 +7,11 @@ import type { SectionListData, SectionListRenderItem } from 'react-native'
 import { SectionList, Text, View } from 'react-native'
 
 import { AccountSubTitle } from '@/components/AccountSubTitle'
+import { BlockchainIcon } from '@/components/BlockchainIcon'
 import { FlatListEmpty } from '@/components/FlatListEmpty'
+import { IconButton } from '@/components/IconButton'
 import { RefreshControl } from '@/components/RefreshControl'
 import { Skeleton } from '@/components/Skeleton'
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
-import { TwIconButton } from '@/components/TwIconButton'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { StyleHelper } from '@/helpers/StyleHelper'
@@ -113,7 +113,7 @@ const AccountTransactionsScreen = ({ navigation, route }: TWalletsStackScreenPro
         <ScreenLayout.Title>{t('title')}</ScreenLayout.Title>
         {hasServiceFullTransactions && (
           <ScreenLayout.ButtonContent position="right">
-            <TwIconButton
+            <IconButton
               aria-label={t('contextButtonLabel')}
               icon={<MdMoreHoriz aria-hidden className="text-white" />}
               onPress={handleContextPress}
@@ -124,7 +124,7 @@ const AccountTransactionsScreen = ({ navigation, route }: TWalletsStackScreenPro
       <ScreenLayout.ViewContent className="pb-0">
         <View className="mb-2 flex w-full flex-row items-center justify-between px-1">
           <View className="flex flex-row items-center gap-x-2">
-            <TwBlockchainIcon blockchain={blockchain} className="size-4" />
+            <BlockchainIcon blockchain={blockchain} className="size-4" />
 
             <Text className="font-sans-regular text-base uppercase text-white">{tCommonBlockchain(blockchain)}</Text>
           </View>

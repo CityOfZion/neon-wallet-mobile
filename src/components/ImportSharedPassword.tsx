@@ -9,7 +9,7 @@ import { useActions } from '@/hooks/useActions'
 
 import TbCheck from '@/assets/images/tb-check.svg'
 
-import { TwInput } from './TwInput'
+import { Input } from './Input'
 
 type TProps = {
   inputLabel: string
@@ -47,7 +47,7 @@ export const ImportSharedPassword = ({ inputLabel, inputPlaceholder, error, onSu
 
   return (
     <View className="py-2">
-      <TwInput
+      <Input
         label={inputLabel}
         placeholder={inputPlaceholder}
         secureTextEntry

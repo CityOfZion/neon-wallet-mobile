@@ -5,7 +5,7 @@ import { Text, View } from 'react-native'
 
 import { AccountTransactionsTransactionCard } from '@/components/AccountTransactionsTransactionCard'
 import { AccountTransactionsTransactionItemNft } from '@/components/AccountTransactionsTransactionItemNft'
-import { TwTabs } from '@/components/TwTabs'
+import { Tabs } from '@/components/Tabs'
 
 import { DateHelper } from '@/helpers/DateHelper'
 
@@ -74,28 +74,28 @@ export const AccountTransactionsUtxoDetailsModal = ({
         </AccountTransactionsTransactionCard>
 
         {(hasInputs || hasOutputs) && (
-          <TwTabs.Root className="mb-10" value={tab} onValueChange={newTab => setTab(newTab as TTab)}>
-            <TwTabs.List>
-              <TwTabs.Trigger value="from" label={t('fromLabel')} disabled={!hasInputs} />
-              <TwTabs.Trigger value="to" label={t('toLabel')} disabled={!hasOutputs} />
-            </TwTabs.List>
+          <Tabs.Root className="mb-10" value={tab} onValueChange={newTab => setTab(newTab as TTab)}>
+            <Tabs.List>
+              <Tabs.Trigger value="from" label={t('fromLabel')} disabled={!hasInputs} />
+              <Tabs.Trigger value="to" label={t('toLabel')} disabled={!hasOutputs} />
+            </Tabs.List>
 
-            <TwTabs.Content value="from">
+            <Tabs.Content value="from">
               <AccountTransactionsUtxoDetailsList
                 title={t(inputsLength === 1 ? 'inputTitle' : 'inputsTitle', { value: inputsLength })}
                 blockchain={blockchain}
                 inputsOutputs={inputs}
               />
-            </TwTabs.Content>
+            </Tabs.Content>
 
-            <TwTabs.Content value="to">
+            <Tabs.Content value="to">
               <AccountTransactionsUtxoDetailsList
                 title={t(outputsLength === 1 ? 'outputTitle' : 'outputsTitle', { value: outputsLength })}
                 blockchain={blockchain}
                 inputsOutputs={outputs}
               />
-            </TwTabs.Content>
-          </TwTabs.Root>
+            </Tabs.Content>
+          </Tabs.Root>
         )}
       </ModalLayout.ScrollContent>
     </ModalLayout.Root>

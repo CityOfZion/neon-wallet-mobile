@@ -19,9 +19,9 @@ import TbCopy from '@/assets/images/tb-copy.svg'
 import TbBinocularsFilled from '@/assets/images/tb-filled-binoculars.svg'
 import TbQrcode from '@/assets/images/tb-qrcode.svg'
 
+import { BlockchainIcon } from '../BlockchainIcon'
+import { IconButton } from '../IconButton'
 import { Skeleton } from '../Skeleton'
-import { TwBlockchainIcon } from '../TwBlockchainIcon'
-import { TwIconButton } from '../TwIconButton'
 import type { TAccountCardNoContentProps } from './AccountCardNoContent'
 import { ACCOUNT_CARD_HEIGHT, ACCOUNT_CARD_WIDTH, AccountCardNoContent } from './AccountCardNoContent'
 
@@ -101,7 +101,7 @@ const AccountCardComponent = ({
 
       <View className="size-full px-3.5 py-6">
         <View className="flex-row items-center gap-5">
-          <TwBlockchainIcon className="size-6 text-white" blockchain={account.blockchain} />
+          <BlockchainIcon className="size-6 text-white" blockchain={account.blockchain} />
 
           <Text
             className={StyleHelper.mergeStyles('flex-shrink flex-grow font-sans-semibold text-2xl text-white', {
@@ -131,7 +131,7 @@ const AccountCardComponent = ({
           ) : (
             <Fragment>
               {!hideQRCode && (
-                <TwIconButton
+                <IconButton
                   className="p-0"
                   aria-label={t('showQrCodeButtonLabel')}
                   icon={<TbQrcode aria-hidden className="size-7 text-white" />}
@@ -196,7 +196,7 @@ const AccountCardComponent = ({
                 </Text>
 
                 {!hideCopy && (
-                  <TwIconButton
+                  <IconButton
                     className="p-0"
                     aria-label={tCommon('general.copy')}
                     icon={<TbCopy aria-hidden className="text-white" />}

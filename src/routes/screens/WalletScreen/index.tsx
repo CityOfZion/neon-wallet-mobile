@@ -7,10 +7,10 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 
 import { getAccountCardDimensions } from '@/components/AccountCard/AccountCardNoContent'
 import { AccountCardStackList } from '@/components/AccountCardStackList'
+import { IconButton } from '@/components/IconButton'
 import { Loader } from '@/components/Loader'
 import { PressableScale } from '@/components/PressableScale'
 import { RefreshControl } from '@/components/RefreshControl'
-import { TwIconButton } from '@/components/TwIconButton'
 
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 import { ToastHelper } from '@/helpers/ToastHelper'
@@ -103,7 +103,7 @@ export const WalletScreen = ({ navigation, route }: TWalletsStackScreenProps<'Wa
         <ScreenLayout.BackButton />
         <ScreenLayout.Title>{wallet.name}</ScreenLayout.Title>
         <ScreenLayout.ButtonContent position="right">
-          <TwIconButton
+          <IconButton
             aria-label={t('moreButtonLabel')}
             icon={<MdMoreHoriz aria-hidden className="text-white" />}
             size="md"

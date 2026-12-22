@@ -2,9 +2,9 @@ import React, { Fragment } from 'react'
 
 import { Text, View } from 'react-native'
 
+import { Accordion } from '@/components/Accordion'
+import { Separator } from '@/components/Separator'
 import { Skeleton } from '@/components/Skeleton'
-import { TwAccordion } from '@/components/TwAccordion'
-import { TwSeparator } from '@/components/TwSeparator'
 
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
 
@@ -28,8 +28,8 @@ export const WalletAccordionItem = ({ wallet, accounts, defaultOpened }: TProps)
   const { currency } = useCurrencySelector()
 
   return (
-    <TwAccordion.Root defaultValue={defaultOpened}>
-      <TwAccordion.Trigger
+    <Accordion.Root defaultValue={defaultOpened}>
+      <Accordion.Trigger
         leftElement={<WalletBlueIcon aria-hidden className="size-7" />}
         label={
           <Fragment>
@@ -51,17 +51,17 @@ export const WalletAccordionItem = ({ wallet, accounts, defaultOpened }: TProps)
           </Fragment>
         }
       />
-      <TwAccordion.Content>
+      <Accordion.Content>
         <View className="mx-3 mb-2 mt-1 flex flex-col">
           {accounts.map((account, index) => (
             <Fragment key={account.id}>
               <AccountAccordionItem account={account} />
 
-              {index !== accounts.length - 1 && <TwSeparator />}
+              {index !== accounts.length - 1 && <Separator />}
             </Fragment>
           ))}
         </View>
-      </TwAccordion.Content>
-    </TwAccordion.Root>
+      </Accordion.Content>
+    </Accordion.Root>
   )
 }

@@ -5,7 +5,7 @@ import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwIconButton } from '@/components/TwIconButton'
+import { IconButton } from '@/components/IconButton'
 
 import { AccountHelper } from '@/helpers/AccountHelper'
 import { ClipboardHelper } from '@/helpers/ClipboardHelper'
@@ -48,7 +48,7 @@ export const AccountTransactionsUtxoDetailsListItem = ({ blockchain, inputOutput
         </Text>
 
         {!!inputOutput.address && (
-          <TwIconButton
+          <IconButton
             aria-label={t('copy')}
             className="mt-0.5 p-0"
             size="xs"

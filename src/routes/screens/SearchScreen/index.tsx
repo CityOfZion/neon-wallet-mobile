@@ -11,10 +11,10 @@ import { match } from 'ts-pattern'
 import winkWebModel from 'wink-eng-lite-web-model'
 import WinkNLP from 'wink-nlp'
 
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
 import { ScreenLoader } from '@/components/ScreenLoader'
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Separator } from '@/components/Separator'
 
 import { AppError } from '@/helpers/ErrorHelper'
 import { LoggerHelper } from '@/helpers/LoggerHelper'
@@ -57,7 +57,7 @@ const nlp = WinkNLP(winkWebModel)
 
 const renderItem: ListRenderItem<TSearchAction> = ({ item }) => {
   return (
-    <TwButton
+    <Button
       variant="text"
       onPress={item.onPress}
       label={item.label}
@@ -206,7 +206,7 @@ export const SearchScreen = ({ navigation }: TSearchStackScreenProps<'SearchScre
         <ScreenLayout.Button position="right" label={t('resetButtonLabel')} onPress={reset} />
       </ScreenLayout.Header>
       <ScreenLayout.ViewContent>
-        <TwInput
+        <Input
           aria-label={t('inputLabel')}
           containerProps={{ className: 'w-full' }}
           placeholder={t('inputPlaceholder')}
@@ -237,7 +237,7 @@ export const SearchScreen = ({ navigation }: TSearchStackScreenProps<'SearchScre
               ListHeaderComponent={
                 <Fragment>
                   <Text className="mb-4 mt-8 font-sans-regular text-lg text-white">{t('resultDescription')}</Text>
-                  <TwSeparator containerClassName="mb-5" />
+                  <Separator containerClassName="mb-5" />
                 </Fragment>
               }
               keyExtractor={(_, index) => `search-action-${index}`}

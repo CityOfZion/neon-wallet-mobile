@@ -5,7 +5,7 @@ import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
+import { BlockchainIcon } from '@/components/BlockchainIcon'
 
 type TProps = {
   symbol: string
@@ -23,7 +23,7 @@ export const SwapDetailsTokenItem = ({ symbol, amount, blockchain, decimals = 0 
     <View className="flex-row items-center justify-between gap-2">
       <View className="flex-row items-center gap-2">
         {blockchain && (
-          <TwBlockchainIcon blockchain={blockchain} className="size-4 text-gray-300 min-size-4 max-size-4" />
+          <BlockchainIcon blockchain={blockchain} className="size-4 text-gray-300 min-size-4 max-size-4" />
         )}
 
         <Text className="font-sans-regular text-lg uppercase text-white">

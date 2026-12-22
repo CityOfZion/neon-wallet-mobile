@@ -8,7 +8,7 @@ import { View } from 'react-native'
 import { ActionAddressButton } from '@/components/ActionAddressButton'
 import { ActionStep } from '@/components/ActionStep'
 import { ActionTokenButton } from '@/components/ActionTokenButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Separator } from '@/components/Separator'
 
 import { StringHelper } from '@/helpers/StringHelper'
 
@@ -54,7 +54,7 @@ export const SwapScreenAssetsCard = ({ swapOrchestrator, state, accountToUse, is
         leftElement={<TbDiamond aria-hidden className="text-blue" />}
       />
 
-      <TwSeparator />
+      <Separator />
 
       <ActionStep
         title={t('tokenToUseTitle')}
@@ -78,7 +78,7 @@ export const SwapScreenAssetsCard = ({ swapOrchestrator, state, accountToUse, is
         />
       </ActionStep>
 
-      <TwSeparator />
+      <Separator />
 
       <ActionStep
         title={t('tokenToReceiveTitle')}
@@ -100,7 +100,7 @@ export const SwapScreenAssetsCard = ({ swapOrchestrator, state, accountToUse, is
         />
       </ActionStep>
 
-      <TwSeparator />
+      <Separator />
 
       <ActionStep
         title={t('addressToReceiveTitle')}

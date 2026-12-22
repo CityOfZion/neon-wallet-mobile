@@ -5,6 +5,9 @@
     "balance": "Guthaben",
     "showQrCodeButtonLabel": "QR-Code anzeigen"
   },
+  "accountList": {
+    "emptyList": "Keine Kontos gefunden"
+  },
   "accountSelectionAccordion": {
     "deselectAllButtonLabel": "Alle abwählen",
     "notFoundLabel": "Keine Kontos gefunden oder bereits vorhanden. Bitte überprüfen Sie Ihre Eingabe und versuchen Sie es später erneut.",
@@ -44,6 +47,22 @@
     "deselectAllButtonLabel": "Alle abwählen",
     "selectAllButtonLabel": "Alle auswählen",
     "xExisting": "{{amount}} vorhanden"
+  },
+  "contactList": {
+    "emptyList": "Keine Kontakte gefunden",
+    "searchInputPlaceholder": "Kontaktnamen eingeben…"
+  },
+  "dappDetailsCard": {
+    "chainDetailsLabel": "Kette",
+    "connectionDetailsHeaderLabel": "Verbindungsdetails",
+    "methodsDetailsLabel": "Methoden"
+  },
+  "input": {
+    "labels": {
+      "clearButton": "Eingabe löschen",
+      "hideButton": "Eingabe verbergen",
+      "showButton": "Eingabe anzeigen"
+    }
   },
   "modalLayout": {
     "labels": {
@@ -122,24 +141,5 @@
     "optionalLabel": "*Optional",
     "placeholder": "Memo eingeben…",
     "title": "Memo"
-  },
-  "twAccountList": {
-    "emptyList": "Keine Kontos gefunden"
-  },
-  "twContactList": {
-    "emptyList": "Keine Kontakte gefunden",
-    "searchInputPlaceholder": "Kontaktnamen eingeben…"
-  },
-  "twDappDetailsCard": {
-    "chainDetailsLabel": "Kette",
-    "connectionDetailsHeaderLabel": "Verbindungsdetails",
-    "methodsDetailsLabel": "Methoden"
-  },
-  "twInput": {
-    "labels": {
-      "clearButton": "Eingabe löschen",
-      "hideButton": "Eingabe verbergen",
-      "showButton": "Eingabe anzeigen"
-    }
   }
 }

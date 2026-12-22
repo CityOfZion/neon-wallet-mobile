@@ -7,8 +7,8 @@ import { FlatList, Text, View } from 'react-native'
 import type { Device as BleDevice } from 'react-native-ble-plx'
 
 import { Loader } from '@/components/Loader'
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { AppError } from '@/helpers/ErrorHelper'
 import { HardwareWalletHelper } from '@/helpers/HardwareWalletHelper'
@@ -29,7 +29,7 @@ type TItem = {
 }
 
 const renderItem: ListRenderItem<TItem> = ({ item }) => {
-  return <TwMenuButton label={item.device.name || ''} onPress={item.onPress} isLoading={item.isLoading} />
+  return <MenuButton label={item.device.name || ''} onPress={item.onPress} isLoading={item.isLoading} />
 }
 
 export const ConnectHardwareBluetoothModalList = ({
@@ -95,7 +95,7 @@ export const ConnectHardwareBluetoothModalList = ({
         className="flex-shrink flex-grow"
         data={items}
         renderItem={renderItem}
-        ItemSeparatorComponent={TwSeparator}
+        ItemSeparatorComponent={Separator}
         ListFooterComponent={<Loader className="size-10" />}
         showsVerticalScrollIndicator={false}
       />

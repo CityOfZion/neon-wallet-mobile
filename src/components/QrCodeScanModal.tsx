@@ -9,7 +9,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import MdClose from '@/assets/images/md-close.svg'
 import TbCameraOff from '@/assets/images/tb-camera-off.svg'
 
-import { TwIconButton } from './TwIconButton'
+import { IconButton } from './IconButton'
 
 import type { TQrCodeScanModalShowOptions, TQrCodeScanModalThis } from '@/types/components'
 
@@ -124,7 +124,7 @@ const QrCodeScanModal = () => {
           <Fragment>
             <CameraView className="absolute left-0 top-0 size-full" onBarcodeScanned={handleBarCodeScanned} mute />
 
-            <TwIconButton
+            <IconButton
               className="top-safe absolute left-[calc(env(safe-area-inset-left)+10px)]"
               icon={<MdClose className="text-white" aria-hidden />}
               onPress={hide}

@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { Linking, Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Button } from '@/components/Button'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import MdClose from '@/assets/images/md-close.svg'
 import MdLaunch from '@/assets/images/md-launch.svg'
@@ -31,7 +31,7 @@ export const ConnectHardwareBluetoothModalPermission = ({
       <Text className="text-center font-sans-regular text-lg text-gray-100">{t('description')}</Text>
 
       <View className="mt-6 w-full">
-        <TwMenuButton
+        <MenuButton
           label={t('bluetoothLabel')}
           leftElement={<TbBluetooth aria-hidden />}
           rightElement={
@@ -43,9 +43,9 @@ export const ConnectHardwareBluetoothModalPermission = ({
           }
         />
 
-        <TwSeparator />
+        <Separator />
 
-        <TwMenuButton
+        <MenuButton
           label={t('locationLabel')}
           leftElement={<TbMapPin aria-hidden />}
           rightElement={
@@ -58,7 +58,7 @@ export const ConnectHardwareBluetoothModalPermission = ({
         />
       </View>
 
-      <TwButton
+      <Button
         className="mt-auto"
         variant="contained-light"
         label={t('openSettingsButtonLabel')}

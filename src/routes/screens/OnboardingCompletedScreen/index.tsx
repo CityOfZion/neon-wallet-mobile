@@ -3,7 +3,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { useWalletsSelector } from '@/hooks/useWalletSelector'
 
@@ -64,7 +64,7 @@ export const OnboardingCompletedScreen = ({
           {isImport ? t('subtitleImport') : t('subtitleNew')}
         </Text>
 
-        <TwButton
+        <Button
           label={isImport ? t('viewWalletButtonLabel') : t('backupMnemonicButtonLabel')}
           className="mt-auto w-full"
           onPress={handlePressViewWallet}

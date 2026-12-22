@@ -10,8 +10,8 @@ import { ActionCard } from '@/components/ActionCard'
 import { ActionInput } from '@/components/ActionInput'
 import { ActionStep } from '@/components/ActionStep'
 import { ActionTokenButton } from '@/components/ActionTokenButton'
-import { TwButton } from '@/components/TwButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Button } from '@/components/Button'
+import { Separator } from '@/components/Separator'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
@@ -124,7 +124,7 @@ export const SendRecipient = ({
         leftElement={<TbStepInto aria-hidden className="text-blue" />}
       >
         {removable && (
-          <TwButton
+          <Button
             label={t('removeRecipientButtonLabel')}
             variant="text-slim"
             colorSchema="pink"
@@ -135,7 +135,7 @@ export const SendRecipient = ({
         )}
       </ActionStep>
 
-      <TwSeparator />
+      <Separator />
 
       <ActionStep
         title={t('tokenToSendLabel')}
@@ -160,7 +160,7 @@ export const SendRecipient = ({
         />
       </ActionStep>
 
-      <TwSeparator />
+      <Separator />
 
       <ActionStep
         title={t('receivingAddressLabel')}
@@ -184,7 +184,7 @@ export const SendRecipient = ({
         />
       </ActionStep>
 
-      <TwSeparator />
+      <Separator />
 
       <ActionStep
         title={t('amountLabel')}

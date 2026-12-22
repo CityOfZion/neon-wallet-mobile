@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
 import { BlockchainList } from '@/components/BlockchainList'
+import { Button } from '@/components/Button'
 import { ScreenLoader } from '@/components/ScreenLoader'
-import { TwButton } from '@/components/TwButton'
 
 import { AppError } from '@/helpers/ErrorHelper'
 import { ToastHelper } from '@/helpers/ToastHelper'
@@ -84,7 +84,7 @@ export const CreateAccountBlockchainSelectionModal = ({
               />
             </View>
 
-            <TwButton
+            <Button
               className="mb-2 mt-6"
               variant="contained-light"
               label={tCommon('general.add')}

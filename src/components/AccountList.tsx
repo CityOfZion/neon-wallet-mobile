@@ -9,8 +9,8 @@ import { StyleHelper } from '@/helpers/StyleHelper'
 
 import { useAccountsWithWalletSelector } from '@/hooks/useAccountSelector'
 
-import { TwBlockchainIcon } from './TwBlockchainIcon'
-import { TwSeparator } from './TwSeparator'
+import { BlockchainIcon } from './BlockchainIcon'
+import { Separator } from './Separator'
 
 import type { TAccount, TAccountWithWallet, TWallet } from '@/types/store'
 
@@ -39,7 +39,7 @@ const renderItem: ListRenderItem<TItem> = ({ item }) => {
       )}
     >
       <View className="flex-shrink flex-grow flex-row items-center gap-3">
-        <TwBlockchainIcon blockchain={item.blockchain} className="mt-0.5 size-3.5 text-gray-300" />
+        <BlockchainIcon blockchain={item.blockchain} className="mt-0.5 size-3.5 text-gray-300" />
 
         <Text className="flex-shrink font-sans-medium text-lg text-white" numberOfLines={1} ellipsizeMode="middle">
           {item.address}
@@ -63,9 +63,9 @@ const renderItem: ListRenderItem<TItem> = ({ item }) => {
   )
 }
 
-export const TwAccountList = ({ onPress, selectedAccount, blockchains, accountsWithWallet, ...props }: TProps) => {
+export const AccountList = ({ onPress, selectedAccount, blockchains, accountsWithWallet, ...props }: TProps) => {
   const { accountsWithWallet: internalAccountsWithWallet } = useAccountsWithWalletSelector()
-  const { t } = useTranslation('components', { keyPrefix: 'twAccountList' })
+  const { t } = useTranslation('components', { keyPrefix: 'accountList' })
 
   const items = useMemo(() => {
     const accountsWithWalletsToFilter = accountsWithWallet || internalAccountsWithWallet
@@ -99,7 +99,7 @@ export const TwAccountList = ({ onPress, selectedAccount, blockchains, accountsW
       ListEmptyComponent={
         <Text className="mt-5 text-center font-sans-medium text-lg text-gray-300">{t('emptyList')}</Text>
       }
-      ItemSeparatorComponent={TwSeparator}
+      ItemSeparatorComponent={Separator}
       {...props}
     />
   )

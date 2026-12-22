@@ -7,13 +7,13 @@ import { useTranslation } from 'react-i18next'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { match, P } from 'ts-pattern'
 
+import { Accordion } from '@/components/Accordion'
+import { BlockchainIcon } from '@/components/BlockchainIcon'
+import { Button } from '@/components/Button'
+import { IconButton } from '@/components/IconButton'
 import { Loader } from '@/components/Loader'
-import { TwAccordion } from '@/components/TwAccordion'
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
-import { TwButton } from '@/components/TwButton'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwSeparator } from '@/components/TwSeparator'
-import { TwStepper } from '@/components/TwStepper'
+import { Separator } from '@/components/Separator'
+import { Stepper } from '@/components/Stepper'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { ClipboardHelper } from '@/helpers/ClipboardHelper'
@@ -149,7 +149,7 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
           <Text className="font-sans-regular text-lg text-white">{t('details')}</Text>
         </View>
 
-        <TwSeparator />
+        <Separator />
 
         {isProcessingStatus && (
           <Text className="my-1 text-center font-sans-bold uppercase text-orange">{t('processingInfo')}</Text>
@@ -157,7 +157,7 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
 
         <HeaderTitle title={t('titles.status')} />
 
-        <TwStepper
+        <Stepper
           className="my-4 px-4"
           theme="neon"
           currentState={isBadStatus ? 'error' : 'success'}
@@ -165,21 +165,21 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
           steps={t('steps', { returnObjects: true })}
         />
 
-        <TwAccordion.Root defaultValue>
-          <TwAccordion.Trigger
+        <Accordion.Root defaultValue>
+          <Accordion.Trigger
             label={t('titles.routing')}
             className="bg-gray-100 px-2 py-1"
             iconClassName="text-asphalt"
           />
 
-          <TwAccordion.Content>
+          <Accordion.Content>
             <View className="my-1 gap-2">
               <SmallContent title={t('transactionFrom')}>
                 <View className="flex-row items-center gap-2">
                   {txIdFrom ? (
                     <Fragment>
                       {tokenFrom.blockchain && (
-                        <TwBlockchainIcon
+                        <BlockchainIcon
                           blockchain={tokenFrom.blockchain}
                           className="size-4 text-gray-300 min-size-4 max-size-4"
                         />
@@ -198,7 +198,7 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
                           {txIdFrom}
                         </Text>
                       )}
-                      <TwIconButton
+                      <IconButton
                         onPress={() => ClipboardHelper.write(txIdFrom)}
                         aria-label={tCommon('general.copy')}
                         icon={<TbCopy aria-hidden className="text-neon" />}
@@ -217,14 +217,14 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
                 </View>
               </SmallContent>
 
-              <TwSeparator />
+              <Separator />
 
               <SmallContent title={t('transactionTo')}>
                 {match({ txIdTo, isProcessingStatus, isBadStatus })
                   .with({ txIdTo: P.string.minLength(1) }, ({ txIdTo }) => (
                     <View className="flex-row items-center gap-2">
                       {tokenTo.blockchain && (
-                        <TwBlockchainIcon
+                        <BlockchainIcon
                           blockchain={tokenTo.blockchain}
                           className="size-4 text-gray-300 min-size-4 max-size-4"
                         />
@@ -243,7 +243,7 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
                           {txIdTo}
                         </Text>
                       )}
-                      <TwIconButton
+                      <IconButton
                         onPress={() => ClipboardHelper.write(txIdTo)}
                         aria-label={tCommon('general.copy')}
                         icon={<TbCopy aria-hidden className="text-neon" />}
@@ -272,7 +272,7 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
 
               {fee && (
                 <Fragment>
-                  <TwSeparator />
+                  <Separator />
 
                   <SmallContent title={t('transactionFee')}>
                     <SwapDetailsTokenItem
@@ -285,8 +285,8 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
                 </Fragment>
               )}
             </View>
-          </TwAccordion.Content>
-        </TwAccordion.Root>
+          </Accordion.Content>
+        </Accordion.Root>
       </View>
 
       {!isBadStatus && (
@@ -302,7 +302,7 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
             />
           </SmallContent>
 
-          <TwSeparator />
+          <Separator />
 
           <SmallContent title={t('sendingAddress')}>
             {tokenFrom.addressTemplateUrl ? (
@@ -332,7 +332,7 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
             />
           </SmallContent>
 
-          <TwSeparator />
+          <Separator />
 
           <SmallContent title={t('receivingAddress')}>
             {tokenTo.addressTemplateUrl ? (
@@ -364,7 +364,7 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
 
           {extraIdTo && (
             <Fragment>
-              <TwSeparator />
+              <Separator />
 
               <SmallContent title={t('extraIdToReceive')}>
                 <Text className="font-sans-regular text-white">{extraIdTo}</Text>
@@ -374,7 +374,7 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
         </View>
       )}
 
-      <TwButton
+      <Button
         label={t('log')}
         variant="text"
         className="mt-4"
@@ -382,7 +382,7 @@ const SwapDetailsModalContent = ({ orderId, swapResult }: TContentProps) => {
         onPress={handleGoToSwapLog}
       />
 
-      <TwButton
+      <Button
         label={t('help')}
         variant="contained-light"
         className="mt-4"

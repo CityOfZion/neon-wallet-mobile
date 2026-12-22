@@ -7,13 +7,13 @@ import { StyleHelper } from '@/helpers/StyleHelper'
 
 import MdChevronRight from '@/assets/images/md-chevron-right.svg'
 
+import type { TButtonProps } from './Button'
+import { Button } from './Button'
 import { Loader } from './Loader'
-import type { TTwButtonProps } from './TwButton'
-import { TwButton } from './TwButton'
 
 type TVariant = 'text' | 'contained'
 
-export type TTwMenuButtonProps = Omit<TTwButtonProps, 'variant' | 'iconsOnEdge'> & {
+export type TMenuButtonProps = Omit<TButtonProps, 'variant' | 'iconsOnEdge'> & {
   subtitle?: React.ReactNode
   description?: string
   subtitleClassName?: string
@@ -21,7 +21,7 @@ export type TTwMenuButtonProps = Omit<TTwButtonProps, 'variant' | 'iconsOnEdge'>
   variant?: TVariant
 }
 
-export const TwMenuButton = ({
+export const MenuButton = ({
   label,
   subtitle,
   description,
@@ -34,9 +34,9 @@ export const TwMenuButton = ({
   variant = 'text',
   leftElementContainerClassName,
   ...props
-}: TTwMenuButtonProps) => {
+}: TMenuButtonProps) => {
   return (
-    <TwButton
+    <Button
       variant="text"
       iconsOnEdge
       contentProps={{

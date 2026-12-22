@@ -10,10 +10,10 @@ import { StyleHelper } from '@/helpers/StyleHelper'
 
 import MdChevronRight from '@/assets/images/md-chevron-right.svg'
 
-import type { TTwButtonProps } from './TwButton'
-import { TwButton } from './TwButton'
+import type { TButtonProps } from './Button'
+import { Button } from './Button'
 
-type TProps = TTwButtonProps & {
+type TProps = TButtonProps & {
   subtitle?: string | JSX.Element
   description?: string
   subtitleClassName?: string
@@ -23,7 +23,7 @@ type TProps = TTwButtonProps & {
   onOpenChange?: (open: boolean) => void
 }
 
-export const TwAccordionMenuButton = ({
+export const AccordionMenuButton = ({
   label,
   subtitle,
   description,
@@ -62,7 +62,7 @@ export const TwAccordionMenuButton = ({
 
   return (
     <View className="w-full">
-      <TwButton
+      <Button
         variant="text"
         iconsOnEdge
         contentProps={{

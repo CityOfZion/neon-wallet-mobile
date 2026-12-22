@@ -7,8 +7,8 @@ import resolveConfig from 'tailwindcss/resolveConfig'
 
 import { ActionAddressButton } from '@/components/ActionAddressButton'
 import { ActionStep } from '@/components/ActionStep'
-import { TwButton } from '@/components/TwButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Button } from '@/components/Button'
+import { Separator } from '@/components/Separator'
 
 import { DateHelper } from '@/helpers/DateHelper'
 import { ToastHelper } from '@/helpers/ToastHelper'
@@ -83,7 +83,7 @@ export const ReceiveScreen = ({ navigation, route }: TWalletsStackScreenProps<'R
             />
           </ActionStep>
 
-          <TwSeparator />
+          <Separator />
 
           <ActionStep
             title={t('qrCodeStepTitle')}
@@ -123,7 +123,7 @@ export const ReceiveScreen = ({ navigation, route }: TWalletsStackScreenProps<'R
         </View>
 
         <View className="mt-auto py-4">
-          <TwButton
+          <Button
             variant="contained-light"
             label={t('downloadButtonLabel')}
             leftElement={<TbQrCode aria-hidden />}

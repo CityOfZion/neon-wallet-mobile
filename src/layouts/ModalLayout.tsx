@@ -21,8 +21,8 @@ import Animated, {
 } from 'react-native-reanimated'
 import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets'
 
-import { type TTwButtonProps, TwButton } from '@/components/TwButton'
-import { type TTwIconButtonProps, TwIconButton } from '@/components/TwIconButton'
+import { Button, type TButtonProps } from '@/components/Button'
+import { IconButton, type TIconButtonProps } from '@/components/IconButton'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
@@ -276,10 +276,10 @@ const ButtonContent = ({ className, children, position, ...props }: TButtonConte
   )
 }
 
-type TButtonProps = TTwButtonProps & { position: TButtonPosition }
-const Button = ({ contentProps, labelProps, position, className, ...props }: TButtonProps) => {
+type TLayoutButtonProps = TButtonProps & { position: TButtonPosition }
+const LayoutButton = ({ contentProps, labelProps, position, className, ...props }: TLayoutButtonProps) => {
   return (
-    <TwButton
+    <Button
       className={StyleHelper.mergeStyles(
         'absolute',
         { 'right-0': position === 'right', 'left-0': position === 'left' },
@@ -293,7 +293,7 @@ const Button = ({ contentProps, labelProps, position, className, ...props }: TBu
   )
 }
 
-const CloseButton = ({ className, onPress, ...props }: Omit<TTwIconButtonProps, 'icon'>) => {
+const CloseButton = ({ className, onPress, ...props }: Omit<TIconButtonProps, 'icon'>) => {
   const navigation = useNavigation()
   const { t } = useTranslation('components', { keyPrefix: 'modalLayout' })
 
@@ -307,7 +307,7 @@ const CloseButton = ({ className, onPress, ...props }: Omit<TTwIconButtonProps, 
   })
 
   return (
-    <TwIconButton
+    <IconButton
       accessibilityRole="button"
       className={StyleHelper.mergeStyles('absolute right-0', className)}
       icon={<MdClose className="text-white" aria-hidden />}
@@ -375,7 +375,7 @@ export const ModalLayout = {
   ScrollContent,
   ViewContent,
   ButtonContent,
-  Button,
+  Button: LayoutButton,
   CloseButton,
   Title,
   KeyboardAvoidingContent,

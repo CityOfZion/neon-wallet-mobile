@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { FlatList, type ListRenderItem } from 'react-native'
 
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
 
@@ -23,7 +23,7 @@ type TItem = {
 
 const renderItem: ListRenderItem<TItem> = ({ item }) => {
   return (
-    <TwMenuButton
+    <MenuButton
       label={item.title}
       rightElement={item.isSelected ? <TbCheck aria-hidden className="size-6 text-neon" /> : undefined}
       onPress={item.onPress}
@@ -51,7 +51,7 @@ export const CurrencySelectionModal = () => {
         <ModalLayout.CloseButton />
       </ModalLayout.Header>
       <ModalLayout.ScrollContent>
-        <FlatList data={data} scrollEnabled={false} ItemSeparatorComponent={TwSeparator} renderItem={renderItem} />
+        <FlatList data={data} scrollEnabled={false} ItemSeparatorComponent={Separator} renderItem={renderItem} />
       </ModalLayout.ScrollContent>
     </ModalLayout.Root>
   )

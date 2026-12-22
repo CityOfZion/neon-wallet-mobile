@@ -1,7 +1,7 @@
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Button } from '@/components/Button'
+import { Separator } from '@/components/Separator'
 
 import { ElementHelper } from '@/helpers/ElementHelper'
 import { StyleHelper } from '@/helpers/StyleHelper'
@@ -42,9 +42,9 @@ export const SuccessModal = ({ route }: TRootStackScreenProps<'SuccessModal'>) =
 
         {buttonLabel && (
           <View className="w-full gap-7">
-            <TwSeparator />
+            <Separator />
 
-            <TwButton label={buttonLabel} className="mb-4 w-full" variant="contained-light" onPress={handleClose} />
+            <Button label={buttonLabel} className="mb-4 w-full" variant="contained-light" onPress={handleClose} />
           </View>
         )}
       </ModalLayout.ScrollContent>

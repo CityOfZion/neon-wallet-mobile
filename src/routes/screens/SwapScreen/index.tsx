@@ -9,11 +9,11 @@ import { View } from 'react-native'
 import { match } from 'ts-pattern'
 
 import { ActionFeeStep } from '@/components/ActionFeeStep'
-import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
-import { TwBanner } from '@/components/TwBanner'
-import { TwButton } from '@/components/TwButton'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwStepSeparator } from '@/components/TwStepSeparator'
+import { AlertErrorBanner } from '@/components/AlertErrorBanner'
+import { Banner } from '@/components/Banner'
+import { Button } from '@/components/Button'
+import { IconButton } from '@/components/IconButton'
+import { StepSeparator } from '@/components/StepSeparator'
 
 import { AccountHelper } from '@/helpers/AccountHelper'
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
@@ -178,7 +178,7 @@ export const SwapScreen = ({ navigation, route }: TWalletsStackScreenProps<'Swap
         <ScreenLayout.BackButton />
         <ScreenLayout.Title>{t('title')}</ScreenLayout.Title>
         <ScreenLayout.ButtonContent position="right">
-          <TwIconButton
+          <IconButton
             aria-label={t('viewExplanationButtonLabel')}
             icon={<MdInfoOutline aria-hidden className="text-neon" />}
             size="md"
@@ -189,7 +189,7 @@ export const SwapScreen = ({ navigation, route }: TWalletsStackScreenProps<'Swap
 
       <ScreenLayout.KeyboardAvoidingContent className="pt-0">
         {!isSwapAvailable && (
-          <TwBanner
+          <Banner
             type="warning"
             className="mb-3"
             textClassName="text-sm leading-5 py-3 px-4"
@@ -198,7 +198,7 @@ export const SwapScreen = ({ navigation, route }: TWalletsStackScreenProps<'Swap
         )}
 
         <View className="h-10 flex-row justify-end">
-          <TwButton variant="text-slim" label={t('restartButtonLabel')} disabled={isSwapping} onPress={handleRestart} />
+          <Button variant="text-slim" label={t('restartButtonLabel')} disabled={isSwapping} onPress={handleRestart} />
         </View>
 
         <SwapScreenSourceCard
@@ -210,7 +210,7 @@ export const SwapScreen = ({ navigation, route }: TWalletsStackScreenProps<'Swap
           disabled={isSwapping || supportedBlockchains.length === 0}
         />
 
-        <TwStepSeparator />
+        <StepSeparator />
 
         <SwapScreenAssetsCard
           swapOrchestrator={swapOrchestrator}
@@ -220,7 +220,7 @@ export const SwapScreen = ({ navigation, route }: TWalletsStackScreenProps<'Swap
           disabled={isSwapping}
         />
 
-        <TwStepSeparator />
+        <StepSeparator />
 
         <SwapScreenAmountsCard
           swapOrchestrator={swapOrchestrator}
@@ -244,7 +244,7 @@ export const SwapScreen = ({ navigation, route }: TWalletsStackScreenProps<'Swap
         )}
 
         {!!tokenToUse && isNonNativeStellarToken(tokenToUse) && (
-          <TwBanner
+          <Banner
             type="warning"
             className="mt-3"
             textClassName="text-sm leading-5 py-3 px-4"
@@ -253,7 +253,7 @@ export const SwapScreen = ({ navigation, route }: TWalletsStackScreenProps<'Swap
         )}
 
         {!!tokenToReceive && isNonNativeStellarToken(tokenToReceive) && (
-          <TwBanner
+          <Banner
             type="warning"
             className="mt-3"
             textClassName="text-sm leading-5 py-3 px-4"
@@ -261,9 +261,9 @@ export const SwapScreen = ({ navigation, route }: TWalletsStackScreenProps<'Swap
           />
         )}
 
-        {errorMessage && <TwAlertErrorBanner className="mt-3" message={errorMessage} />}
+        {errorMessage && <AlertErrorBanner className="mt-3" message={errorMessage} />}
 
-        <TwButton
+        <Button
           className="mx-4 mb-12 mt-8"
           variant="contained-light"
           label={t('buttonSubmitLabel')}

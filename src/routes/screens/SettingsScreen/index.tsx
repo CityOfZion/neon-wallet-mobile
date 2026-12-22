@@ -3,9 +3,9 @@ import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
-import { TwTabs } from '@/components/TwTabs'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
+import { Tabs } from '@/components/Tabs'
 
 import { useCurrencySelector, useLanguageSelector, useSecuritySelector } from '@/hooks/useSettingsSelector'
 
@@ -38,40 +38,40 @@ export const SettingsScreen = ({ navigation, route }: TMoreStackScreenProps<'Set
         <ScreenLayout.Title>{t('title')}</ScreenLayout.Title>
       </ScreenLayout.Header>
       <ScreenLayout.ScrollContent>
-        <TwTabs.Root value={selectedTab} onValueChange={value => setSelectedTab(value as TSettingsTab)}>
-          <TwTabs.List>
-            <TwTabs.Trigger value="personalisation" label={t('tabs.personalisation.title')} />
-            <TwTabs.Trigger value="security" label={t('tabs.security.title')} />
-          </TwTabs.List>
+        <Tabs.Root value={selectedTab} onValueChange={value => setSelectedTab(value as TSettingsTab)}>
+          <Tabs.List>
+            <Tabs.Trigger value="personalisation" label={t('tabs.personalisation.title')} />
+            <Tabs.Trigger value="security" label={t('tabs.security.title')} />
+          </Tabs.List>
 
-          <TwTabs.Content value="personalisation">
-            <TwMenuButton
+          <Tabs.Content value="personalisation">
+            <MenuButton
               label={t('tabs.personalisation.networkConfigurationButtonLabel')}
               leftElement={<TbCube3dSphere aria-hidden />}
               onPress={() => navigation.navigate('SettingsProtocolsScreen')}
             />
 
-            <TwSeparator />
+            <Separator />
 
-            <TwMenuButton
+            <MenuButton
               label={t('tabs.personalisation.currencyButtonLabel')}
               subtitle={currency.label}
               leftElement={<TbCashBanknote aria-hidden />}
               onPress={() => navigation.navigate('CurrencySelectionModal')}
             />
 
-            <TwSeparator />
+            <Separator />
 
-            <TwMenuButton
+            <MenuButton
               label={t('tabs.personalisation.languageButtonLabel')}
               subtitle={language.label}
               leftElement={<TbMessage aria-hidden />}
               onPress={() => navigation.navigate('LanguageSelectionModal')}
             />
-          </TwTabs.Content>
+          </Tabs.Content>
 
-          <TwTabs.Content value="security">
-            <TwMenuButton
+          <Tabs.Content value="security">
+            <MenuButton
               label={t('tabs.security.verificationButtonLabel')}
               leftElement={<TbUserShield aria-hidden />}
               onPress={() => navigation.navigate('SecuritySelectionModal')}
@@ -90,23 +90,23 @@ export const SettingsScreen = ({ navigation, route }: TMoreStackScreenProps<'Set
               }
             />
 
-            <TwSeparator />
+            <Separator />
 
-            <TwMenuButton
+            <MenuButton
               label={t('tabs.security.backupButtonLabel')}
               leftElement={<TbDeviceFloppy aria-hidden />}
               onPress={() => navigation.navigate('CreateBackupModal')}
             />
 
-            <TwSeparator />
+            <Separator />
 
-            <TwMenuButton
+            <MenuButton
               label={t('tabs.security.importBackupButtonLabel')}
               leftElement={<TbPackageImport aria-hidden />}
               onPress={() => navigation.navigate('ImportBackupModal')}
             />
-          </TwTabs.Content>
-        </TwTabs.Root>
+          </Tabs.Content>
+        </Tabs.Root>
       </ScreenLayout.ScrollContent>
     </ScreenLayout.Root>
   )

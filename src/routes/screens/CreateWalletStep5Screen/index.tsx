@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
 import { BlockchainList } from '@/components/BlockchainList'
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { useCreateAccount } from '@/hooks/useAccountActions'
 import { useActions } from '@/hooks/useActions'
@@ -64,7 +64,7 @@ export const CreateWalletStep5Screen = ({ navigation, route }: TMoreStackScreenP
         />
 
         <View className="mt-auto pb-3 pt-6">
-          <TwButton
+          <Button
             variant="contained-light"
             label={t('continueButtonLabel')}
             disabled={actionData.selectedBlockchains.length <= 0}

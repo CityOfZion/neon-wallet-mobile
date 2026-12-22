@@ -5,8 +5,8 @@ import * as CheckboxPrimitive from '@rn-primitives/checkbox'
 import { useTranslation } from 'react-i18next'
 import { Pressable, Text, View } from 'react-native'
 
-import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
-import { TwButton } from '@/components/TwButton'
+import { AlertErrorBanner } from '@/components/AlertErrorBanner'
+import { Button } from '@/components/Button'
 
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
@@ -104,7 +104,7 @@ export const SendTipCheckbox = ({
           </View>
         </Pressable>
 
-        <TwButton
+        <Button
           label={t('editButtonLabel')}
           variant="text-slim"
           colorSchema="neon"
@@ -116,7 +116,7 @@ export const SendTipCheckbox = ({
         />
       </View>
 
-      {!!error && <TwAlertErrorBanner className="mt-4" message={error} />}
+      {!!error && <AlertErrorBanner className="mt-4" message={error} />}
     </View>
   )
 }

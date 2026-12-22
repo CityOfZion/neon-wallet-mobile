@@ -17,7 +17,7 @@ import { useImageError } from '@/hooks/useImageError'
 import { useLanguageSelector } from '@/hooks/useSettingsSelector'
 
 import { Loader } from './Loader'
-import { TwMenuButton } from './TwMenuButton'
+import { MenuButton } from './MenuButton'
 
 type Props = {
   session: SessionTypes.Struct
@@ -54,7 +54,7 @@ export const DappConnectionItem = ({ session }: Props) => {
   }
 
   return (
-    <TwMenuButton
+    <MenuButton
       onPress={handlePress}
       leftElementContainerClassName="size-10"
       leftElement={

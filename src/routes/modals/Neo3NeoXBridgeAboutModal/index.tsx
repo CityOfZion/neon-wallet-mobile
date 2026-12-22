@@ -3,7 +3,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
-import { TwBanner } from '@/components/TwBanner'
+import { Banner } from '@/components/Banner'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
@@ -27,9 +27,9 @@ export const Neo3NeoXBridgeAboutModal = () => {
 
         <Text className="flex-grow font-sans-regular text-lg text-white">{t('neonAdvantage')}</Text>
 
-        <TwBanner type="alert" textClassName="text-lg" iconClassName="text-orange" className="mt-8">
+        <Banner type="alert" textClassName="text-lg" iconClassName="text-orange" className="mt-8">
           {t('warningLabel')}
-        </TwBanner>
+        </Banner>
       </ModalLayout.ScrollContent>
     </ModalLayout.Root>
   )

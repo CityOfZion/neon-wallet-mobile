@@ -8,8 +8,8 @@ import { Text, View } from 'react-native'
 import WebView from 'react-native-webview'
 import type { WebViewOpenWindowEvent } from 'react-native-webview/lib/WebViewTypes'
 
+import { Button } from '@/components/Button'
 import { Skeleton } from '@/components/Skeleton'
-import { TwButton } from '@/components/TwButton'
 
 import { AlertHelper } from '@/helpers/AlertHelper'
 import { BuyAndSellTokensHelper } from '@/helpers/BuyAndSellTokensHelper'
@@ -129,7 +129,7 @@ export const BuyAndSellTokensIframeContent = ({ type, hidden, account, setDeposi
       </Skeleton.Root>
 
       <View className="mt-4 flex w-full flex-row items-center justify-between">
-        <TwButton
+        <Button
           label={t('buttons.back')}
           variant="card"
           className="h-11 w-[48%]"
@@ -139,7 +139,7 @@ export const BuyAndSellTokensIframeContent = ({ type, hidden, account, setDeposi
           onPress={handleBack}
         />
 
-        <TwButton
+        <Button
           label={t('buttons.restart')}
           variant="card"
           className="h-11 w-[48%]"

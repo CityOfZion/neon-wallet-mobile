@@ -7,7 +7,7 @@ import { View } from 'react-native'
 
 import { ActionAddressButton } from '@/components/ActionAddressButton'
 import { ActionStep } from '@/components/ActionStep'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Separator } from '@/components/Separator'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { AppError } from '@/helpers/ErrorHelper'
@@ -73,7 +73,7 @@ export const SwapScreenSourceCard = ({
         leftElement={<TbWallet aria-hidden className="text-blue" />}
       />
 
-      <TwSeparator />
+      <Separator />
 
       <ActionStep
         title={t('accountToUseTitle')}

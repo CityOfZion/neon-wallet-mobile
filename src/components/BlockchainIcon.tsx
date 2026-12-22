@@ -33,7 +33,7 @@ type Props = SvgProps & {
   blockchain: TBSServiceName
 }
 
-export const TwBlockchainIcon = ({ blockchain, className, ...props }: Props) => {
+export const BlockchainIcon = ({ blockchain, className, ...props }: Props) => {
   const Component = ICONS_BY_BLOCKCHAIN[blockchain]
 
   const color = StyleHelper.extractTailwindValue('text', className)

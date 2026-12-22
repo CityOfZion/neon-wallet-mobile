@@ -8,16 +8,16 @@ import { StyleHelper } from '@/helpers/StyleHelper'
 
 import { PressableScale } from './PressableScale'
 
-type TTwIconButtonSize = 'xs' | 'sm' | 'md'
-type TTwIconButtonAnimation = 'opacity' | 'scale'
+type TIconButtonSize = 'xs' | 'sm' | 'md'
+type TIconButtonAnimation = 'opacity' | 'scale'
 
-export type TTwIconButtonProps = TouchableHighlightProps & {
+export type TIconButtonProps = TouchableHighlightProps & {
   icon: JSX.Element
-  size?: TTwIconButtonSize
-  animation?: TTwIconButtonAnimation
+  size?: TIconButtonSize
+  animation?: TIconButtonAnimation
 }
 
-export const TwIconButton = forwardRef<View, TTwIconButtonProps>(
+export const IconButton = forwardRef<View, TIconButtonProps>(
   ({ icon, size = 'md', className, animation = 'scale', ...rest }, ref) => {
     const isXs = size === 'xs'
     const isSm = size === 'sm'

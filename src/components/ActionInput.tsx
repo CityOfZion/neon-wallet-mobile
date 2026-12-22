@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import type { TextInputProps } from 'react-native'
 import { TextInput, View } from 'react-native'
 
-import type { TTwButtonProps } from '@/components/TwButton'
-import { TwButton } from '@/components/TwButton'
+import type { TButtonProps } from '@/components/Button'
+import { Button } from '@/components/Button'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
@@ -13,7 +13,7 @@ type TProps = TextInputProps & {
   disabled?: boolean
   error?: boolean
   containerClassName?: string
-  maxButtonProps?: TTwButtonProps
+  maxButtonProps?: TButtonProps
 }
 
 export const ActionInput = forwardRef<TextInput, TProps>(
@@ -37,7 +37,7 @@ export const ActionInput = forwardRef<TextInput, TProps>(
         />
 
         {maxButtonProps && (
-          <TwButton
+          <Button
             {...maxButtonProps}
             label={t('maxButtonLabel')}
             variant="contained-darker"

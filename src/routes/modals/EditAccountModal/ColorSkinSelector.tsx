@@ -3,7 +3,7 @@ import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
 
-import { TwInputLabel } from '@/components/TwInputLabel'
+import { InputLabel } from '@/components/InputLabel'
 
 import { SkinHelper } from '@/helpers/SkinHelper'
 
@@ -21,7 +21,7 @@ export const ColorSkinSelector = ({ selectedSkin, onPress }: TProps) => {
 
   return (
     <Fragment>
-      <TwInputLabel label={t('selectColor')} />
+      <InputLabel label={t('selectColor')} />
 
       <View className="flex flex-row flex-wrap" style={{ gap: SKIN_CONTAINER_GAP, width: SKIN_CONTAINER_WINDOW_SIZE }}>
         {Array.from(SkinHelper.accountColorSkinsSet.values()).map((color, index) => {

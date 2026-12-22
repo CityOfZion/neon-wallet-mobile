@@ -3,8 +3,8 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
 
 import { StringHelper } from '@/helpers/StringHelper'
 
@@ -61,7 +61,7 @@ export const CreateWalletStep4Screen = ({ navigation, route }: TMoreStackScreenP
 
         <Text className="mt-1 font-sans-regular text-base text-white">{t('body1')}</Text>
 
-        <TwInput
+        <Input
           aria-label={t('labelWalletName')}
           placeholder={t('labelWalletName')}
           containerProps={{ className: 'mt-6' }}
@@ -73,7 +73,7 @@ export const CreateWalletStep4Screen = ({ navigation, route }: TMoreStackScreenP
         />
 
         <ScreenLayout.KeyboardAvoidingArea>
-          <TwButton
+          <Button
             variant="contained-light"
             label={tCommonGeneral('continue')}
             className="mb-2"

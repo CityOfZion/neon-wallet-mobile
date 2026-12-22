@@ -3,7 +3,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { CrispHelper } from '@/helpers/CrispHelper'
 
@@ -34,7 +34,7 @@ export const SwapExplanationModal = () => {
           <Text className="font-sans-regular text-lg text-white">{t('description2')}</Text>
         </View>
 
-        <TwButton
+        <Button
           label={t('help')}
           variant="contained-light"
           className="mt-8"

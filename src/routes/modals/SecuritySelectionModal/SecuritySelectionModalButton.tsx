@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwMenuButton } from '@/components/TwMenuButton'
+import { Button } from '@/components/Button'
+import { MenuButton } from '@/components/MenuButton'
 
 import TbCheck from '@/assets/images/tb-check.svg'
 import VscCircleFilled from '@/assets/images/vsc-circle-filled.svg'
@@ -30,14 +30,14 @@ export const SecuritySelectionModalButton = ({
   const isSelected = currentSecurity.type === securityType
 
   return (
-    <TwMenuButton
+    <MenuButton
       disabled={disabled}
       onPress={isSelected ? undefined : onPress}
       label={label}
       subtitle={
         isSelected ? (
           <View className="flex-grow flex-row">
-            <TwButton
+            <Button
               label={t('removeNfiButtonLabel')}
               colorSchema="pink"
               variant="text-slim"

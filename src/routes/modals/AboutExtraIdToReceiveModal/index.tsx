@@ -3,7 +3,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwSeparator } from '@/components/TwSeparator'
+import { Separator } from '@/components/Separator'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
@@ -27,7 +27,7 @@ export const AboutExtraIdToReceiveModal = () => {
           <Text className="font-sans-regular text-base text-white">{t('what.description')}</Text>
         </View>
 
-        <TwSeparator />
+        <Separator />
 
         <View className="gap-2">
           <Text className="font-sans-semibold text-base uppercase text-gray-100">{t('why.title')}</Text>
@@ -35,7 +35,7 @@ export const AboutExtraIdToReceiveModal = () => {
           <Text className="font-sans-regular text-base text-white">{t('why.description')}</Text>
         </View>
 
-        <TwSeparator />
+        <Separator />
 
         <View className="gap-2">
           <Text className="font-sans-semibold text-base uppercase text-gray-100">{t('where.title')}</Text>

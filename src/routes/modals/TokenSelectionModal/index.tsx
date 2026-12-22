@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next'
 import type { ListRenderItem } from 'react-native'
 import { FlatList, Pressable, Text, View } from 'react-native'
 
+import { Input } from '@/components/Input'
 import { Skeleton } from '@/components/Skeleton'
 import { TokenSelectionTokenIcon } from '@/components/TokenSelectionTokenIcon'
-import { TwInput } from '@/components/TwInput'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { I18nextHelper } from '@/helpers/I18nextHelper'
@@ -133,7 +133,7 @@ export const TokenSelectionModal = ({ navigation, route }: TRootStackScreenProps
       </ModalLayout.Header>
 
       <ModalLayout.ViewContent>
-        <TwInput
+        <Input
           aria-label={t('inputLabel')}
           className="placeholder:text-neon"
           placeholder={t('inputPlaceholder')}

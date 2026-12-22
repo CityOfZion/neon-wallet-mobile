@@ -10,11 +10,11 @@ import { ActionFeeStep } from '@/components/ActionFeeStep'
 import { ActionInput } from '@/components/ActionInput'
 import { ActionStep } from '@/components/ActionStep'
 import { ActionTokenButton } from '@/components/ActionTokenButton'
-import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
-import { TwSeparator } from '@/components/TwSeparator'
-import { TwStepSeparator } from '@/components/TwStepSeparator'
+import { AlertErrorBanner } from '@/components/AlertErrorBanner'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
+import { Separator } from '@/components/Separator'
+import { StepSeparator } from '@/components/StepSeparator'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
@@ -349,7 +349,7 @@ export const SellTokensDepositModal = ({
 
         <Text className="mx-3 mt-4 font-sans-regular text-sm text-white">{t('observation')}</Text>
 
-        <TwSeparator containerClassName="px-3 mt-4" />
+        <Separator containerClassName="px-3 mt-4" />
 
         <Text className="mx-3 mt-4 font-sans-semibold text-xs uppercase text-gray-200">{t('form.title')}</Text>
 
@@ -372,7 +372,7 @@ export const SellTokensDepositModal = ({
           </ActionStep>
         </View>
 
-        <TwStepSeparator contentClassName="bg-gray-700" iconContainerClassName="bg-gray-300/15" />
+        <StepSeparator contentClassName="bg-gray-700" iconContainerClassName="bg-gray-300/15" />
 
         <View className="rounded bg-gray-300/15 px-1 py-3">
           <ActionStep
@@ -381,7 +381,7 @@ export const SellTokensDepositModal = ({
             leftElement={<TbStepInto aria-hidden className="size-5 text-blue" />}
           />
 
-          <TwSeparator containerClassName="px-1" />
+          <Separator containerClassName="px-1" />
 
           <ActionStep
             title={t('form.token.label')}
@@ -399,14 +399,14 @@ export const SellTokensDepositModal = ({
             />
           </ActionStep>
 
-          <TwSeparator containerClassName="px-1" />
+          <Separator containerClassName="px-1" />
 
           <ActionStep
             title={t('form.address.label')}
             error={!!addressError}
             leftElement={<VscCircleFilled aria-hidden className="size-2" />}
           >
-            <TwInput
+            <Input
               aria-label={t('form.address.label')}
               placeholder={t('form.address.placeholder')}
               value={actionData.address}
@@ -420,7 +420,7 @@ export const SellTokensDepositModal = ({
             />
           </ActionStep>
 
-          <TwSeparator containerClassName="px-1" />
+          <Separator containerClassName="px-1" />
 
           <ActionStep
             title={t('form.amount.label')}
@@ -466,10 +466,10 @@ export const SellTokensDepositModal = ({
           />
         )}
 
-        {errorMessage && <TwAlertErrorBanner className="mt-3 gap-3 px-3" message={errorMessage} />}
+        {errorMessage && <AlertErrorBanner className="mt-3 gap-3 px-3" message={errorMessage} />}
 
         <ModalLayout.KeyboardAvoidingArea>
-          <TwButton
+          <Button
             variant="contained-light"
             label={t('form.submit')}
             isLoading={actionState.isActing}

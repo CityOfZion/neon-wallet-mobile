@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
-import { TwButton } from '@/components/TwButton'
-import { TwMenuButton } from '@/components/TwMenuButton'
+import { Button } from '@/components/Button'
+import { MenuButton } from '@/components/MenuButton'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 
@@ -47,7 +47,7 @@ export const AccountAssetTokenActionsModal = ({
       <ModalLayout.Header />
 
       <ModalLayout.ScrollContent>
-        <TwMenuButton
+        <MenuButton
           label={isActive ? t('hideButtonLabel') : t('showButtonLabel')}
           leftElement={
             isActive ? <TbEyeOff aria-hidden className="text-neon" /> : <TbEye aria-hidden className="text-neon" />
@@ -56,7 +56,7 @@ export const AccountAssetTokenActionsModal = ({
           disabled={isNativeToken}
         />
 
-        <TwButton variant="text" label={tCommon('general.cancel')} className="mt-7" onPress={navigation.goBack} />
+        <Button variant="text" label={tCommon('general.cancel')} className="mt-7" onPress={navigation.goBack} />
       </ModalLayout.ScrollContent>
     </ModalLayout.Root>
   )

@@ -8,7 +8,7 @@ import { useSharedValue } from 'react-native-reanimated'
 import type { CarouselRenderItem } from 'react-native-reanimated-carousel'
 import Carousel from 'react-native-reanimated-carousel'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { AnalyticsHelper } from '@/helpers/AnalyticsHelper'
 import { I18nextHelper } from '@/helpers/I18nextHelper'
@@ -163,12 +163,12 @@ export const OnboardingScreen = ({ navigation }: TRootStackScreenProps<'Onboardi
         <View className="pb-safe-or-16 min-h-40 items-center gap-2 px-6 py-4">
           {!step ? (
             <View className="w-full flex-col gap-y-4">
-              <TwButton
+              <Button
                 variant="card"
                 label={t('screens:onboarding.importWalletButtonLabel')}
                 onPress={handleImportWallet}
               />
-              <TwButton
+              <Button
                 variant="contained-light"
                 label={t('screens:onboarding.createWalletButtonLabel')}
                 onPress={handleSelectBlockchains}

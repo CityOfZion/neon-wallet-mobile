@@ -3,7 +3,7 @@ import { Line, Svg } from 'react-native-svg'
 
 type TProps = SvgProps & { height?: number }
 
-export const TwDashedLine = ({ height = 4, ...props }: TProps) => {
+export const DashedLine = ({ height = 4, ...props }: TProps) => {
   const y = height / 2
 
   return (

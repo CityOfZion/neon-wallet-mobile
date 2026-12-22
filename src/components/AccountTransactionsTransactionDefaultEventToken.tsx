@@ -5,7 +5,7 @@ import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { Text, View } from 'react-native'
 
 import { Skeleton } from '@/components/Skeleton'
-import { TwTokenIcon } from '@/components/TwTokenIcon'
+import { TokenIcon } from '@/components/TokenIcon'
 
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
 import { ExchangeHelper } from '@/helpers/ExchangeHelper'
@@ -34,9 +34,7 @@ export const AccountTransactionsTransactionDefaultEventToken = ({ blockchain, ev
 
   return (
     <View className="mt-2 flex-row items-center gap-2">
-      {event.token && (
-        <TwTokenIcon width={20} height={20} {...event.token} blockchain={blockchain} className="rounded" />
-      )}
+      {event.token && <TokenIcon width={20} height={20} {...event.token} blockchain={blockchain} className="rounded" />}
 
       {(event.token?.symbol || event.token?.name || event.token?.hash) && (
         <Text className="w-full max-w-14 font-sans-regular text-base text-white" numberOfLines={1}>

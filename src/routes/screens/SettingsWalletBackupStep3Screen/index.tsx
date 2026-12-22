@@ -4,7 +4,7 @@ import { Image } from 'expo-image'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { useAppDispatch } from '@/hooks/useRedux'
 
@@ -45,7 +45,7 @@ export const SettingsWalletBackupStep3Screen = ({
         <Text className="text-center font-sans-bold text-xl text-white">{t('description')}</Text>
 
         <View className="mt-auto py-3">
-          <TwButton variant="contained-light" label={tCommonGeneral('continue')} onPress={handlePress} />
+          <Button variant="contained-light" label={tCommonGeneral('continue')} onPress={handlePress} />
         </View>
       </ScreenLayout.ScrollContent>
     </ScreenLayout.Root>

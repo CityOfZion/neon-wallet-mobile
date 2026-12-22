@@ -5,6 +5,9 @@
     "balance": "Balance",
     "showQrCodeButtonLabel": "Show QR code"
   },
+  "accountList": {
+    "emptyList": "No accounts found"
+  },
   "accountSelectionAccordion": {
     "deselectAllButtonLabel": "Deselect all",
     "notFoundLabel": "No accounts found or already exist, check your input and try again later, please.",
@@ -44,6 +47,22 @@
     "deselectAllButtonLabel": "Deselect all",
     "selectAllButtonLabel": "Select all",
     "xExisting": "{{amount}} existing"
+  },
+  "contactList": {
+    "emptyList": "No contacts found",
+    "searchInputPlaceholder": "Enter contact name…"
+  },
+  "dappDetailsCard": {
+    "chainDetailsLabel": "Chain",
+    "connectionDetailsHeaderLabel": "Connection details",
+    "methodsDetailsLabel": "Methods"
+  },
+  "input": {
+    "labels": {
+      "clearButton": "Clear input",
+      "hideButton": "Hide input",
+      "showButton": "Show input"
+    }
   },
   "modalLayout": {
     "labels": {
@@ -122,24 +141,5 @@
     "optionalLabel": "*Optional",
     "placeholder": "Enter a memo…",
     "title": "Memo"
-  },
-  "twAccountList": {
-    "emptyList": "No accounts found"
-  },
-  "twContactList": {
-    "emptyList": "No contacts found",
-    "searchInputPlaceholder": "Enter contact name…"
-  },
-  "twDappDetailsCard": {
-    "chainDetailsLabel": "Chain",
-    "connectionDetailsHeaderLabel": "Connection details",
-    "methodsDetailsLabel": "Methods"
-  },
-  "twInput": {
-    "labels": {
-      "clearButton": "Clear input",
-      "hideButton": "Hide input",
-      "showButton": "Show input"
-    }
   }
 }

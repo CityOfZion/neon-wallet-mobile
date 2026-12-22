@@ -29,7 +29,7 @@ const InnerSeparator = ({
   )
 }
 
-export const TwSeparator = ({ containerClassName, withoutContainer, ...props }: TProps) => {
+export const Separator = ({ containerClassName, withoutContainer, ...props }: TProps) => {
   return withoutContainer ? (
     <InnerSeparator {...props} />
   ) : (

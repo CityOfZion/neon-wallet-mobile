@@ -3,9 +3,9 @@ import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { Banner } from '@/components/Banner'
 import { ScreenLoader } from '@/components/ScreenLoader'
-import { TwBanner } from '@/components/TwBanner'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Separator } from '@/components/Separator'
 
 import { AppError } from '@/helpers/ErrorHelper'
 import { LoggerHelper } from '@/helpers/LoggerHelper'
@@ -128,7 +128,7 @@ export const SecuritySelectionModal = ({ navigation }: TRootStackScreenProps<'Se
 
               {isDeviceAuthenticationAvailable && (
                 <Fragment>
-                  <TwSeparator />
+                  <Separator />
 
                   <SecuritySelectionModalButton
                     currentSecurity={security}
@@ -143,7 +143,7 @@ export const SecuritySelectionModal = ({ navigation }: TRootStackScreenProps<'Se
 
               {isNfiAuthenticationAvailable && (
                 <Fragment>
-                  <TwSeparator />
+                  <Separator />
 
                   <SecuritySelectionModalButton
                     currentSecurity={security}
@@ -159,7 +159,7 @@ export const SecuritySelectionModal = ({ navigation }: TRootStackScreenProps<'Se
 
             {security.type === 'disabled' && (
               <View className="mt-auto px-5">
-                <TwBanner type="error">{t('alert')}</TwBanner>
+                <Banner type="error">{t('alert')}</Banner>
               </View>
             )}
           </Fragment>

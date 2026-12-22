@@ -4,8 +4,8 @@ import { Text, View } from 'react-native'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
-import type { TTwAccordionRootProps, TTwAccordionTriggerProps } from './TwAccordion'
-import { TwAccordion } from './TwAccordion'
+import type { TAccordionRootProps, TAccordionTriggerProps } from './Accordion'
+import { Accordion } from './Accordion'
 
 type TContextValue = {
   value?: string
@@ -25,23 +25,23 @@ const useSelectAccordion = () => {
   return context
 }
 
-type TRootProps = TContextValue & Omit<TTwAccordionRootProps, 'value'>
+type TRootProps = TContextValue & Omit<TAccordionRootProps, 'value'>
 
 const Root = ({ value, open, onOpenChange, ...props }: TRootProps) => {
   return (
     <SelectAccordionContext.Provider value={{ value }}>
-      <TwAccordion.Root value={open} onValueChange={onOpenChange} {...props} />
+      <Accordion.Root value={open} onValueChange={onOpenChange} {...props} />
     </SelectAccordionContext.Provider>
   )
 }
 
-type TTriggerProps = TTwAccordionTriggerProps
+type TTriggerProps = TAccordionTriggerProps
 
 const Trigger = forwardRef<View, TTriggerProps>(({ className, label, ...props }, ref) => {
   const { value: selectAccordionValue } = useSelectAccordion()
 
   return (
-    <TwAccordion.Trigger
+    <Accordion.Trigger
       {...props}
       ref={ref}
       iconClassName="text-neon"
@@ -65,6 +65,6 @@ const Trigger = forwardRef<View, TTriggerProps>(({ className, label, ...props },
   )
 })
 
-const Content = TwAccordion.Content
+const Content = Accordion.Content
 
 export const SelectAccordion = { Root, Trigger, Content }

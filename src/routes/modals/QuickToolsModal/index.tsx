@@ -5,8 +5,8 @@ import { WalletKitHelper } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 import { Platform } from 'react-native'
 
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 import { HardwareWalletHelper } from '@/helpers/HardwareWalletHelper'
@@ -131,35 +131,35 @@ export const QuickToolsModal = ({ navigation }: TRootStackScreenProps<'QuickTool
       <ModalLayout.Header />
 
       <ModalLayout.ScrollContent>
-        <TwMenuButton
+        <MenuButton
           label={t('qrCode.title')}
           leftElement={<TbQrcode aria-hidden className="text-neon" />}
           onPress={handlePressQrCode}
         />
 
-        <TwSeparator />
+        <Separator />
 
         {!isIos && (
           <Fragment>
-            <TwMenuButton
+            <MenuButton
               label={t('buyAndSellTokens.title')}
               leftElement={<TbShoppingBag aria-hidden />}
               onPress={handlePressBuyAndSellTokens}
             />
 
-            <TwSeparator />
+            <Separator />
           </Fragment>
         )}
 
-        <TwMenuButton
+        <MenuButton
           label={t('send.title')}
           leftElement={<TbStepOut aria-hidden className="text-neon" />}
           onPress={handlePressSend}
         />
 
-        <TwSeparator />
+        <Separator />
 
-        <TwMenuButton
+        <MenuButton
           label={t('receive.title')}
           leftElement={<TbStepInto aria-hidden className="text-neon" />}
           onPress={handlePressReceive}
@@ -167,15 +167,15 @@ export const QuickToolsModal = ({ navigation }: TRootStackScreenProps<'QuickTool
 
         {!isIos && (
           <Fragment>
-            <TwSeparator />
+            <Separator />
 
-            <TwMenuButton label={t('swap.title')} leftElement={<TbTransform aria-hidden />} onPress={handlePressSwap} />
+            <MenuButton label={t('swap.title')} leftElement={<TbTransform aria-hidden />} onPress={handlePressSwap} />
           </Fragment>
         )}
 
-        <TwSeparator />
+        <Separator />
 
-        <TwMenuButton
+        <MenuButton
           label={hasHardwareAccount ? t('hardware.disconnectTitle') : t('hardware.connectTitle')}
           leftElement={
             hasHardwareAccount ? <TbX aria-hidden className="text-pink" /> : <TbDeviceUsb aria-hidden rotation={45} />

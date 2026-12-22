@@ -5,7 +5,7 @@ import { Text, View } from 'react-native'
 
 import type { TAccountSelectionAccordionAccount } from '@/components/AccountSelectionAccordion'
 import { AccountSelectionAccordion } from '@/components/AccountSelectionAccordion'
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { AccountHelper } from '@/helpers/AccountHelper'
 
@@ -72,7 +72,7 @@ export const MigrateFromNeon2AccountSelectionModal = ({
         </View>
 
         {availableAccounts.length > 0 ? (
-          <TwButton
+          <Button
             variant="contained-light"
             className="mb-4 mt-8"
             label={tCommon('general.next')}
@@ -81,12 +81,7 @@ export const MigrateFromNeon2AccountSelectionModal = ({
             onPress={handleNext}
           />
         ) : (
-          <TwButton
-            variant="text"
-            className="mb-4 mt-8"
-            label={tCommon('general.cancel')}
-            onPress={navigation.goBack}
-          />
+          <Button variant="text" className="mb-4 mt-8" label={tCommon('general.cancel')} onPress={navigation.goBack} />
         )}
       </ModalLayout.ScrollContent>
     </ModalLayout.Root>

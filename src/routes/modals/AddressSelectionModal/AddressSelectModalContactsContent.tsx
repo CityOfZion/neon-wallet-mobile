@@ -3,8 +3,8 @@ import { useState } from 'react'
 import type { TBSServiceName } from '@cityofzion/bs-multichain'
 import { useTranslation } from 'react-i18next'
 
-import { TwButton } from '@/components/TwButton'
-import { TwContactList } from '@/components/TwContactList'
+import { Button } from '@/components/Button'
+import { ContactList } from '@/components/ContactList'
 
 import { useNameServiceLazy } from '@/hooks/useNameService'
 
@@ -46,14 +46,14 @@ export const AddressSelectionModalContactsContent = ({ onSelect, blockchain }: T
 
   return (
     <ModalLayout.ViewContent className="justify-between">
-      <TwContactList
+      <ContactList
         selectedContact={selectedContact}
         selectedContactAddress={selectedContactAddress}
         onPress={handlePress}
         blockchains={blockchain ? [blockchain] : undefined}
       />
 
-      <TwButton
+      <Button
         className="mt-8"
         variant="contained-light"
         label={t('buttonLabel')}

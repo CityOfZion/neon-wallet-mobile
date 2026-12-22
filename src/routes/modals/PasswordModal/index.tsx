@@ -1,10 +1,10 @@
 import { BSUtilsHelper } from '@cityofzion/blockchain-service'
 import { Keyboard, Text, View } from 'react-native'
 
-import { TwAlertErrorBanner } from '@/components/TwAlertErrorBanner'
-import { TwBanner } from '@/components/TwBanner'
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
+import { AlertErrorBanner } from '@/components/AlertErrorBanner'
+import { Banner } from '@/components/Banner'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
 
 import { ConstantsHelper } from '@/helpers/ConstantsHelper'
 import { AppError } from '@/helpers/ErrorHelper'
@@ -56,7 +56,7 @@ export const PasswordModal = ({ route, navigation }: TRootStackScreenProps<'Pass
       <ModalLayout.KeyboardAvoidingContent>
         {description && <Text className="mb-6 font-sans-regular text-lg text-white">{description}</Text>}
 
-        <TwInput
+        <Input
           secureTextEntry
           value={actionData.password}
           maxLength={ConstantsHelper.maximumPasswordLength}
@@ -65,12 +65,12 @@ export const PasswordModal = ({ route, navigation }: TRootStackScreenProps<'Pass
           {...inputProps}
         />
 
-        {actionState.errors.password && <TwAlertErrorBanner className="mt-2.5" message={actionState.errors.password} />}
+        {actionState.errors.password && <AlertErrorBanner className="mt-2.5" message={actionState.errors.password} />}
 
-        <View className="mt-auto pt-7">{bannerProps && <TwBanner {...bannerProps} />}</View>
+        <View className="mt-auto pt-7">{bannerProps && <Banner {...bannerProps} />}</View>
 
         <ModalLayout.KeyboardAvoidingArea className="pt-7">
-          <TwButton
+          <Button
             {...buttonProps}
             variant="contained-light"
             onPress={handleAct(handlePress)}

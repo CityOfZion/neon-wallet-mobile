@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next'
 import type { ListRenderItem } from 'react-native'
 import { FlatList } from 'react-native'
 
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { LanguageHelper } from '@/helpers/LanguageHelper'
 
@@ -24,7 +24,7 @@ type TItem = {
 
 const renderItem: ListRenderItem<TItem> = ({ item }) => {
   return (
-    <TwMenuButton
+    <MenuButton
       label={item.title}
       labelProps={{ className: 'capitalize' }}
       rightElement={item.isSelected ? <TbCheck aria-hidden className="size-6 text-neon" /> : undefined}
@@ -53,7 +53,7 @@ export const LanguageSelectionModal = () => {
         <ModalLayout.CloseButton />
       </ModalLayout.Header>
       <ModalLayout.ScrollContent>
-        <FlatList data={data} scrollEnabled={false} ItemSeparatorComponent={TwSeparator} renderItem={renderItem} />
+        <FlatList data={data} scrollEnabled={false} ItemSeparatorComponent={Separator} renderItem={renderItem} />
       </ModalLayout.ScrollContent>
     </ModalLayout.Root>
   )

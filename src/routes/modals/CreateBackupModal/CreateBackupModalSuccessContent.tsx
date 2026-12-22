@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 import QrCode from 'react-native-qrcode-svg'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { DateHelper } from '@/helpers/DateHelper'
 import { ToastHelper } from '@/helpers/ToastHelper'
@@ -53,7 +53,7 @@ export const CreateBackupModalSuccessContent = ({ password }: TProps) => {
       <Text className="font-sans-medium text-2xl text-white">{t('success.description')}</Text>
 
       {qrCodeText && (
-        <TwButton
+        <Button
           variant="outline"
           label={t('success.savePasswordButtonLabel')}
           leftElement={<TbDeviceFloppy aria-hidden />}

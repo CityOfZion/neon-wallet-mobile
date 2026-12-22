@@ -2,8 +2,8 @@ import React from 'react'
 
 import { useTranslation } from 'react-i18next'
 
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { BlockchainServiceHelper } from '@/helpers/BlockchainServiceHelper'
 
@@ -63,23 +63,23 @@ export const QRCodeAddressContextModal = ({
       <ModalLayout.Header />
 
       <ModalLayout.ViewContent>
-        <TwMenuButton
+        <MenuButton
           label={t('sendButtonLabel')}
           leftElement={<TbStepOut aria-hidden className="text-neon" />}
           onPress={handlePressSend}
         />
 
-        <TwSeparator />
+        <Separator />
 
-        <TwMenuButton
+        <MenuButton
           onPress={handlePressImport}
           leftElement={<TbEyeSearch aria-hidden className="text-neon" />}
           label={t('watchButtonLabel')}
         />
 
-        <TwSeparator />
+        <Separator />
 
-        <TwMenuButton
+        <MenuButton
           label={t('contactButtonLabel')}
           leftElement={<TbUsers aria-hidden className="text-neon" />}
           onPress={handlePressContact}

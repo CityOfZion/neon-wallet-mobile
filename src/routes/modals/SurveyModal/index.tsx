@@ -5,7 +5,7 @@ import { storeUrl } from 'expo-store-review'
 import { useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { CrispHelper } from '@/helpers/CrispHelper'
 import { ToastHelper } from '@/helpers/ToastHelper'
@@ -78,7 +78,7 @@ export const SurveyModal = ({ navigation }: TRootStackScreenProps<'SurveyModal'>
             onPressThumbsUp={handlePressThumbsUp}
           />
 
-          <TwButton
+          <Button
             label={t('notNowButtonLabel')}
             variant="text"
             className="mb-6"

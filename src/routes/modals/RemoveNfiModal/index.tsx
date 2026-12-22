@@ -2,8 +2,8 @@ import { BSUtilsHelper } from '@cityofzion/blockchain-service'
 import { Trans, useTranslation } from 'react-i18next'
 import { Text } from 'react-native'
 
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { useItemNfiAuthentication } from '@/hooks/useItemNfiAuthentication'
 
@@ -55,7 +55,7 @@ export const RemoveNfiModal = ({ route, navigation }: TRootStackScreenProps<'Rem
       <ModalLayout.ScrollContent>
         <Text className="font-sans-regular text-lg text-white">{t('description')}</Text>
 
-        <TwMenuButton
+        <MenuButton
           className="mt-7"
           onPress={handleNfIPress}
           label={
@@ -69,9 +69,9 @@ export const RemoveNfiModal = ({ route, navigation }: TRootStackScreenProps<'Rem
           }
         />
 
-        <TwSeparator />
+        <Separator />
 
-        <TwMenuButton
+        <MenuButton
           onPress={handleNoNfiPress}
           label={
             <Text numberOfLines={1} className="flex-shrink font-sans-regular text-lg text-neon">

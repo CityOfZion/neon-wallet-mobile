@@ -3,8 +3,8 @@ import { useEffect, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwInput } from '@/components/TwInput'
+import { Button } from '@/components/Button'
+import { Input } from '@/components/Input'
 
 import { StyleHelper } from '@/helpers/StyleHelper'
 
@@ -108,7 +108,7 @@ export const ImportScreen = ({ navigation, route }: TMoreStackScreenProps<'Impor
           </View>
         )}
 
-        <TwInput
+        <Input
           aria-label={t('label')}
           placeholder={t('placeholder')}
           value={actionData.text}
@@ -138,7 +138,7 @@ export const ImportScreen = ({ navigation, route }: TMoreStackScreenProps<'Impor
         />
 
         <ScreenLayout.KeyboardAvoidingArea>
-          <TwButton
+          <Button
             variant="contained-light"
             label={tCommon('general.next')}
             className="mb-2"

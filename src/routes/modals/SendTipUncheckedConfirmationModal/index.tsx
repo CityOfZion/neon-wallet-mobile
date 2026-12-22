@@ -2,7 +2,7 @@ import { Image } from 'expo-image'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
+import { Button } from '@/components/Button'
 
 import { ModalLayout } from '@/layouts/ModalLayout'
 
@@ -44,8 +44,8 @@ export const SendTipUncheckedConfirmationModal = ({
         <Text className="text-center font-sans-light text-lg text-white">{t('description')}</Text>
 
         <View className="mb-4 mt-auto flex flex-col gap-4">
-          <TwButton variant="contained-light" label={t('keepTipButtonLabel')} onPress={handlePress.bind(null, true)} />
-          <TwButton variant="outline" label={t('removeTipButtonLabel')} onPress={handlePress.bind(null, false)} />
+          <Button variant="contained-light" label={t('keepTipButtonLabel')} onPress={handlePress.bind(null, true)} />
+          <Button variant="outline" label={t('removeTipButtonLabel')} onPress={handlePress.bind(null, false)} />
         </View>
       </ModalLayout.ScrollContent>
     </ModalLayout.Root>

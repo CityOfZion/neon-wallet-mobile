@@ -2,9 +2,9 @@ import React, { Fragment } from 'react'
 
 import { useTranslation } from 'react-i18next'
 
-import { TwButton } from '@/components/TwButton'
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Button } from '@/components/Button'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { AppError } from '@/helpers/ErrorHelper'
 import { LoggerHelper } from '@/helpers/LoggerHelper'
@@ -72,7 +72,7 @@ export const WalletContextModal = ({ navigation, route }: TRootStackScreenProps<
       <ModalLayout.ViewContent>
         {wallet?.type === 'standard' && (
           <Fragment>
-            <TwMenuButton
+            <MenuButton
               label={t('backup')}
               subtitle={
                 wallet.backupStatus !== 'successful' ? <TbAlertTriangle aria-hidden className="text-pink" /> : undefined
@@ -81,22 +81,22 @@ export const WalletContextModal = ({ navigation, route }: TRootStackScreenProps<
               onPress={handlePressBackup}
             />
 
-            <TwSeparator />
+            <Separator />
           </Fragment>
         )}
 
-        <TwMenuButton label={t('create')} leftElement={<TbPlus aria-hidden />} onPress={handlePressCreate} />
+        <MenuButton label={t('create')} leftElement={<TbPlus aria-hidden />} onPress={handlePressCreate} />
 
-        <TwSeparator />
+        <Separator />
 
-        <TwMenuButton
+        <MenuButton
           label={t('reorder')}
           leftElement={<TbReorder aria-hidden />}
           onPress={handlePressReorder}
           disabled={wallets.length === 0}
         />
 
-        <TwButton variant="text" label={tCommon('general.cancel')} className="mt-7" onPress={navigation.goBack} />
+        <Button variant="text" label={tCommon('general.cancel')} className="mt-7" onPress={navigation.goBack} />
       </ModalLayout.ViewContent>
     </ModalLayout.Root>
   )

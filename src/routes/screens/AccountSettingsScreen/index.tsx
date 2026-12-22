@@ -3,9 +3,9 @@ import React, { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
-import { TwButton } from '@/components/TwButton'
-import { TwMenuButton } from '@/components/TwMenuButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { Button } from '@/components/Button'
+import { MenuButton } from '@/components/MenuButton'
+import { Separator } from '@/components/Separator'
 
 import { AlertHelper } from '@/helpers/AlertHelper'
 import { AppError } from '@/helpers/ErrorHelper'
@@ -69,17 +69,13 @@ export const AccountSettingsScreen = ({ navigation, route }: TWalletsStackScreen
         <ScreenLayout.Title>{t('title')}</ScreenLayout.Title>
       </ScreenLayout.Header>
       <ScreenLayout.ScrollContent>
-        <TwMenuButton label={t('customize')} leftElement={<TbPencil aria-hidden />} onPress={handlePressCustomize} />
+        <MenuButton label={t('customize')} leftElement={<TbPencil aria-hidden />} onPress={handlePressCustomize} />
 
         {account.type === 'standard' && (
           <Fragment>
-            <TwSeparator />
+            <Separator />
 
-            <TwMenuButton
-              label={t('exportKey')}
-              leftElement={<TbUpload aria-hidden />}
-              onPress={handlePressExportKey}
-            />
+            <MenuButton label={t('exportKey')} leftElement={<TbUpload aria-hidden />} onPress={handlePressExportKey} />
           </Fragment>
         )}
 
@@ -88,7 +84,7 @@ export const AccountSettingsScreen = ({ navigation, route }: TWalletsStackScreen
 
           <Text className="mb-4 text-center font-sans-regular text-white">{t('deleteSubtitle')}</Text>
 
-          <TwButton
+          <Button
             variant="outline"
             label={t('deleteButton')}
             leftElement={<TbTrash aria-hidden />}

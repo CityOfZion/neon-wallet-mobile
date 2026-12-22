@@ -5,11 +5,11 @@ import { useTranslation } from 'react-i18next'
 import { FlatList, type ListRenderItem, View } from 'react-native'
 
 import { AccountSubTitle } from '@/components/AccountSubTitle'
+import { Button } from '@/components/Button'
 import { DappConnectionItem } from '@/components/DappConnectionItem'
 import { FlatListEmpty } from '@/components/FlatListEmpty'
-import { TwButton } from '@/components/TwButton'
-import { TwIconButton } from '@/components/TwIconButton'
-import { TwSeparator } from '@/components/TwSeparator'
+import { IconButton } from '@/components/IconButton'
+import { Separator } from '@/components/Separator'
 
 import { useWalletConnectSessions } from '@/hooks/useWalletConnectSessions'
 
@@ -44,7 +44,7 @@ const AccountConnectionsScreen = ({ navigation, route }: TWalletsStackScreenProp
         <ScreenLayout.Title>{t('title')}</ScreenLayout.Title>
 
         <ScreenLayout.ButtonContent position="right">
-          <TwIconButton aria-label={t('labels.addConnection')} icon={<MdAdd aria-hidden />} onPress={handlePressAdd} />
+          <IconButton aria-label={t('labels.addConnection')} icon={<MdAdd aria-hidden />} onPress={handlePressAdd} />
         </ScreenLayout.ButtonContent>
       </ScreenLayout.Header>
       <ScreenLayout.ViewContent>
@@ -54,12 +54,12 @@ const AccountConnectionsScreen = ({ navigation, route }: TWalletsStackScreenProp
           <FlatList
             data={sessions}
             renderItem={renderItem}
-            ItemSeparatorComponent={TwSeparator}
+            ItemSeparatorComponent={Separator}
             ListEmptyComponent={
               <FlatListEmpty
                 label={t('emptyList')}
                 footer={
-                  <TwButton
+                  <Button
                     className="mt-4 border border-dashed border-gray-300"
                     variant="outline"
                     labelProps={{

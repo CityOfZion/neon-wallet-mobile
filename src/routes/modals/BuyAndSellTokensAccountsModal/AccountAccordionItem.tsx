@@ -3,9 +3,9 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
 
+import { BlockchainIcon } from '@/components/BlockchainIcon'
+import { IconButton } from '@/components/IconButton'
 import { Skeleton } from '@/components/Skeleton'
-import { TwBlockchainIcon } from '@/components/TwBlockchainIcon'
-import { TwIconButton } from '@/components/TwIconButton'
 
 import { ClipboardHelper } from '@/helpers/ClipboardHelper'
 import { CurrencyHelper } from '@/helpers/CurrencyHelper'
@@ -30,7 +30,7 @@ export const AccountAccordionItem = ({ account }: TProps) => {
 
   return (
     <View className="my-2 flex flex-row items-center gap-x-3 gap-y-1.5">
-      <TwBlockchainIcon blockchain={account.blockchain} className="mt-1 size-4.5 self-start text-gray-300" />
+      <BlockchainIcon blockchain={account.blockchain} className="mt-1 size-4.5 self-start text-gray-300" />
 
       <View className="flex flex-shrink flex-grow flex-col">
         <Text className="max-w-[80%] font-sans-medium text-lg text-white" numberOfLines={1}>
@@ -46,7 +46,7 @@ export const AccountAccordionItem = ({ account }: TProps) => {
             {address}
           </Text>
 
-          <TwIconButton
+          <IconButton
             aria-label={t('labels.copyAddress')}
             size="md"
             className="p-0"
