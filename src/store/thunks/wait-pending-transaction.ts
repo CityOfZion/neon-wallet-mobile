@@ -21,6 +21,27 @@ type TParams = {
   failureNotification?: Pick<TNotification, 'title' | 'previewBody'>
 }
 
+const getAddresses = (state: TRootState, address: string, transaction: TUseTransactionsTransaction) => {
+  const recipientAddresses =
+    transaction.view === 'utxo'
+      ? transaction.outputs.map(output => output.address)
+      : transaction.events.map(event => event.to)
+
+  const normalizedRecipientAddresses = recipientAddresses
+    .filter((address): address is string => !!address)
+    .map(address => address.toLowerCase())
+
+  const recipientAccountAddresses = state.account.data
+    .filter(
+      account =>
+        account.blockchain === transaction.blockchain &&
+        normalizedRecipientAddresses.includes(account.address.toLowerCase())
+    )
+    .map(account => account.address)
+
+  return [...new Set([address, ...recipientAccountAddresses])]
+}
+
 export const waitPendingTransaction = createAsyncThunk<void, TParams>(
   'waitPendingTransaction',
   async (params, { getState, dispatch }) => {
@@ -60,17 +81,21 @@ export const waitPendingTransaction = createAsyncThunk<void, TParams>(
       // Empty block
     }
 
-    ReactQueryHelper.client.removeQueries({
-      queryKey: buildQueryKeyBalance(address, blockchain, network),
-    })
+    getAddresses(state, address, pendingTransaction).forEach(currentAddress => {
+      ReactQueryHelper.client.invalidateQueries({
+        queryKey: buildQueryKeyBalance(currentAddress, blockchain, network),
+        refetchType: 'all',
+      })
 
-    ReactQueryHelper.client.removeQueries({
-      queryKey: buildTransactionsQueryKey({ blockchain, address, network }),
-    })
+      ReactQueryHelper.client.invalidateQueries({
+        queryKey: buildTransactionsQueryKey({ blockchain, address: currentAddress, network }),
+        refetchType: 'all',
+      })
 
-    ReactQueryHelper.client.removeQueries({
-      queryKey: buildNeo3VoteGetVoteDetailsByAddressQueryKey({ neo3Network: network, address }),
-      type: 'all',
+      ReactQueryHelper.client.invalidateQueries({
+        queryKey: buildNeo3VoteGetVoteDetailsByAddressQueryKey({ neo3Network: network, address: currentAddress }),
+        refetchType: 'all',
+      })
     })
 
     dispatch(utilityReducerActions.removePendingTransaction(txId))
